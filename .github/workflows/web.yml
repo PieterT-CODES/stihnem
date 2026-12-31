@@ -31,12 +31,7 @@ jobs:
           python3 doprava.py /tmp/zsr.zip
           python3 poriadok.py /tmp/zsr.zip
           cp web/poriadok.js docs/poriadok.js
-          python3 - <<'P'
-          import zipfile
-          z=zipfile.ZipFile('/tmp/zsr.zip')
-          for n in z.namelist():
-              d=z.read(n).decode('utf-8-sig').splitlines();print('SUBOR',n,len(d));print('   ','\n    '.join(d[:4]))
-          P
+          [ "${{ github.ref_name }}" = main ] || node test/porovnaj.mjs 48 || true
       - name: Obnov vyluky
         continue-on-error: true
         run: |
