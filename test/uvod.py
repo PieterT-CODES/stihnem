@@ -21,7 +21,7 @@ with sync_playwright() as p:
         if g.is_visible('.ponuka'):
             g.click('.ponuka');ok(g.is_visible('#menu >> text=Výluky') and not g.evaluate(KON),f'menu {w}')
             if w==360:g.screenshot(path='test/u-menu.png')
-            g.click('#menu >> text=Stiahnuť appku');g.wait_for_timeout(200);ok(not g.is_visible('#menu') and g.is_visible('#stiahnut') and g.evaluate('scrollY')>200,f'menu na stiahnutie {w}');g.go_back()
+            g.click('#menu >> text=Stiahnuť appku');g.wait_for_timeout(200);ok(not g.is_visible('#menu') and g.is_visible('#stiahnut'),f'menu na stiahnutie {w}');g.go_back()
         else:ok(g.is_visible('#menu >> text=Kde je vlak'),f'menu {w}')
         g.close()
     g=nova(412,870,True);g.click('.w-prvy .tlacidlo');g.wait_for_timeout(200)

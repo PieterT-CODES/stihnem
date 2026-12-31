@@ -125,16 +125,15 @@ dialog.zdola{text-align:left;max-height:88dvh;overflow:auto}dialog h2{text-align
 html.appka #web,html:not(.appka) :is(#domov,#vysledky){display:none!important}.sama .uvodna{display:none!important}
 #web{width:100%;max-width:640px;margin:0 auto;padding:max(16px,env(safe-area-inset-top)) clamp(20px,6%,40px) max(36px,env(safe-area-inset-bottom))}
 #web main{display:flex;flex-direction:column;gap:48px;margin:34px 0 52px}#web section{display:flex;flex-direction:column;gap:15px;min-width:0;scroll-margin-top:20px}
-.w-prvy>div{display:flex;flex-direction:column;gap:18px}.w-prvy h1{font-size:36px;line-height:1.08}.w-prvy p{font-size:18px;text-align:center;text-wrap:pretty}.w-prvy .tlmene{font-size:16px;margin-top:-4px}.w-prvy .tlacidlo{gap:12px;min-height:66px;font-size:21px}
+.w-prvy{align-items:center;gap:34px!important}.w-prvy>div{width:100%;display:flex;flex-direction:column;gap:18px}.w-prvy h1{font-size:36px;line-height:1.08}.w-prvy .tlmene{text-align:center;margin-top:-6px}.w-prvy a.tlacidlo{gap:12px;min-height:66px;font-size:21px}.w-prvy img{display:block;width:min(270px,78%);height:auto;border:7px solid var(--ink);border-radius:30px}.w-telefon{display:flex;flex-direction:column;gap:15px;margin-top:22px;scroll-margin-top:20px}
 .tlacidlo>svg,.w-karty svg{flex:none;width:28px;height:28px;fill:none;stroke:currentColor;stroke-width:2.2;stroke-linecap:round;stroke-linejoin:round}
 .w-karty{display:grid;gap:12px}.w-karty .karta{flex-direction:row;align-items:center;gap:18px;padding:16px 24px}.w-karty strong{display:block;font:600 21px/1.25 var(--nadpis)}.w-karty span{font-size:16px;line-height:1.4}
-#web .stitky a{display:inline-flex;align-items:center;text-decoration:none}#web .navod{margin:0;padding:0}#web .navod li{min-height:84px}
-.w-ako{align-items:center;gap:30px!important}.w-telefon{display:flex;flex-direction:column;gap:15px;margin-top:26px;scroll-margin-top:20px}.w-ako>div{width:100%;display:flex;flex-direction:column;gap:18px}.w-ako img{display:block;width:min(270px,78%);height:auto;border:7px solid var(--ink);border-radius:30px}
+#web .navod{margin:0;padding:0}#web .navod li{min-height:76px}
 #web footer{display:flex;flex-direction:column;gap:10px;font-size:16px;color:var(--mut)}#web footer a{color:inherit}
 @media(min-width:560px){.w-karty{grid-template-columns:1fr 1fr}.w-karty .karta{align-items:flex-start}}
-@media(min-width:960px){#web{max-width:1054px}#web main{gap:72px;margin:64px 0 72px}#web h2{font-size:28px}
-.w-prvy h1{font-size:58px}.w-prvy>div{max-width:720px;margin:0 auto;gap:22px}.w-prvy p{font-size:21px}.w-prvy .tlmene{font-size:17px}.w-prvy .tlacidlo{width:380px;margin:4px auto 0}
-.w-ako{flex-direction:row!important;justify-content:space-between;gap:64px!important}.w-ako>div{flex:1;max-width:520px}.w-ako img{width:290px}.w-telefon .tlacidlo{width:280px}#web footer{max-width:640px}}
+@media(min-width:960px){#web{max-width:1054px}#web main{gap:64px;margin:34px 0 64px}#web h2{font-size:28px}
+.w-prvy{flex-direction:row!important;justify-content:space-between;gap:64px!important}.w-prvy>div{flex:1;max-width:560px}.w-prvy h1{font-size:46px;text-align:left;margin-bottom:6px}.w-prvy .tlmene{text-align:left}.w-prvy a.tlacidlo{width:380px}.w-prvy img{width:310px}
+.w-telefon .tlacidlo{width:280px}#web footer{max-width:720px}}
 
 </style><script>{const q=new URLSearchParams(location.search),H=document.documentElement,s=matchMedia("(display-mode: standalone)").matches||navigator.standalone===true;H.classList.toggle("sama",s);if(q.has("kam")||q.has("od"))history.replaceState(history.state,"",location.pathname+location.search+"#appka");window.prepni=()=>H.classList.toggle("appka",s||location.hash=="#appka");prepni()}</script></head><body>
 <div id="web">
@@ -143,10 +142,21 @@ html.appka #web,html:not(.appka) :is(#domov,#vysledky){display:none!important}.s
 <section class="w-prvy">
   <div>
     <h1>Ktorý vlak ešte stihneš?</h1>
-    <p>Napíš, kam ideš. Stihnem zistí, kde si, vyberie stanicu a ukáže prvý vlak, na&nbsp;ktorý sa ešte dostaneš.</p>
+    <h2>Ako appka funguje</h2>
+    <ol class="navod">
+      <li class="peso"><i class="bod"></i><span>Napíšeš, kam ideš<small>odkiaľ, to zistí podľa tvojej polohy</small></span></li>
+      <li class="vlakom"><i class="stvorec"><svg viewBox="0 0 24 24"><rect x="6" y="3.5" width="12" height="13" rx="3"/><path d="M6 11h12M9 20l1.5-3.5M15 20l-1.5-3.5"/></svg></i><span>Vyberie stanicu v okolí<small>a povie, koľko ti k nej potrvá cesta pešo, bicyklom aj autom</small></span></li>
+      <li><i class="stvorec"><svg viewBox="0 0 24 24"><path d="M7 21V4h11l-3 4 3 4H7"/></svg></i><span>Zvýrazní vlak, ktorý stihneš<small>aj s prestupmi, meškaním a časom príchodu</small></span></li>
+    </ol>
     <a class="tlacidlo" href="#appka"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="6" y="3.5" width="12" height="13" rx="3"/><path d="M6 11h12M9 20l1.5-3.5M15 20l-1.5-3.5"/></svg>Otvoriť appku</a>
-    <p class="tlmene">Zadarmo, bez registrácie a bez reklám. Nemusíš nič inštalovať.</p>
+    <p class="tlmene">Zadarmo, bez registrácie a bez reklám.</p>
+    <div id="telefon" class="w-telefon">
+    <h2>Stihnem v telefóne</h2>
+    <p>Pridaj si Stihnem na plochu. Otvoríš ho jedným ťuknutím a spojenia nájde aj bez internetu.</p>
+    <button class="tlacidlo druhe" id="stiahnut">Stiahnuť appku</button>
   </div>
+  </div>
+  <img src="ukazka.webp" width="587" height="1266" fetchpriority="high" alt="Ukážka appky: cesta na stanicu v Trnave na mape a najbližšie vlaky do Košíc">
 </section>
 <section>
   <h2>Čo chceš zistiť?</h2>
@@ -157,28 +167,9 @@ html.appka #web,html:not(.appka) :is(#domov,#vysledky){display:none!important}.s
     <a class="karta" href="vyluky/"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="4" y="5" width="16" height="12" rx="2.5"/><path d="M4 12h16M12 5v7M8 17v2.5M16 17v2.5"/></svg><span><strong>Výluky</strong>Kde ide náhradný autobus a&nbsp;odkiaľ odchádza.</span></a>
   </div>
 </section>
-<section>
-  <h2>Odchody z veľkých staníc</h2>
-  <div class="stitky"><a class="stitok" href="stanice/bratislava-hlavna-stanica/">Bratislava</a><a class="stitok" href="stanice/trnava/">Trnava</a><a class="stitok" href="stanice/trencin/">Trenčín</a><a class="stitok" href="stanice/zilina/">Žilina</a><a class="stitok" href="stanice/poprad-tatry/">Poprad</a><a class="stitok" href="stanice/kosice/">Košice</a><a class="stitok" href="stanice/presov/">Prešov</a><a class="stitok" href="stanice/banska-bystrica/">Banská Bystrica</a><a class="stitok" href="stanice/zvolen-osobna-stanica/">Zvolen</a><a class="stitok" href="stanice/nitra/">Nitra</a></div>
-</section>
-<section class="w-ako">
-  <div>
-    <h2>Ako appka funguje</h2>
-    <ol class="navod">
-      <li class="peso"><i class="bod"></i><span>Napíšeš, kam ideš<small>odkiaľ, to zistí podľa tvojej polohy</small></span></li>
-      <li class="vlakom"><i class="stvorec"><svg viewBox="0 0 24 24"><rect x="6" y="3.5" width="12" height="13" rx="3"/><path d="M6 11h12M9 20l1.5-3.5M15 20l-1.5-3.5"/></svg></i><span>Vyberie stanicu v okolí<small>a povie, koľko ti k nej potrvá cesta pešo, bicyklom aj autom</small></span></li>
-      <li><i class="stvorec"><svg viewBox="0 0 24 24"><path d="M7 21V4h11l-3 4 3 4H7"/></svg></i><span>Zvýrazní vlak, ktorý stihneš<small>aj s prestupmi, meškaním a časom príchodu</small></span></li>
-    </ol>
-    <div id="telefon" class="w-telefon">
-    <h2>Stihnem v telefóne</h2>
-    <p>Pridaj si Stihnem na plochu. Otvoríš ho jedným ťuknutím a spojenia nájde aj bez internetu.</p>
-    <button class="tlacidlo druhe" id="stiahnut">Stiahnuť appku</button>
-  </div>
-  </div>
-  <img src="ukazka.webp" width="587" height="1266" loading="lazy" alt="Ukážka appky: cesta na stanicu v Trnave na mape a najbližšie vlaky do Košíc">
-</section>
 </main>
 <footer>
+  <p>Odchody vlakov zo staníc <a href="stanice/bratislava-hlavna-stanica/">Bratislava</a>, <a href="stanice/trnava/">Trnava</a>, <a href="stanice/trencin/">Trenčín</a>, <a href="stanice/zilina/">Žilina</a>, <a href="stanice/poprad-tatry/">Poprad</a>, <a href="stanice/kosice/">Košice</a>, <a href="stanice/presov/">Prešov</a>, <a href="stanice/banska-bystrica/">Banská&nbsp;Bystrica</a>, <a href="stanice/zvolen-osobna-stanica/">Zvolen</a>, <a href="stanice/nitra/">Nitra</a>.</p>
   <p>Stihnem je neoficiálna appka, nepatrí ZSSK, ŽSR ani inému dopravcovi. Časy sú informatívne, dôležitú cestu si over u dopravcu.</p>
   <p>Cestovný poriadok ŽSR a meškania cez <a href="https://transitous.org/sources/">Transitous</a>. <a href="sukromie.html">Súkromie</a>, <a href="https://github.com/PieterT-CODES/stihnem">zdrojový kód</a>.</p>
 </footer>
