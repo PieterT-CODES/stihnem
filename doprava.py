@@ -82,9 +82,9 @@ def zloz(zdroj, dnes):
                     l = linky[spoje[tid]['route_id']]
                     meno = l['route_short_name'] or spoje[tid].get('trip_short_name', '')
                     for posun in (-1, 0, 1):  # den cestujuceho trva od 3:00 do 2:59
-                        t = min_(a[3]) + posun * 1440
-                        if 180 <= t < 1620 and ide(spoje[tid]['service_id'], d + D.timedelta(posun)):
-                            r[(t, meno)] = [cas(a[3]), cas(b[2]), min_(b[2]) - min_(a[3]), meno]
+                        m = min_(a[3]) + posun * 1440
+                        if 180 <= m < 1620 and ide(spoje[tid]['service_id'], d + D.timedelta(posun)):
+                            r[(m, meno)] = [cas(a[3]), cas(b[2]), min_(b[2]) - min_(a[3]), meno]
                             if druh == 'praca':
                                 for x in st:
                                     if a[0] <= x[0] <= b[0]:
