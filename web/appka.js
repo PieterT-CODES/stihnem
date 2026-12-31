@@ -1,18 +1,27 @@
-/* Stihnem: cas a poloha sa zistia same, clovek povie iba kam. Data: Transitous (otvoreny grafikon ZSR). */
+/* Stihnem: cas a poloha sa zistia same, clovek povie iba kam. Spojenia rata spojenia.js v telefone, meskania dava Transitous. */
 {
 const $=i=>document.getElementById(i),e=s=>String(s??"").replace(/[&<>"']/g,c=>`&#${c.charCodeAt(0)};`);
-const S=STANICE.map(([id,n,lat,lon,p])=>({id,n,lat,lon,p})),podlaId=new Map(S.map(s=>[s.id,s]));
+/* nazvy z grafikonu su skratene: Nové Mesto n.Váhom -> Nové Mesto nad Váhom */
+const pekne=n=>[[/ n\.Rim\.-/," nad Rimavicou-"],[/ n\.L\./," nad Labem "],[/ n\.Mor\.-/," nad Moravou-"],[/ p\.Sv\./," pod Svatým "],[/ n\. ?(?=\S)/," nad "],[/ p\. ?(?=\S)/," pod "],[/ b\. ?(?=\S)/," bei "],[/ ?hl\. ?st\./," hl.\u00a0st."],[/ ?hl\. ?n\./," hl.\u00a0n."],[/ osob\. ?st\./," os.\u00a0st."],[/ nákl\. ?st\./," nákladná stanica"],[/N\. ?Mesto/,"Nové Mesto"],[/N\. ?Ves/,"Nová Ves"],[/ predm\./," predmestie"],[/ (zast|z)\./," zastávka"],[/Spiš\./,"Spišská "],[/Bohuslav\.$/,"Bohuslavice"],[/ Jas\.$/," Jaskyňa"],[/Uh\.Hrad\./,"Uherského Hradiště"],[/Č\.Těš\./,"Českého Těšína"],[/-zariečie/,"-Záriečie"]].reduce((t,[a,b])=>t.replace(a,b),n);
+/* ine mena, pod ktorymi ludia stanicu hladaju */
+const INAK=[[/ hl\.\sst\./,"hlavna stanica"],[/ hl\.\sn\./,"hlavni nadrazi hlavna stanica"],[/ os\.\sst\./,"osobna stanica"],[/^Wien/,"Vieden"],[/^Praha/,"Prague"],[/^Budapest/,"Budapest"],[/^Berlin/,"Berlin"],[/^Dresden/,"Drazdany"],[/^Kraków/,"Krakov"],[/^Zürich/,"Curych"],[/^München/,"Mnichov"],[/^Warszawa/,"Varsava"],[/^Flughafen Wien/,"letisko Vieden Schwechat"]];
+const S=STANICE.map(([id,n,lat,lon,p])=>({id,n:pekne(n),sk:n,lat,lon,p})),podlaId=new Map(S.map(s=>[s.id,s]));
 const bez=s=>s.normalize("NFD").replace(/[\u0300-\u036f]/g,"").toLowerCase().replace(/[^a-z0-9]+/g," ").trim();
-S.forEach(s=>s.b=bez(s.n));
+S.forEach(s=>{s.b=bez(s.n);s.w=[...new Set([s.n,s.sk,...INAK.filter(x=>x[0].test(s.n)).map(x=>x[1])].flatMap(x=>bez(x).split(" ")))]});
 const pam={get(k,d){try{return JSON.parse(localStorage.getItem(k))??d}catch{return d}},set(k,v){try{localStorage.setItem(k,JSON.stringify(v))}catch{}}};
 const cas=t=>new Date(t).toLocaleTimeString("sk-SK",{hour:"numeric",minute:"2-digit",timeZone:"Europe/Bratislava"});
 const den=t=>new Date(t).toLocaleDateString("sk-SK",{day:"numeric",month:"numeric",timeZone:"Europe/Bratislava"});
 const trva=m=>m<60?`${m} min`:`${Math.floor(m/60)} h${m%60?` ${m%60} min`:""}`;
-const min=ms=>Math.round(ms/6e4);
+const min=ms=>Math.round(ms/6e4),DEN=864e5;
 const km=(a,b)=>{const r=Math.PI/180,q=Math.sin((b.lat-a.lat)*r/2)**2+Math.cos(a.lat*r)*Math.cos(b.lat*r)*Math.sin((b.lon-a.lon)*r/2)**2;return 12742*Math.asin(Math.sqrt(q))};
 const dlzka=k=>k<1?`${Math.max(10,Math.round(k*100)*10)} m`:`${k.toFixed(k<10?1:0).replace(".",",")} km`;
 
-let ja=null,z=null,rucne=false,ciel=null,spoje=[],kurzor=null,cislo=0,nacitane=0,nacitavam=false,odchod=0,cakaCiel=null;
+let ja=null,z=null,rucne=false,ciel=null,spoje=[],kurzor=null,cislo=0,nacitane=0,nacitavam=false,odchod=0,cakaCiel=null,zistujem=false,blizsia=null,pocet=5,zrusene=[];
+
+/* cestovny poriadok (168 KB) sa nacita az po zobrazeni, aby appka nabehla hned */
+const poriadok=new Promise(f=>{const h=()=>{try{Spojenia.nacitaj(window.PORIADOK,S)}catch{}f();if(!$("domov").hidden)navrhy()};if(window.PORIADOK)return void setTimeout(h);
+  const x=document.createElement("script");x.src="poriadok.js";x.onload=h;x.onerror=()=>f();document.head.append(x)});
+const doma=()=>Spojenia.pripravene()&&Date.now()<Spojenia.platiDo()-DEN&&Spojenia.pozna(z?.id)&&Spojenia.pozna(ciel?.id);
 
 /* most do Androidu */
 const cakaju=new Map;let mc=0;
@@ -25,10 +34,15 @@ const okolo=()=>S.map(s=>({s,d:km(ja,s)})).sort((a,b)=>a.d-b.d);
 function najblizsia(){const o=okolo(),n=o[0];
   // ak je o kusok dalej ovela rusnejsia stanica, je to lepsi zaciatok nez zastavka s par vlakmi
   return(o.find(x=>x.d<=n.d+1.5&&x.s.p>=n.s.p*8)||n).s}
+/* z ktorej stanice v okoli budes v cieli najskor; do 30 minut pesi sa rata chodza, dalej auto */
+function najlepsia(c,t){if(!Spojenia.pripravene()||!ja)return null;const o=okolo().filter(x=>x.s!=c),d=o[0]?.d;if(!(d<60))return null;
+  const pesi=odhad(o[0].s).WALK.s<=1800,k=o.slice(0,9).filter(x=>x.d<=Math.max(d+3,d*1.5)&&Spojenia.pozna(x.s.id)).map(x=>({id:x.s.id,min:odhad(x.s)[pesi?"WALK":"CAR"].s/60+1})).filter(x=>!pesi||x.min<=50);
+  return Spojenia.vyber(k,c.id,t-6e4)}
 let bez0="";const chybaPolohy=t=>{bez0=t};
 window.poloha=(lat,lon,acc)=>{ja={lat,lon,acc:acc||0};chybaPolohy("");
   if(!$("vysledky").hidden&&!cakaCiel){Mapa.ja(ja);const d=trasa&&km(ja,trasa.odkial)*1e3;if(!trasa||d>Math.max(60,Math.min(ja.acc,300)*.6)&&Date.now()-trasa.kedy>2e4)hladajCestu();return}
   if(!rucne){const n=najblizsia();if(km(ja,n)>60){z=null;chybaPolohy("V okolí nie je žiadna stanica zo zoznamu. Vyber ju ručne.")}else z=n}
+  if(!$("domov").hidden&&!$("kam").value)navrhy();
   if(cakaCiel){const c=cakaCiel;cakaCiel=null;chod(c)}};
 window.polohaChyba=d=>{if(ja||z)return;chybaPolohy(d=="zakazana" ?window.WEB?"Stránka nemá povolenú polohu. Povoľ ju v nastaveniach prehliadača alebo vyber stanicu.":"Appka nemá povolenú polohu. Povoľ ju v nastaveniach telefónu alebo vyber stanicu.":d=="vypnuta"?"Poloha je v telefóne vypnutá. Zapni ju alebo vyber stanicu.":"Polohu sa nepodarilo zistiť. Vyber stanicu.");if(cakaCiel){const c=cakaCiel;cakaCiel=null;chod(c)}};
 
@@ -44,11 +58,21 @@ window.noveStanice=()=>{if(!$("domov").hidden&&!$("kam").value&&!okno.open)locat
 
 /* hladanie stanice bez diakritiky, casti slov v lubovolnom poradi */
 function najdi(q){const c=bez(q).split(" ").filter(Boolean);if(!c.length)return[];const p=c.join(" ");
-  return S.map(s=>{const w=s.b.split(" ");if(!c.every(x=>w.some(y=>y.startsWith(x))))return;return{s,v:(s.b==p?1e6:0)+(s.b.startsWith(p)?1e4:0)+s.p}}).filter(Boolean).sort((a,b)=>b.v-a.v).slice(0,7).map(x=>x.s)}
-const riadok=(s,v)=>`<button class="riadok" data-s="${s.id}"><span>${e(s.n)}</span>${v?`<span>${v}</span>`:""}</button>`;
+  return S.map(s=>{if(!c.every(x=>s.w.some(y=>y.startsWith(x))))return;return{s,v:(s.b==p?1e6:0)+(s.b.startsWith(p)?1e4:0)+s.p}}).filter(Boolean).sort((a,b)=>b.v-a.v).slice(0,7).map(x=>x.s)}
+const riadok=(s,v,pod)=>`<button class="riadok" data-s="${s.id}"><span>${e(s.n)}${pod?`<small>${e(pod)}</small>`:""}</span>${v?`<span>${v}</span>`:""}</button>`;
+/* posledne ciele: namiesto navodu, aj s najblizsim vlakom, ak je znama poloha */
+const naposledy=()=>pam.get("ciele",[]).map(i=>podlaId.get(i)).filter(Boolean);
+const zapamataj=s=>pam.set("ciele",[s.id,...pam.get("ciele",[]).filter(i=>i!=s.id)].slice(0,4));
+let posK="",posH="";
+function posledne(){const v=naposledy(),t=Date.now(),b=v.length&&ja&&!rucne&&Spojenia.pripravene()?okolo()[0]:null,k=[v.map(s=>s.id),b&&[Math.floor(t/6e4),ja.lat.toFixed(3),ja.lon.toFixed(3)]].join();if(k==posK)return posH;posK=k;
+  const o=v.filter((s,i)=>v.length<2||!b||km(ja,s)>=1.5).slice(0,3).map(s=>{const x=b&&b.d<=60&&km(ja,s)>=1.5?najlepsia(s,t):null;if(!x)return riadok(s);
+    const st=podlaId.get(x.id),u=uprav(x.spojenie,st,s)?.useky[0];return u?riadok(s,`<b>${cas(u.o)}</b><small>${den(u.o)!=den(t)?den(u.o):`o ${trva(Math.max(0,min(u.o-t)))}`}</small>`,`${u.nad?"náhradný autobus ":""}zo stanice ${st.n}`):riadok(s)});
+  return posH=o.length?`<h2 class="naposledy">Naposledy</h2>`+o.join(""):""}
+let navrhyH="";
 function navrhy(){const q=$("kam").value;let h="";
   if(bez(q)){const n=najdi(q);h=n.length?n.map(s=>riadok(s)).join(""):`<p class="popis">Takú vlakovú stanicu nepoznám. Skús iba začiatok názvu.</p>`}
-  $("navrhy").innerHTML=h;$("navod").hidden=!!h}
+  else h=posledne();
+  if(h!=navrhyH)$("navrhy").innerHTML=navrhyH=h;$("navod").hidden=!!h} // bez zmeny sa neprekresluje, inak by poloha prerusila tuknutie
 $("kam").addEventListener("input",navrhy);
 $("kam").addEventListener("keydown",v=>{if(v.key=="Enter"){const n=najdi($("kam").value)[0];if(n)chod(n)}});
 $("navrhy").addEventListener("click",v=>{const b=v.target.closest("[data-s]");if(b)chod(podlaId.get(b.dataset.s))});
@@ -89,35 +113,60 @@ const BUS='<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 16.5V7a2 2 0 
 const oAutobuse=(u,prvy)=>{const n=u.nad,m=n.miesto;return prvy&&m?m.x?"Náhradný autobus tu nestojí":`Náhradný autobus ${m.z?`zo zastávky ${m.z}`:m.p?"spred stanice":m.t||"(zastávku si over na stanici)"}`:`${n.od.n} – ${n.kam.n}: náhradný autobus`};
 
 /* spojenia */
-function ukazVysledky(nadpis){spoje=[];kurzor=null;trasa=null;vybrany=null;$("domov").hidden=true;$("vysledky").hidden=false;$("cesta").hidden=true;$("paticka").hidden=true;scrollTo(0,0);$("trasa").textContent=nadpis;stav("")}
-function chod(s){ciel=s;$("kam").blur();Most.zavriKlavesnicu?.();
+function ukazVysledky(nadpis){spoje=[];kurzor=null;trasa=null;vybrany=null;pocet=5;zrusene=[];nacitane=0;Spojenia.zive();$("domov").hidden=true;$("vysledky").hidden=false;$("cesta").hidden=true;$("paticka").hidden=true;scrollTo(0,0);$("trasa").textContent=nadpis;stav("")}
+async function chod(s){ciel=s;blizsia=null;$("kam").blur();Most.zavriKlavesnicu?.();
   if(!z&&!bez0){cislo++;cc++;hlada=false;nacitavam=false;cakaCiel=s;Most.potrebujePolohu?.();ukazVysledky(s.n);$("popis").textContent="Zisťujem, kde si…";kostry();return}
   if(!z){domov(true);ciel=s;return vyberOdkial(()=>chod(s),bez0)}
   if(s==z){domov(true);ciel=s;return vyberOdkial(()=>chod(s),`Najbližšia stanica k tebe je práve ${s.n}. Vyber inú, z ktorej chceš ísť.`)}
-  cislo++;cc++;hlada=false;nacitavam=false;ukazVysledky(`${z.n} – ${s.n}`);hladaj();if(ja)hladajCestu()}
+  const moje=++cislo;cc++;hlada=false;nacitavam=false;zapamataj(s);
+  if(!Spojenia.pripravene()){ukazVysledky(rucne?`${z.n} – ${s.n}`:s.n);$("popis").textContent="Hľadám najbližšie vlaky…";kostry();await Promise.race([poriadok,new Promise(f=>setTimeout(f,2500))]);if(moje!=cislo)return}
+  if(ja&&!rucne){const x=najlepsia(s,Date.now()),n=okolo()[0].s;if(x){z=podlaId.get(x.id);if(z!=n&&n!=s)blizsia=n}}
+  ukazVysledky(`${z.n} – ${s.n}`);hladaj();if(ja)hladajCestu()}
 const kostry=()=>$("spoje").innerHTML=`<div class="kostra vys"></div>`.repeat(3);
 /* stav obnovenia pod nadpisom: vzdy vidno, co sa deje a z kedy su udaje */
 let stavCas=0;
 function stav(t,druh){clearTimeout(stavCas);const s=$("stav");s.textContent=t;s.className="stav"+(druh?" "+druh:"")}
 const stavBezny=()=>stav(nacitane?`Aktualizované o ${cas(nacitane)}`:"");
-function toci(a){$("obnov").classList.toggle("toci",a);$("obnov").disabled=a;$("spoje").classList.toggle("obnovuje",a&&spoje.length>0)}
-function uprav(o){const useky=o.legs.filter(l=>l.mode!="WALK").map(l=>{const c=x=>Date.parse(x),vlak=l.displayName||l.routeShortName||"Vlak",body=[l.from,...(l.intermediateStops||[]),l.to].map(stanica);return{
-    vlak,nad:nahrada(vlak,body.filter(Boolean),c(l.from.scheduledDeparture||l.scheduledStartTime||l.startTime)),meno:l.routeLongName||"",dopravca:l.agencyName||"",smer:l.headsign||"",
-    body,od:l.from.name,kam:l.to.name,o:c(l.from.departure||l.startTime),op:c(l.from.scheduledDeparture||l.scheduledStartTime),p:c(l.to.arrival||l.endTime),pp:c(l.to.scheduledArrival||l.scheduledEndTime),
+function toci(a,svetle){$("obnov").classList.toggle("toci",a);$("obnov").disabled=a;$("spoje").classList.toggle("obnovuje",a&&!svetle&&spoje.length>0)}
+function uprav(o,odkial=z,kam=ciel){const meno=x=>stanica(x)?.n||x.name,useky=o.legs.filter(l=>l.mode!="WALK").map(l=>{const c=x=>Date.parse(x),vlak=l.displayName||l.routeShortName||"Vlak",body=[l.from,...(l.intermediateStops||[]),l.to].map(stanica);return{
+    vlak,nad:nahrada(vlak,body.filter(Boolean),c(l.from.scheduledDeparture||l.scheduledStartTime||l.startTime)),meno:l.routeLongName||"",dopravca:l.agencyName||"",smer:l.smer?podlaId.get(l.smer)?.n||"":l.headsign||"",tripId:l.tripId,
+    body,od:meno(l.from),kam:meno(l.to),o:Math.max(c(l.from.departure||l.startTime),c(l.from.scheduledDeparture||l.scheduledStartTime)||0),op:c(l.from.scheduledDeparture||l.scheduledStartTime),p:c(l.to.arrival||l.endTime),pp:c(l.to.scheduledArrival||l.scheduledEndTime),
     zive:!!l.realTime,zrusene:!!(l.cancelled||l.from.cancelled||l.to.cancelled),
-    st:(l.intermediateStops||[]).filter(x=>!x.cancelled).map(x=>({n:x.name,t:c(x.departure||x.arrival),s:stanica(x)}))}});
+    st:(l.intermediateStops||[]).filter(x=>!x.cancelled).map(x=>({n:meno(x),t:c(x.departure||x.arrival),s:stanica(x)}))}});
   if(!useky.length)return;const a=useky[0],b=useky.at(-1);
-  return{useky,obch:useky.length>1?jeObchadzka(useky,z,ciel):"",o:a.o,op:a.op,p:b.p,pp:b.pp,zrusene:useky.some(u=>u.zrusene),k:useky.map(u=>u.op+(u.vlak.match(/\d+/)||[u.vlak])[0]).join("|")+"|"+b.pp}}
-async function hladaj(dalej){if(nacitavam&&dalej)return;const moje=++cislo,od=Date.now();nacitavam=true;$("dalsie").disabled=true;
+  return{sur:o,useky,obch:useky.length>1?jeObchadzka(useky,odkial,kam):"",o:a.o,op:a.op,p:b.p,pp:b.pp,zrusene:useky.some(u=>u.zrusene),k:useky.map(u=>u.op+(u.vlak.match(/\d+/)||[u.vlak])[0]).join("|")+"|"+b.pp}}
+const hladaj=dalej=>doma()?hladajDoma(dalej):hladajSluzbu(dalej);
+/* vysledok je hned z poriadku v telefone, s meskaniami sa prerata, ked ich sluzba posle */
+function hladajDoma(dalej){const moje=++cislo;nacitavam=false;if(dalej)pocet=spoje.length+5;else if(Date.now()-nacitane>6e5)Spojenia.zive();
+  zistujem=true;vypocitaj();return meskania(moje,dalej)}
+function vypocitaj(){const t=Date.now(),r=Spojenia.hladaj(z.id,ciel.id,t-6e4,pocet),n=(r?.itineraries||[]).map(x=>uprav(x)).filter(Boolean),k=new Set(n.map(s=>s.k)),po=kurzor=r?.nextPageCursor||null;
+  spoje=[...n,...zrusene.filter(s=>!k.has(s.k)&&s.op>t-6e4&&(!po||s.op<po))].sort((a,b)=>a.o-b.o||a.p-b.p);kresli();if(ja&&nastup()!=(trasa?.s||z))hladajCestu()}
+/* Odchody zo stanice na najblizsie 3 hodiny a pri zvyraznenom spojeni kazdy vlak zvlast. Pyta sa od casu pred 10 minutami,
+   lebo vlak, ktory mal uz odist a mesko, sa este da stihnut. */
+let pokryte=0;
+async function meskania(moje,dalej){const t=Date.now(),blizke=s=>s.op-t<108e5,b=spoje.filter(blizke),od=t-6e5,po=Math.max(...b.map(s=>s.op))+6e4,hotovo=(x,d)=>{zistujem=false;toci(false);kresli();if(x)stav(x,d)};
+  if(!b.length){nacitane=t;return hotovo("Podľa cestovného poriadku")}
+  if(dalej&&t-nacitane<6e4&&po<=pokryte)return hotovo();
+  toci(true,true);stav("Zisťujem meškania…");const vlaky=new Map;let chyba=null,ok=0; // tripId -> co o vlaku vie sluzba
+  const jeden=i=>stiahni("/api/v5/trip?"+new URLSearchParams({tripId:i,detailedLegs:"false"})).then(d=>{const zast=new Map,r={zast,zive:false,zrusene:false};for(const l of d.legs||[]){r.zive||=!!l.realTime;r.zrusene||=!!(l.cancelled||l.tripCancelled);for(const x of[l.from,...(l.intermediateStops||[]),l.to])zast.set(x.stopId,x)}vlaky.set(i,r);ok++}).catch(()=>{}),
+    podrobne=()=>{const v=vyznacene();return Promise.all((v&&blizke(v)?v.useky:[]).filter(u=>!vlaky.get(u.tripId)?.zast).slice(0,3).map(u=>jeden(u.tripId)))},
+    tabula=()=>stiahni("/api/v5/stoptimes?"+new URLSearchParams({stopId:"sk-zsr_"+z.id,time:new Date(od).toISOString(),arriveBy:"false",n:Math.min(90,Spojenia.odchody(z.id,od,po).length+10)})).then(d=>{for(const x of d.stopTimes||[]){const p=x.place;if(!vlaky.get(x.tripId)?.zast)vlaky.set(x.tripId,{posun:Date.parse(p.departure)-Date.parse(p.scheduledDeparture),zive:!!x.realTime,zrusene:!!(x.cancelled||x.tripCancelled||p.cancelled)})}ok++;pokryte=po}).catch(x=>{chyba=x});
+  await Promise.all([podrobne(),tabula()]);await new Promise(f=>setTimeout(f,Math.max(0,500-(Date.now()-t))));if(moje!=cislo)return; // nech je vidno, ze sa nieco deje
+  if(!ok){nacitane=Date.now();pokryte=0;return hotovo(chyba?.kod==-1?"Bez internetu, časy sú podľa cestovného poriadku":"Meškania teraz neviem zistiť, časy sú podľa cestovného poriadku")}
+  const zr=u=>vlaky.get(u.tripId)?.zrusene,zapis=()=>{const m=new Map(zrusene.filter(s=>s.useky.some(u=>u.zrusene&&(!vlaky.has(u.tripId)||zr(u)))).map(s=>[s.k,s]));
+    for(const s of spoje)if(!s.zrusene&&s.useky.some(zr))m.set(s.k,uprav({legs:s.sur.legs.map(l=>zr(l)?{...l,cancelled:true}:l)}));zrusene=[...m.values()];Spojenia.zive(vlaky);vypocitaj()};
+  zapis();const n=ok;await podrobne();if(moje!=cislo)return;if(ok>n)zapis(); // meskanie mohlo zmenit pripoj, preto druhe kolo
+  nacitane=Date.now();hotovo("Aktualizované práve teraz","ok");stavCas=setTimeout(stavBezny,4000)}
+async function hladajSluzbu(dalej){if(nacitavam&&dalej)return;const moje=++cislo,od=Date.now();nacitavam=true;$("dalsie").disabled=true;
   if(dalej)$("dalsie").textContent="Hľadám ďalšie…";else{toci(true);if(spoje.length)stav("Obnovujem…")}
   if(!spoje.length){$("popis").textContent="Hľadám najbližšie vlaky…";kostry()}
   const p=new URLSearchParams({fromPlace:"sk-zsr_"+z.id,toPlace:"sk-zsr_"+ciel.id,transitModes:"RAIL",directModes:"",numItineraries:"5",detailedTransfers:"false",detailedLegs:"false"});
-  if(dalej&&kurzor)p.set("pageCursor",kurzor);
+  if(dalej&&typeof kurzor=="string")p.set("pageCursor",kurzor);
   const bolo=spoje.length>0,hotovo=async()=>{if(bolo&&!dalej)await new Promise(f=>setTimeout(f,Math.max(0,700-(Date.now()-od))));return moje==cislo}; // obnovenie musi byt vidno, aj ked je bleskove
   try{const d=await stiahni("/api/v5/plan?"+p);if(!await hotovo())return;
-    const nove=(d.itineraries||[]).map(uprav).filter(Boolean),m=new Map((dalej?spoje:[]).map(s=>[s.k,s]));nove.forEach(s=>{if(!m.has(s.k))m.set(s.k,s)});
+    const nove=(d.itineraries||[]).map(x=>uprav(x)).filter(Boolean),m=new Map((dalej?spoje:[]).map(s=>[s.k,s]));nove.forEach(s=>{if(!m.has(s.k))m.set(s.k,s)});
     spoje=[...m.values()].sort((a,b)=>a.o-b.o||a.p-b.p);kurzor=d.nextPageCursor||null;if(!dalej)nacitane=Date.now();nacitavam=false;toci(false);kresli();if(ja&&nastup()!=(trasa?.s||z))hladajCestu();
-    if(dalej){if(!nove.length||!kurzor)$("dalsie").textContent="Ďalšie vlaky už nie sú"}
+    if(dalej){if(!nove.length)$("dalsie").textContent="Ďalšie vlaky už nie sú"}
     else{stav("Aktualizované práve teraz","ok");stavCas=setTimeout(stavBezny,4000)}}
   catch(x){if(!await hotovo())return;nacitavam=false;toci(false);const t=x.kod==-1?"Nie je internet. Skontroluj pripojenie a skús to znova.":x.kod==429?"Priveľa hľadaní naraz. Počkaj minútu a skús to znova.":x.kod==400||x.kod==404||x.kod==422?"Jednu zo staníc služba so spojeniami nepozná.":"Služba so spojeniami teraz neodpovedá. Skús to o chvíľu.";
     if(spoje.length){kresli();stav(`${t} Vidíš údaje z ${cas(nacitane)}.`,"zle-text")}
@@ -132,29 +181,37 @@ const nastup=()=>{const m=prvy()?.nad?.miesto;if(!m?.g)return z;const k=z.id+m.z
 const odhad=s=>{const d=km(ja,s)*1300;return{odhad:true,WALK:{s:d/1.3,m:d,b:[]},BIKE:{s:d/4,m:d,b:[]},CAR:{s:d/9+60,m:d,b:[]}}};
 const sposob=()=>{if(!trasa)return null;if(vybrany&&trasa[vybrany])return vybrany;if(trasa.WALK&&trasa.WALK.s<=1800)return"WALK";return trasa.CAR?"CAR":trasa.BIKE?"BIKE":trasa.WALK?"WALK":null};
 const chodza=()=>{const s=sposob();return s?Math.max(1,Math.ceil(trasa[s].s/60)):0};
-async function hladajCestu(){if(hlada&&trasa)return;const kto=++cc,s=nastup(),od=ja&&{...ja};if(!od||km(od,s)>150){trasa=null;kresliCestu();return}
-  const stara=trasa?.s==s?trasa:null;let t;hlada=true;
-  try{const d=await stiahni("/api/v5/plan?"+new URLSearchParams({fromPlace:od.lat.toFixed(5)+","+od.lon.toFixed(5),toPlace:s.lat+","+s.lon,transitModes:"",directModes:"WALK,BIKE,CAR_DROPOFF",maxDirectTime:"7200",detailedTransfers:"false",detailedLegs:"true"}));t={};
+/* odhad je hned, presna trasa ho o chvilu nahradi; strop podla vzdialenosti, inak sluzba hlada aj pol minuty */
+let hladaS=null;
+async function hladajCestu(){const s=nastup();if(hlada&&hladaS==s)return;const kto=++cc,od=ja&&{...ja};if(!od||km(od,s)>150){trasa=null;kresliCestu();return}
+  const o=odhad(s),stara=trasa?.s==s&&!trasa.odhad?trasa:null;if(!stara){trasa={...o,s,odkial:od,kedy:0,caka:true};kresliCestu(true);if(spoje.length)kresli()}
+  const strop=Math.round(Math.min(3600,Math.max(900,(o.WALK.s<=1800?o.WALK:o.CAR).s*1.7+300))),t={};hlada=true;hladaS=s;
+  try{const d=await stiahni("/api/v5/plan?"+new URLSearchParams({fromPlace:od.lat.toFixed(5)+","+od.lon.toFixed(5),toPlace:s.lat+","+s.lon,transitModes:"",directModes:"WALK,BIKE,CAR_DROPOFF",maxDirectTime:strop,detailedTransfers:"false",detailedLegs:"true"}));
     for(const x of d.direct||[]){const q=x.legs.filter(l=>l.legGeometry?.points);if(!q.length)continue;const k=["CAR","BIKE"].find(k=>q.some(l=>l.mode==k))||"WALK",c={s:x.duration,m:q.reduce((a,l)=>a+(l.distance||0),0),b:q.flatMap(l=>Mapa.rozbal(l.legGeometry.points))};if(!t[k]||c.s<t[k].s)t[k]=c}
     if(!SP.some(p=>t[p[0]]))throw 0}
-  catch{if(kto!=cc)return;hlada=false;if(stara&&!stara.odhad){stara.kedy=Date.now();return}t=odhad(s)}
-  if(kto!=cc)return;hlada=false;trasa={...t,s,odkial:od,kedy:Date.now()};kresliCestu(!stara);if(spoje.length)kresli()}
+  catch{if(kto!=cc)return;hlada=false;if(stara){stara.kedy=Date.now();return}trasa={...o,s,odkial:od,kedy:Date.now()};kresliCestu();if(spoje.length)kresli();return}
+  if(kto!=cc)return;hlada=false;for(const[k]of SP)t[k]||={...o[k],asi:true};
+  trasa={...t,s,odkial:od,kedy:Date.now()};kresliCestu(!stara);if(spoje.length)kresli()}
 function kresliCestu(zarovnat){const c=$("cesta");if(!trasa){c.hidden=true;return}const bola=c.hidden;c.hidden=false;const sp=sposob(),t=trasa[sp];
-  $("sposob").innerHTML=SP.map(([k,n])=>`<button data-k="${k}" aria-pressed="${k==sp}" ${trasa[k]?"":"disabled"}>${n}<b>${trasa[k]?trva(Math.max(1,Math.ceil(trasa[k].s/60))):"–"}</b></button>`).join("");
+  $("sposob").innerHTML=SP.map(([k,n])=>`<button data-k="${k}" aria-pressed="${k==sp}" ${trasa[k]?"":"disabled"}>${n}<b>${trasa[k]?(trasa.odhad||trasa[k].asi?"asi ":"")+trva(Math.max(1,Math.ceil(trasa[k].s/60))):"–"}</b></button>`).join("");
   const p=ja.acc>150?` Poloha je len približná, s odchýlkou asi ${dlzka(ja.acc/1e3)}.${ja.acc>2000?" Ak stanica nesedí, ťukni na názov hore a vyber inú.":""}`:"";
   const m=prvy()?.nad?.miesto,b=trasa.s.zastavka?`Cesta vedie na zastávku ${trasa.s.zastavka}. `:m?.z||m?.t?"Cesta vedie na stanicu, autobus stojí inde. ":"";
-  $("cestaPopis").textContent=(b+(trasa.odhad?"Presná trasa sa nenačítala, časy sú odhad.":"")+p).trim();
+  $("cestaPopis").textContent=((blizsia?`Bližšie je ${blizsia.n}, ale odtiaľto budeš v cieli skôr. `:"")+b+(trasa.odhad&&!trasa.caka?"Presná trasa sa nenačítala, časy sú odhad.":"")+p).trim();
   const ok=Mapa.priprav($("mapa"));$("ramik").hidden=!ok;if(ok){Mapa.stanica(trasa.s,trasa.s.zastavka&&BUS);Mapa.ja(ja);if(bola)Mapa.velkost();Mapa.trasa(t.b.length?t.b:[[ja.lon,ja.lat]],ja,trasa.s,zarovnat||bola)}}
 $("sposob").addEventListener("click",v=>{const b=v.target.closest("[data-k]");if(!b||b.disabled)return;vybrany=b.dataset.k;kresliCestu(true);if(spoje.length)kresli()});
 const celaMapa=a=>{if(a==$("cesta").classList.contains("cela"))return;$("cesta").classList.toggle("cela",a);document.body.style.overflow=a?"hidden":"";Mapa.pohyb(a);Mapa.velkost()};
 $("zvacsi").onclick=()=>celaMapa(true);$("zmensi").onclick=()=>celaMapa(false);$("cela").onclick=()=>Mapa.ukaz();
-function meska(u){if(u.zrusene)return`<small class="zle-text">zrušený</small>`;if(!u.zive)return`<small>meškanie nehlásené</small>`;const m=min(u.o-u.op);return m>0?`<small class="zle-text">mešká ${m} min</small>`:"<small>ide načas</small>"}
-function kresli(){const t=Date.now();$("dalsie").textContent="Neskoršie vlaky";$("dalsie").disabled=!kurzor;
-  const zive=spoje.filter(s=>s.o>t-3e4),w=chodza(),stihne=s=>!(w&&w<=120&&s.o-t<w*6e4),ide=zive.filter(s=>!s.zrusene),n=ide.find(s=>!s.obch&&stihne(s))||ide.find(stihne)||ide.find(s=>!s.obch)||ide[0];
+function meska(u){if(u.zrusene)return`<small class="zle-text">zrušený</small>`;if(!u.zive)return zistujem&&u.op-Date.now()<108e5?"<small></small>":`<small>meškanie nehlásené</small>`;const m=min(u.o-u.op);return m>0?`<small class="zle-text">mešká ${m} min</small>`:"<small>ide načas</small>"}
+/* prvy vlak, ktory sa da stihnut */
+const stihne=s=>{const w=chodza();return!(w&&w<=120&&s.o-Date.now()<w*6e4)};
+const vyznacene=()=>{const ide=spoje.filter(s=>s.o>Date.now()-3e4&&!s.zrusene);return ide.find(s=>!s.obch&&stihne(s))||ide.find(stihne)||ide.find(s=>!s.obch)||ide[0]};
+function kresli(){const t=Date.now();$("dalsie").textContent=kurzor||!spoje.length?"Neskoršie vlaky":"Ďalšie vlaky už nie sú";$("dalsie").disabled=!kurzor;
+  const zive=spoje.filter(s=>s.o>t-3e4),n=vyznacene();
   $("popis").innerHTML=n?`<span class="zle-text">${vystraha()}</span>`:spoje.length?"Tieto vlaky už odišli. Obnov hľadanie.":"Žiadne vlakové spojenie sa nenašlo.";$("paticka").hidden=false;
   $("spoje").innerHTML=zive.map(s=>{const i=spoje.indexOf(s),u=s.useky,pr=u.length-1,ost=u.slice(1).find(x=>x.zrusene);
     const pz=s.zrusene||stihne(s)?"":`${SP.find(p=>p[0]==sposob())[1].toLowerCase()} asi nestihneš`,cak=u.slice(1).map((x,j)=>Math.max(0,min(x.o-u[j].p)));
-    const info=[s.obch?"obchádzka, vraciaš sa späť":"",pr?"":!u[0].nad?"priamy vlak":u[0].nad.cely?"bez prestupu":"",den(s.o)!=den(t)?den(s.o):"",pz].filter(Boolean).join(", ");
+    const zo=u[0].body[0],do_=u.at(-1).body.at(-1);
+    const info=[zo&&zo!=z?`zo stanice ${e(zo.n)}`:"",do_&&do_!=ciel?`do stanice ${e(do_.n)}`:"",s.obch?"obchádzka, vraciaš sa späť":"",pr?"":!u[0].nad?"priamy vlak":u[0].nad.cely?"bez prestupu":"",den(s.o)!=den(t)?den(s.o):"",pz].filter(Boolean).join(", ");
     return`<button class="karta spoj${s==n?" vybrana":""}${s.obch?" obch":""}${pr?" sprestupom":""}" data-i="${i}"><div><b>${cas(s.o)} – ${cas(s.p)}</b><span>${trva(min(s.p-s.o))}</span></div>
     ${pr?`<strong class="pr"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 8h14l-4-4M20 16H6l4 4"/></svg>${pr} ${pr==1?"prestup":pr<5?"prestupy":"prestupov"}: ${u.slice(1).map(x=>e(x.od)).join(", ")}</strong>`:""}${u.map((x,j)=>x.nad?`<strong class="pr">${BUS}<span>${e(oAutobuse(x,!j))}</span></strong>`:"").join("")}
     <span class="pas">${u.map((x,j)=>`${j?`<i class="${cak[j-1]<6?"kratky":""}">${cak[j-1]} min</i>`:""}<em style="flex-grow:${Math.max(1,min(x.p-x.o))}">${x.nad?.cely?BUS:""}${e(x.vlak.replace(/ /g,"\u00a0"))}</em>`).join("")}</span>
@@ -168,9 +225,9 @@ $("trasa").onclick=()=>{if(!z||cakaCiel)return;const c=ciel;vyberOdkial(()=>chod
 /* pisat sa da hned: kurzor v poli a otvorena klavesnica */
 function zaostri(){if($("domov").hidden||okno.open)return;$("kam").focus({preventScroll:true});Most.klavesnica?.()}
 window.zaostri=zaostri;
-function domov(ticho){celaMapa(false);cakaCiel=null;toci(false);if(!rucne&&ja)z=null;cc++;hlada=false;trasa=null;cislo++;nacitavam=false;$("vysledky").hidden=true;$("domov").hidden=false;$("kam").value="";ciel=null;navrhy();scrollTo(0,0);if(ticho!==true){if(cakaObnova)return location.reload();rucne=false;if(ja)window.poloha(ja.lat,ja.lon,ja.acc);else{z=null}zaostri()}}
+function domov(ticho){celaMapa(false);cakaCiel=null;toci(false);if(!rucne&&ja)z=null;cc++;hlada=false;trasa=null;cislo++;nacitavam=false;$("vysledky").hidden=true;$("domov").hidden=false;$("kam").value="";ciel=null;Spojenia.zive();navrhy();scrollTo(0,0);if(ticho!==true){if(cakaObnova)return location.reload();rucne=false;if(ja)window.poloha(ja.lat,ja.lon,ja.acc);else{z=null}zaostri()}}
 $("spat").onclick=()=>domov();
-$("info").onclick=()=>{const a=window.ADRESA||"";otvor(`<h2>O appke</h2><p>Stihnem je neoficiálna appka, nepatrí Železniciam SR ani žiadnemu dopravcovi.</p><p>${e(oDatach())}</p><p>Spojenia a meškania dáva služba Transitous z otvorených dát ŽSR. Appka vynecháva vlaky, ktoré predbehne neskorší a rýchlejší.</p>${window.VYLUKY?`<p>Náhradné autobusy dopĺňa zo zoznamu výluk ZSSK, naposledy ${den(VYLUKY.overene)} o ${cas(VYLUKY.overene)}.${VYLUKY.zoznam.filter(v=>v.podla).map(v=>` ${e(v.z)} – ${e(v.k)} je podľa ${e(v.podla)}.`).join("")}</p>`:""}<p>Na výpočet cesty na stanicu sa tvoja poloha posiela službe Transitous. Mapu dáva OpenFreeMap, ktorý vidí, akú oblasť si prezeráš. Čas autom je bez zápch a parkovania.</p>${a?"":`<label class="pole"><small>Kontakt pre Transitous (e-mail alebo web)</small><input id="kontakt" autocomplete="off" value="${e(pam.get("kontakt",""))}"></label><p class="tlmene">Služba žiada kontakt na autora appky, posiela sa s každým hľadaním.</p>`}<p class="drobne">${window.WEB?'<a href="sukromie.html">Súkromie</a>, ':""}<a href="https://transitous.org/sources/">Zdroje dát</a>, <a href="https://www.openstreetmap.org/copyright">© OpenStreetMap</a>, <a href="https://openfreemap.org">OpenFreeMap</a>${a?`, <a href="${e(a)}">Autor a kód</a>`:""}</p>`);const k=$("kontakt");if(k)k.oninput=()=>pam.set("kontakt",k.value.trim())};
+$("info").onclick=()=>{const a=window.ADRESA||"";otvor(`<h2>O appke</h2><p>Stihnem je neoficiálna appka, nepatrí Železniciam SR ani žiadnemu dopravcovi.</p><p>${e(oDatach())}</p><p>Spojenia počíta appka sama z otvoreného cestovného poriadku ŽSR, preto fungujú aj bez internetu. Meškania dáva služba Transitous. Appka vynecháva vlaky, ktoré predbehne neskorší a rýchlejší.</p>${window.VYLUKY?`<p>Náhradné autobusy dopĺňa zo zoznamu výluk ZSSK, naposledy ${den(VYLUKY.overene)} o ${cas(VYLUKY.overene)}.${VYLUKY.zoznam.filter(v=>v.podla).map(v=>` ${e(v.z)} – ${e(v.k)} je podľa ${e(v.podla)}.`).join("")}</p>`:""}<p>Na výpočet cesty na stanicu sa tvoja poloha posiela službe Transitous. Mapu dáva OpenFreeMap, ktorý vidí, akú oblasť si prezeráš. Čas autom je bez zápch a parkovania.</p>${naposledy().length?`<p>Posledné ciele si pamätá iba tento telefón. <button class="odkaz" id="zabudni">Zabudnúť ich</button></p>`:""}${a?"":`<label class="pole"><small>Kontakt pre Transitous (e-mail alebo web)</small><input id="kontakt" autocomplete="off" value="${e(pam.get("kontakt",""))}"></label><p class="tlmene">Služba žiada kontakt na autora appky, posiela sa s každým hľadaním.</p>`}<p class="drobne">${window.WEB?'<a href="sukromie.html">Súkromie</a>, ':""}<a href="https://transitous.org/sources/">Zdroje dát</a>, <a href="https://www.openstreetmap.org/copyright">© OpenStreetMap</a>, <a href="https://openfreemap.org">OpenFreeMap</a>${a?`, <a href="${e(a)}">Autor a kód</a>`:""}</p>`);const k=$("kontakt");if(k)k.oninput=()=>pam.set("kontakt",k.value.trim());const v=$("zabudni");if(v)v.onclick=()=>{pam.set("ciele",[]);v.parentElement.textContent="Posledné ciele sú zabudnuté."}};
 document.addEventListener("click",v=>{const a=v.target.closest("a[href^=https]");if(a){v.preventDefault();Most.otvor(a.href)}});
 
 /* zivot appky */
@@ -181,6 +238,9 @@ window.navrat=()=>{const m=odchod?min(Date.now()-odchod):0;if(!odchod)return;odc
 setInterval(()=>{if($("vysledky").hidden||document.hidden||!spoje.length||nacitavam||cakaCiel)return;if(!okno.open)kresli();if(Date.now()-nacitane>18e4&&spoje.length<=8&&!okno.open)hladaj()},15e3);
 if(window.SKUSKA){window.S0=i=>S[i];window.cestaT=cesta;window.kmT=km}
 navrhy();Most.poloha();
-/* ?kam=5613206 alebo ?kam=Trnava: odkaz z inej stranky rovno hlada */
-{const u=new URL(location),k=u.searchParams.get("kam"),s=k&&(podlaId.get(k)||najdi(k)[0]);if(k!=null){u.searchParams.delete("kam");history.replaceState(history.state,"",u)}if(s)chod(s);else zaostri()}
+/* ?kam=5613206 alebo ?kam=Trnava: odkaz z inej stranky rovno hlada; s ?od= sa na polohu nepyta */
+{const u=new URL(location),n=x=>{const k=u.searchParams.get(x);return k&&(podlaId.get(k)||najdi(k)[0])},s=n("kam"),o=n("od");if(u.searchParams.has("kam")){u.searchParams.delete("kam");u.searchParams.delete("od");history.replaceState(history.state,"",u)}
+  if(s&&o&&s!=o){z=o;rucne=true}if(s)chod(s);else zaostri()}
+setInterval(()=>{if(!$("domov").hidden&&!document.hidden&&!$("kam").value&&!okno.open)navrhy()},15e3);
+addEventListener("online",()=>{if(!$("vysledky").hidden&&z&&!cakaCiel&&!nacitavam)hladaj()});
 }

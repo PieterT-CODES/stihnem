@@ -32,6 +32,7 @@ dialog.zdola{text-align:left;max-height:88dvh;overflow:auto}dialog h2{text-align
 #mapa .maplibregl-ctrl-attrib{margin:6px;padding:2px 7px;min-height:0;border-radius:5px;background:color-mix(in srgb,var(--podklad) 82%,transparent);font:500 11px/1.4 var(--text);color:var(--mut)}#mapa .maplibregl-ctrl-attrib-button{display:none}#mapa .maplibregl-ctrl-attrib-inner{display:block}#mapa .maplibregl-ctrl-attrib a{color:inherit;text-decoration:none}
 #paticka{display:flex;flex-direction:column;align-items:center;gap:4px}.odkaz{min-height:44px;padding:0 6px;font-size:15px;text-decoration:underline;text-decoration-thickness:2px;text-underline-offset:4px;color:var(--ink)}
 #domov>h1{margin-bottom:0}#popis:empty,#popis:has(>span:empty),#cestaPopis:empty,#navrhy:empty{display:none}
+.naposledy{margin:14px 0 0;font-size:19px;text-align:center}.riadok small{display:block;font-weight:500;font-size:15px;line-height:1.3;color:var(--mut)}.riadok>:last-child:not(:first-child):has(b){text-align:right}.riadok b{font:600 21px/1.2 var(--nadpis);font-variant-numeric:lining-nums tabular-nums}
 .navod{list-style:none;margin:14px 0 0;padding:0 6px}.navod li{display:grid;grid-template-columns:38px minmax(0,1fr);gap:16px;min-height:68px;position:relative;font-weight:600}.navod li>span{padding-top:7px;line-height:1.25}.navod small{display:block;font-weight:500;font-size:15px;color:var(--mut)}
 .navod i{display:grid;place-items:center;justify-self:center;width:38px;height:38px;position:relative;z-index:1}.navod .stvorec{border-radius:7px;background:var(--ink)}.navod svg{width:24px;height:24px;fill:none;stroke:#F1F2EE;stroke-width:2.2;stroke-linecap:round;stroke-linejoin:round}
 .navod .bod::before{content:"";width:22px;height:22px;border-radius:50%;background:var(--farba);border:4px solid #F1F2EE;outline:2px solid var(--farba)}
@@ -77,5 +78,6 @@ dialog.zdola{text-align:left;max-height:88dvh;overflow:auto}dialog h2{text-align
 <script src="maplibre-gl.js"></script>
 <script src="mapa.js"></script>
 <script>/*ZRNO*/</script>
+<script src="spojenia.js"></script>
 <script src="appka.js"></script>
 </body></html>

@@ -8,7 +8,7 @@ for t,v,n in(('Hanken Grotesk',500,'HankenGrotesk_500Medium'),('Hanken Grotesk',
     shutil.copy(f'styl/{n}.ttf',o);P+=f'@font-face{{font-family:"{t}";font-weight:{v};src:url({n}.ttf)}}\n'
 h=open('web/appka.html').read().replace('/*STYL*/',P+open(S+'zrno-cisla.css').read()+css).replace('/*ZRNO*/',open(S+'zrno.js').read())
 open(o+'/index.html','w').write(h)
-for f in('stanice.js','vyluky.js','appka.js','mapa.js'):shutil.copy('web/'+f,o)
+for f in('stanice.js','vyluky.js','poriadok.js','spojenia.js','appka.js','mapa.js'):shutil.copy('web/'+f,o)
 for f in('maplibre-gl.js','maplibre-gl.css'):shutil.copy('mapa/'+f,o)
 a=open('adresa.txt').read().strip() if os.path.exists('adresa.txt') else ''
 open(o+'/adresa.js','w').write('/* adresa projektu na GitHube; na webe sa odvodi aj sama */\nwindow.ADRESA='+repr(a)+'||(/^([^.]+)\\.github\\.io$/.test(location.hostname)?"https://github.com/"+location.hostname.split(".")[0]+"/"+(location.pathname.split("/")[1]||location.hostname):"");\n')

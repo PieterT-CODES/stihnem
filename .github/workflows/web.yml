@@ -31,7 +31,7 @@ jobs:
           python3 doprava.py /tmp/zsr.zip
           python3 poriadok.py /tmp/zsr.zip
           cp web/poriadok.js docs/poriadok.js
-          [ "${{ github.ref_name }}" = main ] || node test/porovnaj.mjs 90 23 || true
+          [ "${{ github.ref_name }}" = main ] || node test/zive.mjs || true
       - name: Obnov vyluky
         continue-on-error: true
         run: |
@@ -45,6 +45,15 @@ jobs:
           /tmp/v/bin/python plan.py
       - name: Zloz stranky o vylukach
         run: python3 stranky.py
+      - name: Skuska so zivou sluzbou
+        if: github.ref_name != 'main'
+        continue-on-error: true
+        run: |
+          python3 -m venv /tmp/v2
+          /tmp/v2/bin/pip -q install playwright pillow
+          /tmp/v2/bin/python web.py
+          /tmp/v2/bin/python test/zivo.py
+          git checkout docs || true
       - name: Uloz zmenu
         continue-on-error: true
         run: |
