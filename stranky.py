@@ -477,8 +477,9 @@ def stranka_trate(t, vsetky, D_, dnes, meta):
 <p class="stare"{" hidden" if not STARE else ""}>Táto stránka sa dlhšie neaktualizovala. Pred cestou si výluku over <a href="https://www.zssk.sk/vyluky/">na webe ZSSK</a>.</p></div>
 <div class="akcie">''']
     slovo = 'spoj' if nad else 'vlak'
-    for i, (kam, st) in enumerate(t.ciele):
-        c.append(f'<a class="tlacidlo{"" if not i else " druhe"}" href="../../?kam={PODLA[st]}" rel="nofollow">Najbližší {slovo} {E(kam)}</a>')
+    for i, (kam, st) in enumerate(t.ciele):  # odkaz ma aj vychodisko z druheho konca trate, aby appka nemusela cakat na polohu
+        odkial = t.ciele[0 if i == 1 else 1][1]
+        c.append(f'<a class="tlacidlo{"" if not i else " druhe"}" href="../../?kam={PODLA[st]}&amp;od={PODLA[odkial]}" rel="nofollow">Najbližší {slovo} {E(kam)}</a>')
     c.append('</div>\n</section>')
     if nad:
         c.append(premavka(t, meta['dop'], True))

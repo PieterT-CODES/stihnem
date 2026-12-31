@@ -1,0 +1,21 @@
+# Appka proti skutocnej sluzbe Transitous: sedia vlaky, ako rychlo odpovie, co ukaze. Nic nezverejnuje.
+name: Skuska
+on:
+  push:
+    branches: [vyluky]
+    paths: [web/**, test/zive.mjs, test/zivo.py, .github/workflows/skuska.yml]
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  skuska:
+    runs-on: ubuntu-latest
+    timeout-minutes: 12
+    steps:
+      - uses: actions/checkout@v7
+      - run: node test/zive.mjs
+      - run: |
+          python3 -m venv /tmp/v
+          /tmp/v/bin/pip -q install playwright pillow
+          /tmp/v/bin/python web.py
+          /tmp/v/bin/python test/zivo.py

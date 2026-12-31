@@ -1,4 +1,5 @@
-# Nahradne autobusy a odkaz ?kam= na zlozenom webe (docs). Spojenia su napodobnene, zoznam vyluk je skutocny.
+# Nahradne autobusy a odkaz ?kam= na zlozenom webe (docs) v zaloznom rezime, ked appka nema cestovny poriadok a pyta sa sluzby.
+# Spojenia su napodobnene, zoznam vyluk je skutocny. Vypocet v telefone skusa telefon.py.
 import json, re, datetime as D, mimetypes, os, sys, urllib.parse
 from playwright.sync_api import sync_playwright
 ST = {s[1]: s for s in json.loads(re.search(r'window\.STANICE=(\[.*?\]);\n', open('docs/stanice.js').read(), re.S)[1])}
@@ -26,6 +27,8 @@ def spust(g, spoje, poloha, kam, vyluky=VYL, url=W, sirka=390):
             return r.fulfill(json={'itineraries': [{'legs': s} for s in spoje], 'nextPageCursor': 'x'}, headers={'access-control-allow-origin': '*'})
         if u.startswith(W):
             f = u[len(W):].split('?')[0] or 'index.html'
+            if f == 'poriadok.js':
+                return r.fulfill(status=404)
             if f == 'vyluky.js':
                 return r.fulfill(status=404) if vyluky is None else r.fulfill(body=vyluky, content_type='text/javascript')
             return r.fulfill(path='docs/' + f, content_type=mimetypes.guess_type(f)[0] or 'application/octet-stream') if os.path.isfile('docs/' + f) else r.fulfill(status=404)
@@ -74,8 +77,8 @@ with sync_playwright() as pw:
     stara = cast.replace(str(dnes + D.timedelta(2)), str(dnes - D.timedelta(1))); p = spust(b, [[usek('Os 4304', TR, 40, 100)]], DS, 'bratislava n', stara); ok('priamy vlak' in p.inner_text('.vybrana'), 'po skončení výluky je to zase vlak')
     p = spust(b, [[usek('Os 2422', SKALICA, 40, 84)]], KUTY, 'skalica', None); ok('priamy vlak' in p.inner_text('.vybrana'), 'bez zoznamu výluk appka funguje')
 
-    p = spust(b, [[usek('Os 3007', ['Trnava', 'Cífer', 'Bratislava hl.st.'], 40, 80)]], TRNAVA, None, url=W + '?kam=5613206&poloha=48.3775,17.5872'); ok(p.inner_text('#trasa') == 'Trnava – Bratislava hl.st.' and 'kam=' not in p.url and 'poloha=' in p.url, 'odkaz ?kam=číslo ' + p.url)
-    p = spust(b, [[usek('Os 3007', ['Trnava', 'Cífer', 'Bratislava hl.st.'], 40, 80)]], TRNAVA, None, url=W + '?kam=bratislava hl'); ok(p.inner_text('#trasa') == 'Trnava – Bratislava hl.st.', 'odkaz ?kam=názov')
+    p = spust(b, [[usek('Os 3007', ['Trnava', 'Cífer', 'Bratislava hl.st.'], 40, 80)]], TRNAVA, None, url=W + '?kam=5613206&poloha=48.3775,17.5872'); ok(p.inner_text('#trasa') == 'Trnava – Bratislava hl.\xa0st.' and 'kam=' not in p.url and 'poloha=' in p.url, 'odkaz ?kam=číslo ' + p.url)
+    p = spust(b, [[usek('Os 3007', ['Trnava', 'Cífer', 'Bratislava hl.st.'], 40, 80)]], TRNAVA, None, url=W + '?kam=bratislava hl'); ok(p.inner_text('#trasa') == 'Trnava – Bratislava hl.\xa0st.', 'odkaz ?kam=názov')
     p = spust(b, [], TRNAVA, None, url=W + '?kam=neznama'); ok(p.is_visible('#domov') and p.evaluate('document.activeElement.id') == 'kam', 'neznámy cieľ v odkaze')
     p = spust(b, [[usek('Os 2425', SKALICA[::-1][2:], 40, 70), usek('Os 2620', ['Kúty', 'Šaštín-Stráže', 'Senica', 'Trnava'], 85, 170)]], HOLIC, 'trnava', sirka=360); ok(sirka(p), 'šírka 360'); p.screenshot(path='test/n6.png', full_page=True)
     b.close()

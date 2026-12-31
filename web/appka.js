@@ -115,11 +115,11 @@ const oAutobuse=(u,prvy)=>{const n=u.nad,m=n.miesto;return prvy&&m?m.x?"Náhradn
 /* spojenia */
 function ukazVysledky(nadpis){spoje=[];kurzor=null;trasa=null;vybrany=null;pocet=5;zrusene=[];nacitane=0;Spojenia.zive();$("domov").hidden=true;$("vysledky").hidden=false;$("cesta").hidden=true;$("paticka").hidden=true;scrollTo(0,0);$("trasa").textContent=nadpis;stav("")}
 async function chod(s){ciel=s;blizsia=null;$("kam").blur();Most.zavriKlavesnicu?.();
-  if(!z&&!bez0){cislo++;cc++;hlada=false;nacitavam=false;cakaCiel=s;Most.potrebujePolohu?.();ukazVysledky(s.n);$("popis").textContent="Zisťujem, kde si…";kostry();return}
+  if(!z&&!bez0){cislo++;cc++;hlada=false;nacitavam=false;cakaCiel=s;Most.potrebujePolohu?.();ukazVysledky(s.n);$("popis").innerHTML='Zisťujem, kde si…<br><button class="odkaz" id="rucne">Zadať stanicu ručne</button>';$("rucne").onclick=()=>{domov(true);ciel=s;vyberOdkial(()=>chod(s))};kostry();return}
   if(!z){domov(true);ciel=s;return vyberOdkial(()=>chod(s),bez0)}
   if(s==z){domov(true);ciel=s;return vyberOdkial(()=>chod(s),`Najbližšia stanica k tebe je práve ${s.n}. Vyber inú, z ktorej chceš ísť.`)}
   const moje=++cislo;cc++;hlada=false;nacitavam=false;zapamataj(s);
-  if(!Spojenia.pripravene()){ukazVysledky(rucne?`${z.n} – ${s.n}`:s.n);$("popis").textContent="Hľadám najbližšie vlaky…";kostry();await Promise.race([poriadok,new Promise(f=>setTimeout(f,2500))]);if(moje!=cislo)return}
+  if(!Spojenia.pripravene()){ukazVysledky(rucne?`${z.n} – ${s.n}`:s.n);$("popis").textContent="Hľadám najbližšie vlaky…";kostry();toci(true);await Promise.race([poriadok,new Promise(f=>setTimeout(f,2500))]);if(moje!=cislo)return}
   if(ja&&!rucne){const x=najlepsia(s,Date.now()),n=okolo()[0].s;if(x){z=podlaId.get(x.id);if(z!=n&&n!=s)blizsia=n}}
   ukazVysledky(`${z.n} – ${s.n}`);hladaj();if(ja)hladajCestu()}
 const kostry=()=>$("spoje").innerHTML=`<div class="kostra vys"></div>`.repeat(3);

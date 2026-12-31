@@ -41,8 +41,8 @@ const prestupov=e=>{let n=0;while(e=e.n)n++;return n};
 
 function vyberSpojenia(s,z,od){const v=[];
   for(const[u,m]of[[z,0],...(peso[z]||[])])for(const L of s.prof[u]||[])for(const e of L)if(e.d-m>=od)v.push({e,d:e.d-m,a:e.a,n:prestupov(e)});
-  // o prestup viac sa oplati, len ak usetri aspon 5 minut
-  return v.filter(x=>!v.some(y=>y!=x&&y.d>=x.d&&y.n<=x.n&&y.a<=x.a+5*(x.n-y.n)&&(y.d>x.d||y.n<x.n||y.a<x.a||v.indexOf(y)<v.indexOf(x)))).sort((a,b)=>a.d-b.d||a.a-b.a)}
+  // o prestup viac sa oplati, len ak usetri aspon 5 minut; o prestup menej, len ak trva najviac o hodinu dlhsie
+  return v.filter(x=>!v.some(y=>y!=x&&y.d>=x.d&&y.a<=x.a+(y.n>x.n?60:5)*(x.n-y.n)&&(y.d>x.d||y.n!=x.n||y.a<x.a||v.indexOf(y)<v.indexOf(x)))).sort((a,b)=>a.d-b.d||a.a-b.a)}
 
 /* oznacenie vlaku, pod akym ho pozna sluzba Transitous: den a cas odchodu z prvej stanice, cislo z grafikonu */
 const idVlaku=(d,j)=>`${d}_${String(Math.floor(j[3]/60)).padStart(2,0)}:${String(j[3]%60).padStart(2,0)}_sk-zsr_${j[5]}`;

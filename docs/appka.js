@@ -2,9 +2,9 @@
 {
 const $=i=>document.getElementById(i),e=s=>String(s??"").replace(/[&<>"']/g,c=>`&#${c.charCodeAt(0)};`);
 /* nazvy z grafikonu su skratene: Nové Mesto n.Váhom -> Nové Mesto nad Váhom */
-const pekne=n=>[[/ n\.Rim\.-/," nad Rimavicou-"],[/ n\.L\./," nad Labem "],[/ n\.Mor\.-/," nad Moravou-"],[/ p\.Sv\./," pod Svatým "],[/ n\. ?(?=\S)/," nad "],[/ p\. ?(?=\S)/," pod "],[/ b\. ?(?=\S)/," bei "],[/ ?hl\. ?st\./," hl. st."],[/ ?hl\. ?n\./," hl. n."],[/ osob\. ?st\./," os. st."],[/ nákl\. ?st\./," nákladná stanica"],[/N\. ?Mesto/,"Nové Mesto"],[/N\. ?Ves/,"Nová Ves"],[/ predm\./," predmestie"],[/ (zast|z)\./," zastávka"],[/Spiš\./,"Spišská "],[/Bohuslav\.$/,"Bohuslavice"],[/ Jas\.$/," Jaskyňa"],[/Uh\.Hrad\./,"Uherského Hradiště"],[/Č\.Těš\./,"Českého Těšína"],[/-zariečie/,"-Záriečie"]].reduce((t,[a,b])=>t.replace(a,b),n);
+const pekne=n=>[[/ n\.Rim\.-/," nad Rimavicou-"],[/ n\.L\./," nad Labem "],[/ n\.Mor\.-/," nad Moravou-"],[/ p\.Sv\./," pod Svatým "],[/ n\. ?(?=\S)/," nad "],[/ p\. ?(?=\S)/," pod "],[/ b\. ?(?=\S)/," bei "],[/ ?hl\. ?st\./," hl.\u00a0st."],[/ ?hl\. ?n\./," hl.\u00a0n."],[/ osob\. ?st\./," os.\u00a0st."],[/ nákl\. ?st\./," nákladná stanica"],[/N\. ?Mesto/,"Nové Mesto"],[/N\. ?Ves/,"Nová Ves"],[/ predm\./," predmestie"],[/ (zast|z)\./," zastávka"],[/Spiš\./,"Spišská "],[/Bohuslav\.$/,"Bohuslavice"],[/ Jas\.$/," Jaskyňa"],[/Uh\.Hrad\./,"Uherského Hradiště"],[/Č\.Těš\./,"Českého Těšína"],[/-zariečie/,"-Záriečie"]].reduce((t,[a,b])=>t.replace(a,b),n);
 /* ine mena, pod ktorymi ludia stanicu hladaju */
-const INAK=[[/hl\. st\./,"hlavna stanica"],[/hl\. n\./,"hlavni nadrazi hlavna stanica"],[/os\. st\./,"osobna stanica"],[/^Wien/,"Vieden"],[/^Praha/,"Prague"],[/^Budapest/,"Budapest"],[/^Berlin/,"Berlin"],[/^Dresden/,"Drazdany"],[/^Kraków/,"Krakov"],[/^Zürich/,"Curych"],[/^München/,"Mnichov"],[/^Warszawa/,"Varsava"],[/^Flughafen Wien/,"letisko Vieden Schwechat"]];
+const INAK=[[/ hl\.\sst\./,"hlavna stanica"],[/ hl\.\sn\./,"hlavni nadrazi hlavna stanica"],[/ os\.\sst\./,"osobna stanica"],[/^Wien/,"Vieden"],[/^Praha/,"Prague"],[/^Budapest/,"Budapest"],[/^Berlin/,"Berlin"],[/^Dresden/,"Drazdany"],[/^Kraków/,"Krakov"],[/^Zürich/,"Curych"],[/^München/,"Mnichov"],[/^Warszawa/,"Varsava"],[/^Flughafen Wien/,"letisko Vieden Schwechat"]];
 const S=STANICE.map(([id,n,lat,lon,p])=>({id,n:pekne(n),sk:n,lat,lon,p})),podlaId=new Map(S.map(s=>[s.id,s]));
 const bez=s=>s.normalize("NFD").replace(/[\u0300-\u036f]/g,"").toLowerCase().replace(/[^a-z0-9]+/g," ").trim();
 S.forEach(s=>{s.b=bez(s.n);s.w=[...new Set([s.n,s.sk,...INAK.filter(x=>x[0].test(s.n)).map(x=>x[1])].flatMap(x=>bez(x).split(" ")))]});
@@ -115,11 +115,11 @@ const oAutobuse=(u,prvy)=>{const n=u.nad,m=n.miesto;return prvy&&m?m.x?"Náhradn
 /* spojenia */
 function ukazVysledky(nadpis){spoje=[];kurzor=null;trasa=null;vybrany=null;pocet=5;zrusene=[];nacitane=0;Spojenia.zive();$("domov").hidden=true;$("vysledky").hidden=false;$("cesta").hidden=true;$("paticka").hidden=true;scrollTo(0,0);$("trasa").textContent=nadpis;stav("")}
 async function chod(s){ciel=s;blizsia=null;$("kam").blur();Most.zavriKlavesnicu?.();
-  if(!z&&!bez0){cislo++;cc++;hlada=false;nacitavam=false;cakaCiel=s;Most.potrebujePolohu?.();ukazVysledky(s.n);$("popis").textContent="Zisťujem, kde si…";kostry();return}
+  if(!z&&!bez0){cislo++;cc++;hlada=false;nacitavam=false;cakaCiel=s;Most.potrebujePolohu?.();ukazVysledky(s.n);$("popis").innerHTML='Zisťujem, kde si…<br><button class="odkaz" id="rucne">Zadať stanicu ručne</button>';$("rucne").onclick=()=>{domov(true);ciel=s;vyberOdkial(()=>chod(s))};kostry();return}
   if(!z){domov(true);ciel=s;return vyberOdkial(()=>chod(s),bez0)}
   if(s==z){domov(true);ciel=s;return vyberOdkial(()=>chod(s),`Najbližšia stanica k tebe je práve ${s.n}. Vyber inú, z ktorej chceš ísť.`)}
   const moje=++cislo;cc++;hlada=false;nacitavam=false;zapamataj(s);
-  if(!Spojenia.pripravene()){ukazVysledky(rucne?`${z.n} – ${s.n}`:s.n);$("popis").textContent="Hľadám najbližšie vlaky…";kostry();await Promise.race([poriadok,new Promise(f=>setTimeout(f,2500))]);if(moje!=cislo)return}
+  if(!Spojenia.pripravene()){ukazVysledky(rucne?`${z.n} – ${s.n}`:s.n);$("popis").textContent="Hľadám najbližšie vlaky…";kostry();toci(true);await Promise.race([poriadok,new Promise(f=>setTimeout(f,2500))]);if(moje!=cislo)return}
   if(ja&&!rucne){const x=najlepsia(s,Date.now()),n=okolo()[0].s;if(x){z=podlaId.get(x.id);if(z!=n&&n!=s)blizsia=n}}
   ukazVysledky(`${z.n} – ${s.n}`);hladaj();if(ja)hladajCestu()}
 const kostry=()=>$("spoje").innerHTML=`<div class="kostra vys"></div>`.repeat(3);
@@ -196,7 +196,7 @@ function kresliCestu(zarovnat){const c=$("cesta");if(!trasa){c.hidden=true;retur
   $("sposob").innerHTML=SP.map(([k,n])=>`<button data-k="${k}" aria-pressed="${k==sp}" ${trasa[k]?"":"disabled"}>${n}<b>${trasa[k]?(trasa.odhad||trasa[k].asi?"asi ":"")+trva(Math.max(1,Math.ceil(trasa[k].s/60))):"–"}</b></button>`).join("");
   const p=ja.acc>150?` Poloha je len približná, s odchýlkou asi ${dlzka(ja.acc/1e3)}.${ja.acc>2000?" Ak stanica nesedí, ťukni na názov hore a vyber inú.":""}`:"";
   const m=prvy()?.nad?.miesto,b=trasa.s.zastavka?`Cesta vedie na zastávku ${trasa.s.zastavka}. `:m?.z||m?.t?"Cesta vedie na stanicu, autobus stojí inde. ":"";
-  $("cestaPopis").textContent=((blizsia?`Bližšie máš stanicu ${blizsia.n}, odtiaľto si však v cieli skôr. `:"")+b+(trasa.odhad&&!trasa.caka?"Presná trasa sa nenačítala, časy sú odhad.":"")+p).trim();
+  $("cestaPopis").textContent=((blizsia?`Bližšie je ${blizsia.n}, ale odtiaľto budeš v cieli skôr. `:"")+b+(trasa.odhad&&!trasa.caka?"Presná trasa sa nenačítala, časy sú odhad.":"")+p).trim();
   const ok=Mapa.priprav($("mapa"));$("ramik").hidden=!ok;if(ok){Mapa.stanica(trasa.s,trasa.s.zastavka&&BUS);Mapa.ja(ja);if(bola)Mapa.velkost();Mapa.trasa(t.b.length?t.b:[[ja.lon,ja.lat]],ja,trasa.s,zarovnat||bola)}}
 $("sposob").addEventListener("click",v=>{const b=v.target.closest("[data-k]");if(!b||b.disabled)return;vybrany=b.dataset.k;kresliCestu(true);if(spoje.length)kresli()});
 const celaMapa=a=>{if(a==$("cesta").classList.contains("cela"))return;$("cesta").classList.toggle("cela",a);document.body.style.overflow=a?"hidden":"";Mapa.pohyb(a);Mapa.velkost()};

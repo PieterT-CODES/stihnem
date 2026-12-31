@@ -1,6 +1,6 @@
 # Cely cestovny poriadok vlakov v jednom malom subore pre appku: web/poriadok.js z grafikonu ZSR (GTFS).
 # Pouzitie: python3 poriadok.py cesta/zsr.zip
-import base64, csv, datetime as D, io, json, sys, time, zipfile
+import base64, csv, datetime as D, io, json, sys, zipfile
 
 import doprava
 
@@ -57,7 +57,7 @@ def zloz(zdroj, dnes=None):
     for x in ja:  # prazdny nazov a najcastejsi dopravca sa nezapisuju
         while x and x[-1] in ('', 0) and len(x) > 6:
             x.pop()
-    return {'v': 1, 'od': od.strftime('%Y%m%d'), 'dni': dni, 'kedy': int(time.time() * 1000), 'st': list(st), 'dop': list(dp), 'kal': list(kal), 'vz': [list(x) for x in vz], 'pr': [list(x) for x in pr], 'ja': ja}
+    return {'v': 1, 'od': od.strftime('%Y%m%d'), 'dni': dni, 'st': list(st), 'dop': list(dp), 'kal': list(kal), 'vz': [list(x) for x in vz], 'pr': [list(x) for x in pr], 'ja': ja}
 
 
 if __name__ == '__main__':

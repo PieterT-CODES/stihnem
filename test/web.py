@@ -19,7 +19,7 @@ with sync_playwright() as p:
             f='docs/'+(u.split('/stihnem/')[1].split('?')[0] or 'index.html');return r.fulfill(path=f,content_type=mimetypes.guess_type(f)[0] or 'application/octet-stream') if os.path.exists(f) else r.fulfill(status=404)
         return r.continue_() if 'localhost' in u else cesta0(r)
     def nova(w,h,geo=(48.3775,17.5872),pov=True,url='https://tester.github.io/stihnem/',sw='block',**k):
-        c=b.new_context(viewport={'width':w,'height':h},service_workers=sw,color_scheme='dark',geolocation={'latitude':geo[0],'longitude':geo[1]} if geo else None,permissions=['geolocation'] if pov else [],**k);c.route('**/*',cesta);g=c.new_page();g.on('pageerror',lambda e:ok(False,'JS '+str(e)));g.on('console',lambda m:m.type=='error' and print('  konzola',m.text[:160]));g.goto(url);g.wait_for_timeout(500);return g
+        c=b.new_context(viewport={'width':w,'height':h},service_workers=sw,color_scheme='dark',geolocation={'latitude':geo[0],'longitude':geo[1]} if geo else None,permissions=['geolocation'] if pov else [],**k);c.route('**/*',cesta);sw=='block' and c.add_init_script('window.PORIADOK={v:0}');g=c.new_page();g.on('pageerror',lambda e:ok(False,'JS '+str(e)));g.on('console',lambda m:m.type=='error' and print('  konzola',m.text[:160]));g.goto(url);g.wait_for_timeout(500);return g
     pret=lambda g:g.evaluate('document.documentElement.scrollWidth<=innerWidth')
     hl=lambda g,t='banska bys':(g.fill('#kam',t),g.press('#kam','Enter'),g.wait_for_timeout(2500))
     AN=dict(user_agent='Mozilla/5.0 (Linux; Android 14; Pixel 8) AppleWebKit/537.36 Chrome/140 Mobile Safari/537.36',has_touch=True,is_mobile=True,device_scale_factor=2)
@@ -39,6 +39,6 @@ with sync_playwright() as p:
     g=nova(820,1100);hl(g);ok(pret(g),'tablet');g.screenshot(path='test/p5.png')
     g=nova(412,870,url=U,sw='allow',**AN);g.wait_for_timeout(2500);ok(g.evaluate('!!navigator.serviceWorker.controller'),'service worker')
     ok(g.evaluate("fetch('manifest.webmanifest').then(r=>r.json()).then(m=>m.icons.length)")==4,'manifest')
-    g.context.set_offline(True);g.context.unroute('**/*');srv.shutdown();g.reload();g.wait_for_timeout(900);ok(g.is_visible('#kam') and g.evaluate('STANICE.length')>800,'offline sa otvori');g.context.set_geolocation({'latitude':48.3775,'longitude':17.5872});hl(g);ok('internet' in g.inner_text('body'),'offline hlaska');g.screenshot(path='test/w6.png')
+    g.context.set_offline(True);g.context.unroute('**/*');srv.shutdown();g.reload();g.wait_for_timeout(900);ok(g.is_visible('#kam') and g.evaluate('STANICE.length')>800,'offline sa otvori');g.context.set_geolocation({'latitude':48.3775,'longitude':17.5872});hl(g);ok('Bez internetu, časy sú podľa cestovného poriadku' in g.inner_text('#stav') and g.locator('.spoj').count()>=4,'offline ukaze spojenia z telefonu');print(g.inner_text('#spoje').replace('\n',' ')[:200]);g.screenshot(path='test/w6.png')
     b.close()
 print('CHYBY',chyby)

@@ -1,8 +1,8 @@
 import json,time,datetime,sys
 from playwright.sync_api import sync_playwright
 A='file:///home/claude/vlaky-web/out/assets/index.html'
-MOST='''window.volania=[];window.rezim='ok';window.Most={poloha(){volania.push('poloha');if(window.gps)setTimeout(()=>window.poloha(...window.gps),30)},otvor(u){volania.push(u)},klavesnica(){volania.push('klav')},zavriKlavesnicu(){},
-stiahni(id,c,k){volania.push(c);setTimeout(()=>{if(rezim!='ok')return odpoved(id,rezim,'');odpoved(id,200,JSON.stringify(vyrob(c)))},60)}};
+MOST='''window.PORIADOK={v:0};window.volania=[];window.rezim='ok';window.Most={poloha(){volania.push('poloha');if(window.gps)setTimeout(()=>window.poloha(...window.gps),30)},otvor(u){volania.push(u)},klavesnica(){volania.push('klav')},zavriKlavesnicu(){},
+stiahni(id,c,k){volania.push(c);setTimeout(()=>{if(rezim!='ok')return odpoved(id,rezim,'');odpoved(id,200,JSON.stringify(vyrob(c)))},140)}};
 const T=m=>new Date(Math.floor(Date.now()/6e4)*6e4+m*6e4).toISOString().replace('.000','');
 const L=(v,n,a,b,o,p,m,zive,zr,st)=>({mode:'REGIONAL_RAIL',from:{name:a,departure:T(o+m),scheduledDeparture:T(o)},to:{name:b,arrival:T(p+m),scheduledArrival:T(p)},startTime:T(o+m),endTime:T(p+m),realTime:zive,cancelled:zr,displayName:v,routeLongName:n,agencyName:'Železničná spoločnosť Slovensko, a.s.',headsign:b,intermediateStops:(st||[]).map(([n,t])=>({name:n,departure:T(t+m)}))});
 const W=(a,b,o,p)=>({mode:'WALK',from:{name:a},to:{name:b},startTime:T(o),endTime:T(p)});
@@ -21,7 +21,7 @@ with sync_playwright() as p:
     pret=lambda g:g.evaluate('document.documentElement.scrollWidth<=innerWidth')
     g=nova([48.3775,17.5872]);ok(g.evaluate('document.activeElement.id')=='kam' and g.evaluate("volania.includes('klav')"),'kurzor v poli a klavesnica');ok(g.locator('#domov button:visible').count()==0 and g.locator('#domov input').count()==1,'na uvode iba jedno pole');ok(g.is_visible('#navod'),'navod')
     g.screenshot(path='test/1.png')
-    for q,x in(('zil','Žilina'),('brat hl','Bratislava hl.st.'),('banska b','Banská Bystrica'),('KOSICE','Košice')):
+    for q,x in(('zil','Žilina'),('brat hl','Bratislava hl.\u00a0st.'),('nove mesto nad vah','Nové Mesto nad Váhom'),('nove mesto n.vahom','Nové Mesto nad Váhom'),('vieden','Wien Hbf'),('zvolen osobna','Zvolen os.\u00a0st.'),('banska b','Banská Bystrica'),('KOSICE','Košice')):
         g.fill('#kam',q);ok(g.inner_text('#navrhy .riadok >> nth=0')==x,q)
     ok(not g.is_visible('#navod'),'navod sa pri pisani skryje');g.fill('#kam','xxqq');ok('nepoznám' in g.inner_text('#navrhy'),'neznama stanica')
     g.fill('#kam','banska bys');g.press('#kam','Enter');ok(g.locator('.kostra').count()==3 and 'toci' in g.get_attribute('#obnov','class'),'nacitavanie');g.wait_for_timeout(400)

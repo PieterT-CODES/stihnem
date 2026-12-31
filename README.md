@@ -2,7 +2,7 @@
 
 **Najbližší vlak, ktorý ešte chytíš.**
 
-Napíšeš, kam ideš. Appka zistí, kde si, nájde najbližšiu stanicu, spočíta cestu k nej a zvýrazní prvý vlak, ktorý stihneš.
+Napíšeš, kam ideš. Appka zistí, kde si, nájde stanicu, z ktorej budeš v cieli najskôr, spočíta cestu k nej a zvýrazní prvý vlak, ktorý stihneš.
 
 **[Otvoriť appku](https://pietert-codes.github.io/stihnem/)**
 
@@ -15,14 +15,17 @@ Zľava: zadáš cieľ, vidíš cestu na stanicu aj najbližšie vlaky, mapu si m
 ## Čo vie
 
 - Pýta sa jedinú vec: „Kam ideš?“ Čas a polohu zistí sama.
+- Spojenia počíta priamo v telefóne, preto sú hneď a fungujú aj bez internetu.
+- Z okolitých staníc vyberie tú, z ktorej budeš v cieli najskôr, nie iba najbližšiu.
+- Posledné ciele si zapamätá a hneď pri nich ukáže najbližší vlak.
 - Ukáže cestu na stanicu na mape a čas pešo, bicyklom aj autom.
-- Zobrazí priame vlaky aj prestupy, čas čakania a meškanie, ak je známe.
+- Zobrazí priame vlaky aj prestupy, čas čakania a meškanie, ak je známe. Keď vlak mešká a nestihne prípoj, nájde iný.
 - Pri výluke povie, že namiesto vlaku ide náhradný autobus, a kde stojí.
 - Označí spojenia, pri ktorých by si sa vracal späť.
 - Na webe má [stránky o výlukách](https://pietert-codes.github.io/stihnem/vyluky/) podľa trate: čo platí dnes, čo sa chystá a kde stojí autobus.
 - Funguje na mobile aj počítači, v prehliadači aj nainštalovaná.
 
-Hľadá iba vlaky na Slovensku, bez autobusov a MHD. Na vyhľadanie spojenia treba internet.
+Hľadá iba vlaky na Slovensku a ich pokračovanie do zahraničia, bez autobusov a MHD. Internet treba na meškania, mapu a presný čas cesty na stanicu.
 
 ## Inštalácia
 
@@ -32,8 +35,8 @@ Hľadá iba vlaky na Slovensku, bez autobusov a MHD. Na vyhľadanie spojenia tre
 
 ## Odkiaľ sú dáta
 
-- **Spojenia, meškania a cesta na stanicu:** [Transitous](https://transitous.org), [zdroje dát](https://transitous.org/sources/)
-- **Zoznam staníc:** otvorený grafikon ŽSR, na webe sa obnovuje raz denne
+- **Cestovný poriadok a zoznam staníc:** otvorený grafikon ŽSR, na webe sa obnovuje raz denne
+- **Meškania a cesta na stanicu:** [Transitous](https://transitous.org), [zdroje dát](https://transitous.org/sources/)
 - **Náhradné autobusy:** zoznam [výluk ZSSK](https://www.zssk.sk/vyluky/), na webe sa obnovuje raz denne
 - **Chystané výluky:** týždenný, mesačný a ročný [plán výluk ŽSR](https://zsr.sk/sluzby-verejnosti/pre-cestujucich/plan-vyluk)
 - **Mapa:** [OpenFreeMap](https://openfreemap.org), © [OpenMapTiles](https://www.openmaptiles.org/), © [OpenStreetMap](https://www.openstreetmap.org/copyright)
@@ -53,13 +56,17 @@ Web aj Android appka vznikajú z tých istých súborov v priečinku `web`.
 | Zložiť web do `docs` | `python3 web.py` |
 | Zostaviť Android appku | `./zostav.sh` |
 | Obnoviť zoznam staníc | `python3 stanice.py cesta/zsr.zip` |
+| Obnoviť cestovný poriadok pre výpočet v telefóne | `python3 poriadok.py cesta/zsr.zip` |
 | Obnoviť zoznam výluk | `python3 vyluky.py` |
 | Obnoviť plán výluk (treba `pdfplumber`) | `python3 plan.py` |
 | Obnoviť bežnú premávku tratí | `python3 doprava.py cesta/zsr.zip` |
 | Zložiť stránky o výlukách | `python3 stranky.py` |
 | Vygenerovať písmo mapy | `python3 pismo_mapy.py` |
-| Spustiť skúšky | `python3 test/test.py`, `python3 test/nahradne.py`, `python3 test/stranky.py` |
+| Spustiť skúšky | `python3 stranka.py out/assets`, potom `test/telefon.py`, `test/test.py`, `test/nahradne.py`, `test/web.py`, `test/stranky.py` |
+| Porovnať spojenia so službou Transitous | `node test/porovnaj.mjs 60 7` |
 | Nové obrázky do README | `python3 test/ukazka.py` |
+
+Spojenia počíta `web/spojenia.js` z údajov `web/poriadok.js`. Odkaz `?kam=5613206&od=5613676` otvorí appku rovno s výsledkami, čísla sú kódy staníc z `web/stanice.js`.
 
 Priečinok `docs` zverejňuje GitHub Pages cez `.github/workflows/web.yml`. Na zostavenie Android appky treba vlastný podpisový kľúč `kluc.jks` a jeho heslo v súbore `heslo.txt`. Do repozitára nepatria. Zastávky náhradných autobusov, ktoré nie sú pri stanici, majú polohu v `zastavky.json`. Výluky, ktoré v zozname ZSSK nie sú, sa píšu ručne do `vyluky_ine.json`. Trate, ktoré majú vlastnú stránku, sú v `stranky/trate.json`, adresa webu v `domena.txt`. Stránky sa skladajú pri každom zverejnení, do repozitára sa neukladajú.
 

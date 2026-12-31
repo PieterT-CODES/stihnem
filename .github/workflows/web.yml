@@ -31,7 +31,6 @@ jobs:
           python3 doprava.py /tmp/zsr.zip
           python3 poriadok.py /tmp/zsr.zip
           cp web/poriadok.js docs/poriadok.js
-          [ "${{ github.ref_name }}" = main ] || node test/zive.mjs || true
       - name: Obnov vyluky
         continue-on-error: true
         run: |
@@ -45,20 +44,11 @@ jobs:
           /tmp/v/bin/python plan.py
       - name: Zloz stranky o vylukach
         run: python3 stranky.py
-      - name: Skuska so zivou sluzbou
-        if: github.ref_name != 'main'
-        continue-on-error: true
-        run: |
-          python3 -m venv /tmp/v2
-          /tmp/v2/bin/pip -q install playwright pillow
-          /tmp/v2/bin/python web.py
-          /tmp/v2/bin/python test/zivo.py
-          git checkout docs || true
       - name: Uloz zmenu
         continue-on-error: true
         run: |
           # cas overenia sa meni denne, uklada sa iba zmena dat; raz za mesiac aj tak, inak GitHub dennu obnovu po 60 dnoch vypne
-          bez() { sed -E 's/"(overene|kedy)": ?("[^"]*"|[0-9]*)//'; }
+          bez() { sed -E 's/"overene": ?("[^"]*"|[0-9]*)//'; }
           zmena=0; for f in docs/stanice.js docs/poriadok.js docs/vyluky.js stranky/plan.json stranky/doprava.json; do [ "$(git show HEAD:$f 2>/dev/null | bez | sha256sum)" = "$(bez < $f | sha256sum)" ] || zmena=1; done
           vek=$(( ($(date +%s) - $(git log -1 --format=%ct)) / 86400 ))
           if [ $zmena = 1 ] || { [ $vek -ge 30 ] && ! git diff --quiet; }; then
