@@ -39,6 +39,9 @@ with sync_playwright() as p:
     n = len(casy(g)); g.click('#dalsie'); g.wait_for_timeout(900); ok(len(casy(g)) == n + 5 and s.pocet('stoptimes') == 1, f'neskoršie vlaky bez ďalšej otázky na službu {len(casy(g))}')
     s.meska['Ex 621'] = 30; g.context.clock.fast_forward(200000); g.wait_for_timeout(1200); ok(s.pocet('stoptimes') == 1, 'dlhý zoznam sa sám neobnovuje'); g.click('#obnov'); g.wait_for_timeout(1200); ok('mešká 30 min' in g.inner_text('#spoje') and s.pocet('stoptimes') == 2, 'obnovenie prinesie nové meškanie')
 
+    s = Sluzba(); g = nova(s, (49.1500, 18.7600)); hl(g, 'kosice', 600); a = g.inner_text('#trasa'); g.context.set_geolocation({'latitude': ZA[0], 'longitude': ZA[1]}); g.wait_for_timeout(1200); ok(a != 'Žilina – Košice' and g.inner_text('#trasa') == 'Žilina – Košice', f'presnejšia poloha opraví stanicu: {a}, potom {g.inner_text("#trasa")}')
+    s = Sluzba(); g = nova(s, (49.1500, 18.7600)); hl(g, 'kosice', 600); g.context.clock.fast_forward(90000); g.wait_for_timeout(300); g.context.set_geolocation({'latitude': ZA[0], 'longitude': ZA[1]}); g.wait_for_timeout(900); ok(g.inner_text('#trasa') == a, 'neskorší presun stanicu nemení')
+
     print('--- vlak, ktorý mal odísť a mešká'); rychle = lambda v: [x for x in v if x[1] - x[0] < D.timedelta(minutes=40)]; v = rychle(priame('Trnava', 'Bratislava hl.st.', KEDY - D.timedelta(hours=1), 1)); x = v[-1]; m = int((KEDY - x[0]).total_seconds() // 60) + 8; s = Sluzba({x[2]: m}); g = nova(s); hl(g, 'bratislava hl')
     ok(hm(x[0] + D.timedelta(minutes=m)) in casy(g) and f'mešká {m} min' in g.inner_text('#spoje'), f'{x[2]} mal ísť {hm(x[0])}, mešká {m}: {casy(g)}')
     v = rychle(priame('Trnava', 'Bratislava hl.st.', KEDY)); print('--- zrušené', v[0][2], v[1][2]); s = Sluzba(zrusene=[v[0][2], v[1][2]]); g = nova(s); hl(g, 'bratislava hl'); t = g.locator('.spoj').all_inner_texts(); z = [q for q in t if 'zrušený' in q]

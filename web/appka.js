@@ -16,7 +16,7 @@ const min=ms=>Math.round(ms/6e4),DEN=864e5;
 const km=(a,b)=>{const r=Math.PI/180,q=Math.sin((b.lat-a.lat)*r/2)**2+Math.cos(a.lat*r)*Math.cos(b.lat*r)*Math.sin((b.lon-a.lon)*r/2)**2;return 12742*Math.asin(Math.sqrt(q))};
 const dlzka=k=>k<1?`${Math.max(10,Math.round(k*100)*10)} m`:`${k.toFixed(k<10?1:0).replace(".",",")} km`;
 
-let ja=null,z=null,rucne=false,ciel=null,spoje=[],kurzor=null,cislo=0,nacitane=0,nacitavam=false,odchod=0,cakaCiel=null,zistujem=false,blizsia=null,pocet=5,zrusene=[];
+let ja=null,z=null,rucne=false,ciel=null,spoje=[],kurzor=null,cislo=0,nacitane=0,nacitavam=false,odchod=0,cakaCiel=null,zistujem=false,blizsia=null,pocet=5,zrusene=[],vyber=null;
 
 /* cestovny poriadok (168 KB) sa nacita az po zobrazeni, aby appka nabehla hned */
 const poriadok=new Promise(f=>{const h=()=>{try{Spojenia.nacitaj(window.PORIADOK,S)}catch{}f();if(!$("domov").hidden)navrhy()};if(window.PORIADOK)return void setTimeout(h);
@@ -40,7 +40,10 @@ function najlepsia(c,t){if(!Spojenia.pripravene()||!ja)return null;const o=okolo
   return Spojenia.vyber(k,c.id,t-6e4)}
 let bez0="";const chybaPolohy=t=>{bez0=t};
 window.poloha=(lat,lon,acc)=>{ja={lat,lon,acc:acc||0};chybaPolohy("");
-  if(!$("vysledky").hidden&&!cakaCiel){Mapa.ja(ja);const d=trasa&&km(ja,trasa.odkial)*1e3;if(!trasa||d>Math.max(60,Math.min(ja.acc,300)*.6)&&Date.now()-trasa.kedy>2e4)hladajCestu();return}
+  if(!$("vysledky").hidden&&!cakaCiel){
+    // prva poloha byva hruba: ak ju presnejsia opravi a lepsia je ina stanica, vyberie sa znova
+    if(vyber&&!rucne&&vyber.ciel==ciel&&Date.now()-vyber.kedy<6e4&&!okno.open&&km(ja,vyber)*1e3>Math.max(300,ja.acc)){vyber={...ja,ciel,kedy:vyber.kedy};const x=najlepsia(ciel,Date.now());if(x&&x.id!=z.id)return chod(ciel)}
+    Mapa.ja(ja);const d=trasa&&km(ja,trasa.odkial)*1e3;if(!trasa||d>Math.max(60,Math.min(ja.acc,300)*.6)&&Date.now()-trasa.kedy>2e4)hladajCestu();return}
   if(!rucne){const n=najblizsia();if(km(ja,n)>60){z=null;chybaPolohy("V okolí nie je žiadna stanica zo zoznamu. Vyber ju ručne.")}else z=n}
   if(!$("domov").hidden&&!$("kam").value)navrhy();
   if(cakaCiel){const c=cakaCiel;cakaCiel=null;chod(c)}};
@@ -120,7 +123,7 @@ async function chod(s){ciel=s;blizsia=null;$("kam").blur();Most.zavriKlavesnicu?
   if(s==z){domov(true);ciel=s;return vyberOdkial(()=>chod(s),`Najbližšia stanica k tebe je práve ${s.n}. Vyber inú, z ktorej chceš ísť.`)}
   const moje=++cislo;cc++;hlada=false;nacitavam=false;zapamataj(s);
   if(!Spojenia.pripravene()){ukazVysledky(rucne?`${z.n} – ${s.n}`:s.n);$("popis").textContent="Hľadám najbližšie vlaky…";kostry();toci(true);await Promise.race([poriadok,new Promise(f=>setTimeout(f,2500))]);if(moje!=cislo)return}
-  if(ja&&!rucne){const x=najlepsia(s,Date.now()),n=okolo()[0].s;if(x){z=podlaId.get(x.id);if(z!=n&&n!=s)blizsia=n}}
+  if(ja&&!rucne){vyber={...ja,ciel:s,kedy:vyber?.ciel==s?vyber.kedy:Date.now()};const x=najlepsia(s,Date.now()),n=okolo()[0].s;if(x){z=podlaId.get(x.id);if(z!=n&&n!=s)blizsia=n}}
   ukazVysledky(`${z.n} – ${s.n}`);hladaj();if(ja)hladajCestu()}
 const kostry=()=>$("spoje").innerHTML=`<div class="kostra vys"></div>`.repeat(3);
 /* stav obnovenia pod nadpisom: vzdy vidno, co sa deje a z kedy su udaje */
@@ -225,7 +228,7 @@ $("trasa").onclick=()=>{if(!z||cakaCiel)return;const c=ciel;vyberOdkial(()=>chod
 /* pisat sa da hned: kurzor v poli a otvorena klavesnica */
 function zaostri(){if($("domov").hidden||okno.open)return;$("kam").focus({preventScroll:true});Most.klavesnica?.()}
 window.zaostri=zaostri;
-function domov(ticho){celaMapa(false);cakaCiel=null;toci(false);if(!rucne&&ja)z=null;cc++;hlada=false;trasa=null;cislo++;nacitavam=false;$("vysledky").hidden=true;$("domov").hidden=false;$("kam").value="";ciel=null;Spojenia.zive();navrhy();scrollTo(0,0);if(ticho!==true){if(cakaObnova)return location.reload();rucne=false;if(ja)window.poloha(ja.lat,ja.lon,ja.acc);else{z=null}zaostri()}}
+function domov(ticho){celaMapa(false);cakaCiel=null;vyber=null;toci(false);if(!rucne&&ja)z=null;cc++;hlada=false;trasa=null;cislo++;nacitavam=false;$("vysledky").hidden=true;$("domov").hidden=false;$("kam").value="";ciel=null;Spojenia.zive();navrhy();scrollTo(0,0);if(ticho!==true){if(cakaObnova)return location.reload();rucne=false;if(ja)window.poloha(ja.lat,ja.lon,ja.acc);else{z=null}zaostri()}}
 $("spat").onclick=()=>domov();
 $("info").onclick=()=>{const a=window.ADRESA||"";otvor(`<h2>O appke</h2><p>Stihnem je neoficiálna appka, nepatrí Železniciam SR ani žiadnemu dopravcovi.</p><p>${e(oDatach())}</p><p>Spojenia počíta appka sama z otvoreného cestovného poriadku ŽSR, preto fungujú aj bez internetu. Meškania dáva služba Transitous. Appka vynecháva vlaky, ktoré predbehne neskorší a rýchlejší.</p>${window.VYLUKY?`<p>Náhradné autobusy dopĺňa zo zoznamu výluk ZSSK, naposledy ${den(VYLUKY.overene)} o ${cas(VYLUKY.overene)}.${VYLUKY.zoznam.filter(v=>v.podla).map(v=>` ${e(v.z)} – ${e(v.k)} je podľa ${e(v.podla)}.`).join("")}</p>`:""}<p>Na výpočet cesty na stanicu sa tvoja poloha posiela službe Transitous. Mapu dáva OpenFreeMap, ktorý vidí, akú oblasť si prezeráš. Čas autom je bez zápch a parkovania.</p>${naposledy().length?`<p>Posledné ciele si pamätá iba tento telefón. <button class="odkaz" id="zabudni">Zabudnúť ich</button></p>`:""}${a?"":`<label class="pole"><small>Kontakt pre Transitous (e-mail alebo web)</small><input id="kontakt" autocomplete="off" value="${e(pam.get("kontakt",""))}"></label><p class="tlmene">Služba žiada kontakt na autora appky, posiela sa s každým hľadaním.</p>`}<p class="drobne">${window.WEB?'<a href="sukromie.html">Súkromie</a>, ':""}<a href="https://transitous.org/sources/">Zdroje dát</a>, <a href="https://www.openstreetmap.org/copyright">© OpenStreetMap</a>, <a href="https://openfreemap.org">OpenFreeMap</a>${a?`, <a href="${e(a)}">Autor a kód</a>`:""}</p>`);const k=$("kontakt");if(k)k.oninput=()=>pam.set("kontakt",k.value.trim());const v=$("zabudni");if(v)v.onclick=()=>{pam.set("ciele",[]);v.parentElement.textContent="Posledné ciele sú zabudnuté."}};
 document.addEventListener("click",v=>{const a=v.target.closest("a[href^=https]");if(a){v.preventDefault();Most.otvor(a.href)}});
