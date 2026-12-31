@@ -1,0 +1,21 @@
+# Odfoti appku so zivymi datami do obrazky/ (pre README). Spusta sa rucne alebo po zmene skriptu.
+name: Obrazky
+on:
+  push:
+    branches: [main]
+    paths: [test/ukazka.py]
+  workflow_dispatch:
+permissions:
+  contents: write
+jobs:
+  obrazky:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v7
+      - run: |
+          python3 -m venv /tmp/v && /tmp/v/bin/pip -q install playwright pillow
+          /tmp/v/bin/python test/ukazka.py
+      - run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add obrazky && git commit -m "Nove obrazky" && git pull --rebase && git push
