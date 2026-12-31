@@ -1,4 +1,4 @@
-# Zverejni web z priecinka docs a raz denne obnovi zoznam stanic a platnost grafikonu.
+# Zverejni web z priecinka docs a raz denne obnovi zoznam stanic, platnost grafikonu a zoznam vyluk.
 name: Web
 on:
   push:
@@ -28,17 +28,23 @@ jobs:
           curl -fsSL --retry 3 --max-time 120 -A "Stihnem-web/2.5 (+https://github.com/$GITHUB_REPOSITORY)" -o /tmp/zsr.zip https://api.transitous.org/gtfs/sk_zsr.gtfs.zip
           python3 stanice.py /tmp/zsr.zip stiahnuty
           cp web/stanice.js docs/stanice.js
+      - name: Obnov vyluky
+        continue-on-error: true
+        run: |
+          python3 vyluky.py
+          cp web/vyluky.js docs/vyluky.js
       - name: Uloz zmenu
         continue-on-error: true
         run: |
           # cas overenia sa meni denne, uklada sa iba zmena dat; raz za mesiac aj tak, inak GitHub dennu obnovu po 60 dnoch vypne
-          bez() { sed 's/"overene": [0-9]*//'; }
+          bez() { sed -E 's/"overene": ?[0-9]*//'; }
+          zmena=0; for f in stanice vyluky; do [ "$(git show HEAD:docs/$f.js | bez | sha256sum)" = "$(bez < docs/$f.js | sha256sum)" ] || zmena=1; done
           vek=$(( ($(date +%s) - $(git log -1 --format=%ct)) / 86400 ))
-          if [ "$(git show HEAD:docs/stanice.js | bez | sha256sum)" != "$(bez < docs/stanice.js | sha256sum)" ] || { [ $vek -ge 30 ] && ! git diff --quiet; }; then
+          if [ $zmena = 1 ] || { [ $vek -ge 30 ] && ! git diff --quiet; }; then
             git config user.name "github-actions[bot]"
             git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-            git add web/stanice.js docs/stanice.js
-            git commit -m "Obnova grafikonu"
+            git add web/stanice.js docs/stanice.js web/vyluky.js docs/vyluky.js
+            git commit -m "Obnova grafikonu a vyluk"
             git push
           fi
       - uses: actions/configure-pages@v6

@@ -91,7 +91,8 @@ public class Hlavna extends Activity implements LocationListener {
         String n = cesta != null && cesta.startsWith("/assets/") ? cesta.substring(8) : "";
         String typ = n.endsWith(".html") ? "text/html" : n.endsWith(".js") ? "text/javascript" : n.endsWith(".css") ? "text/css" : n.endsWith(".ttf") ? "font/ttf" : "application/octet-stream";
         InputStream in;
-        try { in = n.equals("stanice.js") && stanice().exists() ? new FileInputStream(stanice()) : getAssets().open(n); }
+        File novsi = n.equals("stanice.js") ? stanice() : n.equals("vyluky.js") ? vyluky() : null;
+        try { in = novsi != null && novsi.exists() ? new FileInputStream(novsi) : getAssets().open(n); }
         catch (IOException e) { in = new ByteArrayInputStream(new byte[0]); } // chybajuce znaky pisma mapy = prazdny subor
         return new WebResourceResponse(typ, typ.startsWith("text/") ? "utf-8" : null, in);
     }
@@ -179,7 +180,7 @@ public class Hlavna extends Activity implements LocationListener {
         String k = kontakt == null ? "" : kontakt.replaceAll("[^\\x20-\\x7E]", "").trim();
         String a = getString(R.string.adresa).trim();
         if (!a.isEmpty()) k = "+" + a;
-        return "Stihnem/2.6" + (k.isEmpty() ? "" : " (" + k + ")");
+        return "Stihnem/2.7" + (k.isEmpty() ? "" : " (" + k + ")");
     }
 
     /** Raz denne sa spyta, ci je novy grafikon. Ked sa nezmenil, nic sa nestahuje. */
@@ -221,6 +222,44 @@ public class Hlavna extends Activity implements LocationListener {
         } });
     }
 
+    // ---- vyluky: ktore vlaky dnes nahradza autobus. Zoznam zostavuje web, tu sa iba stiahne. ----
+    private static final String VYLUKY = "https://pietert-codes.github.io/stihnem/vyluky.js";
+    private volatile boolean beriemVyluky;
+    private File vyluky() { return new File(getFilesDir(), "vyluky.js"); }
+
+    private void obnovVyluky() {
+        final SharedPreferences p = pamat();
+        final long teraz = System.currentTimeMillis(), naposledy = p.getLong("vyluky", 0);
+        if (beriemVyluky || teraz >= naposledy && teraz - naposledy < 3 * HODINA) return;
+        beriemVyluky = true;
+        siet.execute(new Runnable() { public void run() {
+            HttpURLConnection c = null;
+            File novy = new File(getFilesDir(), "vyluky.tmp");
+            try {
+                c = (HttpURLConnection) new URL(VYLUKY).openConnection();
+                c.setConnectTimeout(15000);
+                c.setReadTimeout(20000);
+                c.setRequestProperty("User-Agent", podpis(p.getString("kontakt", "")));
+                if (c.getResponseCode() != 200) return;
+                InputStream in = c.getInputStream();
+                ByteArrayOutputStream o = new ByteArrayOutputStream();
+                byte[] b = new byte[16384];
+                for (int n; (n = in.read(b)) > 0; ) { o.write(b, 0, n); if (o.size() > 2000000) return; }
+                String t = o.toString("UTF-8");
+                // zo suboru sa beru iba udaje, nikdy nie cudzi kod
+                JSONObject d = new JSONObject(t.substring(t.indexOf('{'), t.lastIndexOf('}') + 1));
+                if (d.getJSONArray("zoznam").length() == 0) return;
+                String kod = "window.VYLUKY=" + d.toString().replace("<", "\\u003c").replace("\u2028", "\\u2028").replace("\u2029", "\\u2029") + ";";
+                FileOutputStream f = new FileOutputStream(novy);
+                try { f.write(kod.getBytes("UTF-8")); f.getFD().sync(); } finally { f.close(); }
+                if (!novy.renameTo(vyluky())) return;
+                p.edit().putLong("vyluky", System.currentTimeMillis()).apply();
+                js("window.noveStanice&&noveStanice()");
+            } catch (IOException | org.json.JSONException | RuntimeException e) { /* ostava doterajsi zoznam */ }
+            finally { novy.delete(); beriemVyluky = false; if (c != null) c.disconnect(); }
+        } });
+    }
+
     // ---- klavesnica ----
     /** Klavesnicu mozno otvorit az ked ma okno appky pozornost, napr. po zatvoreni otazky na polohu. */
     private boolean chceKlavesnicu;
@@ -238,7 +277,7 @@ public class Hlavna extends Activity implements LocationListener {
 
     // ---- zivot appky ----
     @Override protected void onStop() { super.onStop(); stop(); js("prec()"); }
-    @Override protected void onStart() { super.onStart(); obnovGrafikon(); js("window.navrat&&navrat()"); }
+    @Override protected void onStart() { super.onStart(); obnovGrafikon(); obnovVyluky(); js("window.navrat&&navrat()"); }
     @Override protected void onDestroy() { zije = false; stop(); siet.shutdownNow(); w.destroy(); super.onDestroy(); }
     @Override public void onBackPressed() {
         w.evaluateJavascript("spat()", new ValueCallback<String>() {
