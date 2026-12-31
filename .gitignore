@@ -5,3 +5,6 @@ out/
 *.zip
 test/*.png
 __pycache__/
+docs/vyluky/
+docs/sitemap.xml
+docs/robots.txt

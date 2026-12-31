@@ -10,8 +10,8 @@ VYSTUP = 'stranky/plan.json'
 # co si pod skratkou predstavi cestujuci; prve pravidlo, ktore sedi, vyhrava
 UCELY = [(r'nástup', 'oprava nástupišťa'), (r'priecest', 'oprava priecestia'), (r'tunel', 'práce v tuneli'), (r'priepust', 'oprava priepustu pod traťou'),
          (r'rýchlostnej cesty', 'stavba cesty nad traťou'), (r'nadjazd', 'oprava nadjazdu nad traťou'), (r'\bMO\b|most', 'oprava mosta'),
-         (r'moderniz', 'modernizácia trate'), (r'výhyb|srdcov', 'oprava výhybiek'), (r'výrub|orez', 'výrub porastu pri trati'),
-         (r'podval|podv\.', 'výmena podvalov'), (r'KRTV|^Ú ?TV|ÚTV|úprava TV|6 kV|TNS|ÚTM', 'práce na elektrickom vedení'), (r'\bPZZ\b|\bSZZ\b|ETCS', 'práce na zabezpečovacom zariadení'),
+         (r'podval|podv\.', 'výmena podvalov'), (r'moderniz', 'modernizácia trate'), (r'výhyb|srdcov', 'oprava výhybiek'), (r'výrub|orez', 'výrub porastu pri trati'),
+         (r'KRTV|^Ú ?TV|ÚTV|úprava TV|6 kV|TNS|ÚTM', 'práce na elektrickom vedení'), (r'\bPZZ\b|\bSZZ\b|ETCS', 'práce na zabezpečovacom zariadení'),
          (r'koľaj|zvršk|roštu|rozchod|zváran|údržba|GPK|čisten|SVP', 'oprava koľaje')]
 
 
@@ -19,12 +19,19 @@ def ucel(t):
     return next((n for r, n in UCELY if re.search(r, t, re.I)), 'práce na trati')
 
 
+# nazvy v plane, ktore sa od grafikonu lisia viac nez skratkou
+PREPIS = [(r'T\.Bohuslavice', 'Trenč. Bohuslavice'), (r'Nové M\.n\.V', 'Nové Mesto nad Váhom'), (r'V\.Leváre', 'Veľké Leváre'), (r'Odb\.? ?(?=[MV])', 'Odb. '), (r'Sp\. ?Nová', 'Spišská Nová'),
+          (r'Sp\. ?Vlachy', 'Spišské Vlachy'), (r'Oslany z$', 'Oslany'), (r'Bratislava predmestie', 'Bratislava predm.'), (r'Bratislava [Vv]ajnory', 'Bratislava-Vajnory'), (r'Bratislava Lamač', 'Bratislava-Lamač'),
+          (r'Bratislava Nové Mesto', 'Bratislava-Nové Mesto'), (r'Prievidza nákladná stanica', 'Prievidza'), (r'Trenč\. ', 'Trenčianske '), (r'^Holíč(?= [–-]|$)', 'Holíč nad Moravou'), (r'Poprad(?![\w-])', 'Poprad-Tatry')]
+
+
 # ---- miesto: 'Senkvice - Pezinok 2 + TV' -> dve stanice a kolaj ----
 def ocisti(t):
     t = re.sub(r'\b(ŽST|žst\.?|zast\.|Zast\.|dopr\.)\s*', '', t)
     t = re.sub(r'\b[Vv]ýh\. ?z\.\s*|\b[Vv]ýh\.\s*', '', t)
-    t = t.replace('T.Bohuslavice', 'Trenč. Bohuslavice').replace('Nové M.n.V', 'Nové Mesto nad Váhom').replace('V.Leváre', 'Veľké Leváre').replace('Odb Močiar', 'Odb. Močiar').replace('Odb.Močiar', 'Odb. Močiar')
-    return re.sub(r'\s+', ' ', t).strip()
+    for a, b in PREPIS:
+        t = re.sub(a, b, t)
+    return re.sub(r'\s+', ' ', t).strip(' ,')
 
 
 CHVOST = re.compile(r'\s*(\+ ?\S*TV\b.*|\bTV\b.*|\bTZZ\b.*|\bSZZ\b.*|\(.*|výh\. ?č\..*|\bv\. ?č\..*|\bk\. ?č\..*|\bkoľ\..*|\bstred DKS.*|\bč(iast|asť)?\..*|\b[np]sk\b.*|\bzr\.st.*|6 ?kV.*)$')
@@ -52,7 +59,9 @@ def miesto(t, S):
         a, _ = bez_chvosta(casti[0])
         b, k = bez_chvosta(casti[-1])
         sa, sb = S.najdi(a), S.najdi(b)
-        if a and b and not re.fullmatch(r'[\d ]*', b):
+        if sa and sb and sa[0] == sb[0]:
+            return {'a': a, 'b': '', 'ai': sa[0], 'bi': '', 'k': k}
+        if a and b and not re.match(r'\d', b):
             return {'a': a, 'b': b, 'ai': sa[0] if sa else '', 'bi': sb[0] if sb else '', 'k': k}
     a, k = bez_chvosta(prvy)
     w = a.split(' ')
@@ -62,7 +71,8 @@ def miesto(t, S):
     return {'a': ' '.join(w), 'b': '', 'ai': s[0], 'bi': '', 'k': k} if s else None
 
 
-NEPODSTATNE = re.compile(r'\bTNS\b|\bRS\b|\bMS\b|6 ?kV|nákl\. ?st|nákladn|zr\.st|tranzit|ŠRT|ŠR\b|výťažn')
+NEPODSTATNE = re.compile(r'\bTNS\b|\bRS\b|\bMS\b|6 ?kV|zr\.st|tranzit|ŠRT|ŠR\b|výťažn')
+NAKLADNA = re.compile(r'nákl\. ?st|nákladn')  # praca iba v nakladnej stanici cestujucich nezaujima
 
 
 # ---- mesacny plan ----
@@ -190,7 +200,7 @@ def zloz(subory):
     prace = []
     for p in spolu.values():
         m = miesto(p['kde'], S)
-        if m:
+        if m and (m['b'] or not NAKLADNA.search(p['kde'])):
             prace.append({**m, 'co': ucel(p['co']), 'nad': p['nad'], 'od': p['od'], 'do': p['do'], 'dni': sorted(set(p['dni'])), 'kde': p['kde'], 'povodne': p['co']})
     rok = []
     for p in roky:
@@ -199,7 +209,7 @@ def zloz(subory):
         # jedna praca byva v stanici aj na priľahlej trati, cestujuceho zaujima trat
         casti = [m for m in (miesto(x, S) for x in p['kde'].split('\n')) if m]
         m = next((x for x in casti if x['b']), casti[0] if casti else None)
-        if m:
+        if m and (m['b'] or not NAKLADNA.search(p['kde'])):
             rok.append({**m, 'co': ucel(p['co']), 'nad': p['nad'], 'nepretrzite': p['nepretrzite'], 'terminy': p['terminy'], 'presne': p['presne'], 'rameno': p['rameno'], 'kde': p['kde'].replace('\n', '; '), 'povodne': p['co']})
     prace.sort(key=lambda p: (p['dni'][0], p['od'], p['a'], p['b']))
     rok.sort(key=lambda p: (p['terminy'][0][0], p['a'], p['b']))

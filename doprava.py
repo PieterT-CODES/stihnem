@@ -73,24 +73,23 @@ def zloz(zdroj, dnes):
             assert z and do, f"nezname stanice {s} na trati {t['slug']}"
             smer = {'z': s['z'], 'do': s['do']}
             for druh, d in dni.items():
-                r = []
+                r = {}
                 for tid, st in casy.items():
                     a = next((x for x in st if x[1] in z and x[4] != '1'), None)
                     b = next((x for x in reversed(st) if x[1] in do and x[5] != '1'), None)
-                    if not a or not b or a[0] >= b[0] or not ide(spoje[tid]['service_id'], d):
+                    if not a or not b or a[0] >= b[0]:
                         continue
                     l = linky[spoje[tid]['route_id']]
-                    r.append((min_(a[3]), [cas(a[3]), cas(b[2]), min_(b[2]) - min_(a[3]), l['route_short_name'] or spoje[tid].get('trip_short_name', ''), nazvy[a[1]], nazvy[b[1]]]))
-                    if druh == 'praca':
-                        for x in st:
-                            if a[0] <= x[0] <= b[0]:
-                                prejdene[x[1]] += 1
-                r.sort(key=lambda x: x[0])
-                jedinecne = []
-                for _, x in r:
-                    if x not in jedinecne:
-                        jedinecne.append(x)
-                smer[druh] = jedinecne
+                    meno = l['route_short_name'] or spoje[tid].get('trip_short_name', '')
+                    for posun in (-1, 0, 1):  # den cestujuceho trva od 3:00 do 2:59
+                        t = min_(a[3]) + posun * 1440
+                        if 180 <= t < 1620 and ide(spoje[tid]['service_id'], d + D.timedelta(posun)):
+                            r[(t, meno)] = [cas(a[3]), cas(b[2]), min_(b[2]) - min_(a[3]), meno]
+                            if druh == 'praca':
+                                for x in st:
+                                    if a[0] <= x[0] <= b[0]:
+                                        prejdene[x[1]] += 1
+                smer[druh] = [r[k] for k in sorted(r)]
             o.append(smer)
         v['trate'][t['slug']] = {'smery': o, 'stanice': {nazvy[k]: n for k, n in prejdene.most_common()}}
     return v
