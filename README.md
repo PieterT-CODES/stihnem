@@ -6,6 +6,10 @@ Napíšeš, kam ideš. Appka zistí, kde si, nájde najbližšiu stanicu, spoč�
 
 **[Otvoriť appku](https://pietert-codes.github.io/stihnem/)**
 
+![Štyri obrazovky appky: zadanie cieľa, návrhy staníc, priame vlaky z Trnavy do Košíc a vlaky s prestupom do Banskej Bystrice](https://raw.githubusercontent.com/PieterT-CODES/stihnem/main/obrazky/ukazka.png)
+
+Zľava: zadáš cieľ, vyberieš stanicu, vidíš priame vlaky a pri prestupe aj čas čakania. Tmavý je prvý vlak, ktorý ešte stihneš.
+
 ## Čo vie
 
 - Pýta sa jedinú vec: „Kam ideš?“ Čas a polohu zistí sama.
@@ -55,3 +59,5 @@ Napíš ich do [Issues](https://github.com/PieterT-CODES/stihnem/issues). Pri zl
 ## Licencia
 
 Kód je pod licenciou [MIT](LICENSE). Použitý je [MapLibre GL JS](https://github.com/maplibre/maplibre-gl-js/blob/main/LICENSE.txt) (BSD-3), [qrcode-generator](https://github.com/kazuhikoarase/qrcode-generator) (MIT) a písma [Zilla Slab](https://github.com/mozilla/zilla-slab) a [Hanken Grotesk](https://github.com/marcologous/hanken-grotesk) (SIL OFL 1.1). Dáta majú vlastné licencie podľa zdrojov.
+
+Neoficiálna appka. Nepatrí Železniciam Slovenskej republiky ani žiadnemu dopravcovi.

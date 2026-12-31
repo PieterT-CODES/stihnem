@@ -1,0 +1,7 @@
+kluc.jks
+heslo.txt
+out/
+/*.apk
+*.zip
+test/*.png
+__pycache__/

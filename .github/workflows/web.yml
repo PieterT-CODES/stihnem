@@ -1,0 +1,49 @@
+# Zverejni web z priecinka docs a raz denne obnovi zoznam stanic a platnost grafikonu.
+name: Web
+on:
+  push:
+    branches: [main]
+  schedule:
+    - cron: "23 3 * * *"
+  workflow_dispatch:
+permissions:
+  contents: write
+  pages: write
+  id-token: write
+concurrency:
+  group: web
+  cancel-in-progress: false
+jobs:
+  web:
+    runs-on: ubuntu-latest
+    environment:
+      name: github-pages
+      url: ${{ steps.pages.outputs.page_url }}
+    steps:
+      - uses: actions/checkout@v7
+      - name: Obnov grafikon
+        continue-on-error: true
+        run: |
+          set -e
+          curl -fsSL --retry 3 --max-time 120 -A "Stihnem-web/2.5 (+https://github.com/$GITHUB_REPOSITORY)" -o /tmp/zsr.zip https://api.transitous.org/gtfs/sk_zsr.gtfs.zip
+          python3 stanice.py /tmp/zsr.zip stiahnuty
+          cp web/stanice.js docs/stanice.js
+      - name: Uloz zmenu
+        continue-on-error: true
+        run: |
+          # cas overenia sa meni denne, uklada sa iba zmena dat; raz za mesiac aj tak, inak GitHub dennu obnovu po 60 dnoch vypne
+          bez() { sed 's/"overene": [0-9]*//'; }
+          vek=$(( ($(date +%s) - $(git log -1 --format=%ct)) / 86400 ))
+          if [ "$(git show HEAD:docs/stanice.js | bez | sha256sum)" != "$(bez < docs/stanice.js | sha256sum)" ] || { [ $vek -ge 30 ] && ! git diff --quiet; }; then
+            git config user.name "github-actions[bot]"
+            git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+            git add web/stanice.js docs/stanice.js
+            git commit -m "Obnova grafikonu"
+            git push
+          fi
+      - uses: actions/configure-pages@v6
+      - uses: actions/upload-pages-artifact@v5
+        with:
+          path: docs
+      - id: pages
+        uses: actions/deploy-pages@v5

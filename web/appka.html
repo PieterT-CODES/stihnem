@@ -1,0 +1,79 @@
+<!DOCTYPE html>
+<html lang="sk"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="color-scheme" content="only light"><title>Stihnem</title>
+<link rel="stylesheet" href="maplibre-gl.css">
+<style>/*STYL*//*KONIEC STYLU*/
+.obrazovka{padding-top:26px;padding-bottom:24px}
+.hlavicka{display:grid;grid-template-columns:48px minmax(0,1fr) 48px;align-items:center;margin:0 -12px 4px}.hlavicka h1{font-size:23px}
+.ik{width:48px;height:48px;display:grid;place-items:center;padding:0;border-radius:7px}.ik svg{width:24px;height:24px;fill:none;stroke:currentColor;stroke-width:2.5;stroke-linecap:round;stroke-linejoin:round}
+.uvod{display:flex;align-items:center;justify-content:center;position:relative;min-height:48px}.uvod .ik{position:absolute;right:-12px;top:0}
+.pole input{font-size:22px;min-height:36px}
+.velke{margin-top:4px}.velke small{font:500 17px var(--text);display:block;color:var(--mut);margin-bottom:6px}
+.popis{text-align:center;color:var(--mut);font-size:16px}
+.spoj{gap:3px}.spoj>div{display:flex;justify-content:space-between;gap:12px;align-items:baseline}.spoj b{font:600 23px/1.2 var(--nadpis);font-variant-numeric:lining-nums tabular-nums}.spoj small{font-size:16px;color:var(--mut)}.spoj.vybrana small{color:inherit}
+.spoj div>:last-child{flex:none;text-align:right}.spoj .nazov{min-width:0;overflow-wrap:anywhere}
+.spoj.obch:not(.vybrana){width:calc(100% - 44px);align-self:flex-end;padding:10px 16px;background:color-mix(in srgb,var(--karta) 38%,var(--podklad))}.spoj.obch b{font-size:18px}.spoj.obch:not(.vybrana) :is(b,span){color:var(--mut)}
+.zle-text{color:var(--zle)!important;font-weight:600}.vybrana .zle-text{color:#FFC9C0!important}
+dialog.zdola{text-align:left;max-height:88dvh;overflow:auto}dialog h2{text-align:center}
+.trasa{display:grid;grid-template-columns:auto minmax(0,1fr);gap:4px 16px;font-variant-numeric:tabular-nums}.trasa .kon{font-weight:600}.trasa .med{color:var(--mut);font-size:16px}
+.prestup{text-align:center;color:var(--mut);font-size:16px}
+.drobne{font-size:15px;color:var(--mut);text-align:center}.drobne a{color:var(--ink);display:inline-block;padding:4px 0}
+.cesta{display:flex;flex-direction:column;gap:10px}
+.ramik{position:relative;height:210px;border-radius:7px;overflow:hidden;background:var(--podklad)}#mapa{position:absolute;inset:0;font:inherit}
+#zvacsi{position:absolute;inset:0;width:100%;border-radius:7px}#zvacsi span{position:absolute;right:8px;bottom:8px;width:38px;height:38px;display:grid;place-items:center;border-radius:7px;background:var(--karta)}#zvacsi svg{width:20px;height:20px;fill:none;stroke:currentColor;stroke-width:2.5;stroke-linecap:round;stroke-linejoin:round}#trasa{width:100%;min-height:48px;padding:0;font:inherit;line-height:1.15;text-wrap:balance}
+.volba.sposob button{display:flex;flex-direction:column;align-items:center;justify-content:center;min-height:62px;line-height:1.25;font-size:15px}.volba.sposob b{font:600 19px var(--nadpis);font-variant-numeric:lining-nums}
+.naMape{display:none}
+.cesta.cela{position:fixed;inset:0;z-index:5;gap:0;background:var(--podklad)}.cela .ramik{position:absolute;inset:0;height:auto;border-radius:0}.cela #zvacsi{display:none}
+.cela .panel{position:absolute;left:0;right:0;bottom:0;max-width:460px;margin:0 auto;padding:18px 22px 22px;border-radius:18px 18px 0 0;background:var(--podklad);display:flex;flex-direction:column;gap:12px}.panel{display:flex;flex-direction:column;gap:10px}
+.cela .naMape.ik{display:grid;position:absolute;z-index:2;top:14px;right:14px;background:var(--karta)}.cela .naMape.ik+.ik{top:72px}
+.zn-ja{width:22px;height:22px;border-radius:50%;background:var(--farba);border:4px solid #F1F2EE;outline:2px solid var(--farba)}
+.zn-stanica{width:38px;height:38px;border-radius:7px;background:var(--ink);display:grid;place-items:center;outline:3px solid #F1F2EE}.zn-stanica svg{width:24px;height:24px;fill:none;stroke:#F1F2EE;stroke-width:2.2;stroke-linecap:round}
+#mapa .maplibregl-ctrl-attrib{margin:6px;padding:2px 7px;min-height:0;border-radius:5px;background:color-mix(in srgb,var(--podklad) 82%,transparent);font:500 11px/1.4 var(--text);color:var(--mut)}#mapa .maplibregl-ctrl-attrib-button{display:none}#mapa .maplibregl-ctrl-attrib-inner{display:block}#mapa .maplibregl-ctrl-attrib a{color:inherit;text-decoration:none}
+#paticka{display:flex;flex-direction:column;align-items:center;gap:4px}.odkaz{min-height:44px;padding:0 6px;font-size:15px;text-decoration:underline;text-decoration-thickness:2px;text-underline-offset:4px;color:var(--ink)}
+#domov>h1{margin-bottom:0}#popis:empty,#popis:has(>span:empty),#cestaPopis:empty,#navrhy:empty{display:none}
+.navod{list-style:none;margin:14px 0 0;padding:0 6px}.navod li{display:grid;grid-template-columns:38px minmax(0,1fr);gap:16px;min-height:68px;position:relative;font-weight:600}.navod li>span{padding-top:7px;line-height:1.25}.navod small{display:block;font-weight:500;font-size:15px;color:var(--mut)}
+.navod i{display:grid;place-items:center;justify-self:center;width:38px;height:38px;position:relative;z-index:1}.navod .stvorec{border-radius:7px;background:var(--ink)}.navod svg{width:24px;height:24px;fill:none;stroke:#F1F2EE;stroke-width:2.2;stroke-linecap:round;stroke-linejoin:round}
+.navod .bod::before{content:"";width:22px;height:22px;border-radius:50%;background:var(--farba);border:4px solid #F1F2EE;outline:2px solid var(--farba)}
+.navod li:not(:last-child)::after{content:"";position:absolute;left:16.5px;top:36px;bottom:-2px;width:5px}.navod .peso::after{background:radial-gradient(circle,var(--ink) 2.2px,transparent 2.6px) center top/5px 10px repeat-y}.navod .vlakom::after{background:linear-gradient(var(--ink) 0 0) center/5px 100% no-repeat}
+#obnov{background:var(--karta)}#obnov:disabled{opacity:1}#obnov.toci svg{animation:toci .8s linear infinite}@keyframes toci{to{transform:rotate(360deg)}}
+.stav{min-height:23px;margin-top:-12px;text-align:center;font-size:15px;color:var(--mut)}.stav.ok{color:var(--ink);font-weight:600}.stav.ok::after{content:"";display:inline-block;width:12px;height:6px;margin:0 0 4px 9px;border:solid currentColor;border-width:0 0 2.5px 2.5px;transform:rotate(-45deg)}
+#spoje{transition:opacity .2s}#spoje.obnovuje{opacity:.4}
+.spoj{gap:7px}.pas{display:flex;align-items:center;flex-wrap:wrap;gap:4px}.pas em{flex:1 1 auto;min-height:28px;padding:3px 9px;border-radius:5px;background:color-mix(in srgb,var(--ink) 13%,var(--karta));font-style:normal;font-size:15px;line-height:22px;white-space:nowrap}
+.sprestupom .pas em{background:var(--farba);color:#F1F2EE}.pas i{padding:0 4px;font-style:normal;font-size:15px;font-weight:600;white-space:nowrap}.pas i.kratky{color:var(--zle)}
+.vybrana .pas em{background:color-mix(in srgb,#fff 16%,var(--ink));color:var(--nabtn)}.vybrana.sprestupom .pas em{background:#E3E5E1;color:var(--ink)}.vybrana .pas i.kratky{color:#FFC9C0}
+.pr{display:flex;align-items:center;gap:8px;font-weight:600;font-size:16px;line-height:1.25}.pr svg{flex:none;width:21px;height:21px;fill:none;stroke:currentColor;stroke-width:2.5;stroke-linecap:round;stroke-linejoin:round}.spoj.obch:not(.vybrana) .pas em{background:color-mix(in srgb,var(--farba) 62%,var(--podklad));color:#fff}.spoj.obch:not(.vybrana) .pr{color:var(--mut)}
+.kostra.vys{min-height:84px}
+@media(min-width:900px){#vysledky:not([hidden]){display:grid;grid-template-columns:minmax(0,1.15fr) minmax(0,1fr);grid-template-rows:auto auto auto auto 1fr;column-gap:34px;max-width:1080px;align-items:start;padding-inline:32px}#vysledky>.hlavicka,#vysledky>.stav,#vysledky>.popis{grid-column:1/-1}.hlavicka{margin-inline:0}#vysledky>.cesta{grid-column:1;grid-row:4/6;position:sticky;top:24px}#vysledky>.cesta.cela{position:fixed;top:0}#vysledky>#spoje{grid-column:2;grid-row:4}#vysledky>#paticka{grid-column:2;grid-row:5;margin-top:0}#vysledky>.cesta[hidden]~#spoje,#vysledky>.cesta[hidden]~#paticka{grid-column:1/-1;width:100%;max-width:460px;justify-self:center}.cesta:not(.cela) .ramik{height:min(56vh,480px)}dialog.zdola{margin:auto;border-radius:12px;padding-bottom:22px}#domov{padding-top:9vh}}
+.kroky{margin:0;padding-left:24px;display:flex;flex-direction:column;gap:8px}.qr{width:200px;height:200px;margin:0 auto;border-radius:7px;background:#F1F2EE;fill:var(--ink)}.adresa{overflow-wrap:anywhere;font-weight:600}
+#stiahnut{margin:auto auto 0}
+</style></head><body>
+<main class="obrazovka" id="domov">
+  <h1>Kam ideš?</h1>
+  <label class="pole"><small>Cieľová stanica</small><input id="kam" autofocus autocomplete="off" autocorrect="off" spellcheck="false" enterkeyhint="go" placeholder="Napríklad Žilina"></label>
+  <div class="zoznam" id="navrhy"></div>
+  <ol class="navod" id="navod" aria-label="Čo appka urobí">
+    <li class="peso"><i class="bod"></i><span>Zistí, kde si</span></li>
+    <li class="vlakom"><i class="stvorec"><svg viewBox="0 0 24 24"><rect x="6" y="3.5" width="12" height="13" rx="3"/><path d="M6 11h12M9 20l1.5-3.5M15 20l-1.5-3.5"/></svg></i><span>Nájde najbližšiu stanicu<small>a koľko ti k nej potrvá cesta</small></span></li>
+    <li><i class="stvorec"><svg viewBox="0 0 24 24"><path d="M7 21V4h11l-3 4 3 4H7"/></svg></i><span>Ukáže najbližšie vlaky<small>a kedy budeš v cieli</small></span></li>
+  </ol>
+  <button class="odkaz" id="stiahnut" hidden>Stiahnuť appku</button>
+</main>
+<main class="obrazovka" id="vysledky" hidden>
+  <div class="hlavicka"><button class="ik" id="spat" aria-label="Späť"><svg viewBox="0 0 24 24"><path d="M14 5l-7 7 7 7"/></svg></button><h1><button id="trasa" aria-label="Zmeniť východziu stanicu"></button></h1><button class="ik" id="obnov" aria-label="Obnoviť"><svg viewBox="0 0 24 24"><path d="M19 12a7 7 0 1 1-2-5l2 2M19 4v5h-5"/></svg></button></div>
+  <p class="stav" id="stav" role="status"></p><p class="popis" id="popis"></p>
+  <section class="cesta" id="cesta" hidden>
+    <div class="ramik" id="ramik"><div id="mapa" role="img" aria-label="Mapa cesty na stanicu"></div><button id="zvacsi" aria-label="Zväčšiť mapu"><span><svg viewBox="0 0 24 24"><path d="M14 4h6v6M20 4l-7 7M10 20H4v-6M4 20l7-7"/></svg></span></button></div>
+    <button class="ik naMape" id="zmensi" aria-label="Zavrieť mapu"><svg viewBox="0 0 24 24"><path d="M6 6l12 12M18 6L6 18"/></svg></button><button class="ik naMape" id="cela" aria-label="Ukázať celú cestu"><svg viewBox="0 0 24 24"><path d="M4 9V4h5M20 9V4h-5M4 15v5h5M20 15v5h-5"/></svg></button>
+    <div class="panel"><div class="volba sposob" id="sposob"></div><p class="popis" id="cestaPopis"></p></div>
+  </section>
+  <div class="zoznam" id="spoje"></div>
+  <div id="paticka" class="dole" hidden><button class="tlacidlo" id="dalsie">Neskoršie vlaky</button><button class="odkaz" id="info">O appke a zdroje dát</button></div>
+</main>
+<dialog class="zdola" id="okno"></dialog>
+<script src="stanice.js"></script>
+<script src="maplibre-gl.js"></script>
+<script src="mapa.js"></script>
+<script>/*ZRNO*/</script>
+<script src="appka.js"></script>
+</body></html>

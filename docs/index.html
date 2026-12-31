@@ -1,0 +1,175 @@
+<!DOCTYPE html>
+<html lang="sk"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="color-scheme" content="only light"><title>Stihnem: najbližší vlak, ktorý ešte chytíš</title>
+<meta name="description" content="Napíš, kam ideš. Appka zistí, kde si, nájde najbližšiu stanicu, cestu k nej a prvý vlak, ktorý stihneš. Neoficiálna appka.">
+<meta name="theme-color" content="#D3D5D1"><link rel="manifest" href="manifest.webmanifest"><link rel="icon" href="ikona-192.png"><link rel="apple-touch-icon" href="ikona-180.png"><meta name="apple-mobile-web-app-title" content="Stihnem">
+<meta property="og:title" content="Stihnem"><meta property="og:description" content="Najbližší vlak, ktorý ešte chytíš.">
+<link rel="stylesheet" href="maplibre-gl.css">
+<style>@font-face{font-family:"Hanken Grotesk";font-weight:500;src:url(HankenGrotesk_500Medium.ttf)}
+@font-face{font-family:"Hanken Grotesk";font-weight:600;src:url(HankenGrotesk_600SemiBold.ttf)}
+@font-face{font-family:"Zilla Slab";font-weight:600;src:url(ZillaSlab_600SemiBold.ttf)}
+/* Cislice a znaky % a € v plnej vyske, odvodene zo Zilla Slab (SIL Open Font License 1.1). Subor kopiruj, nikdy ho neprepisuj rucne. */
+@font-face{font-family:"Zrno Cisla";font-weight:600;font-display:swap;unicode-range:U+0025,U+0030-0039,U+20AC;src:url(data:font/woff2;base64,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) format("woff2")}
+/* ZRNO, verzia 6. Potrebuje zrno.js (vytvara zrnite pasy a kresli grafy).
+   Menis iba --farba a --podklad. Ostatne farby sa dopocitaju. */
+:root,:root[data-theme]{color-scheme:only light;--farba:#454D4F;--podklad:#D3D5D1;
+--ink:color-mix(in srgb,var(--farba) 7%,#222625);--mut:color-mix(in srgb,var(--farba) 8%,#4A4F4E);--karta:color-mix(in srgb,#fff 56%,var(--podklad));--svetla:color-mix(in srgb,#fff 55%,var(--farba));--btn:var(--ink);--nabtn:#F1F2EE;--zle:#8C2B22;
+--nadpis:"Zrno Cisla","Zilla Slab",Georgia,serif;--text:"Hanken Grotesk",system-ui,sans-serif}
+:root.farebne-tlacidla{--btn:var(--farba);--nabtn:#fff}
+*{box-sizing:border-box}
+body{margin:0;background:var(--podklad);color:var(--ink);font:500 17px/1.45 var(--text);-webkit-text-size-adjust:100%}
+h1,h2,h3{font-family:var(--nadpis);font-weight:600;line-height:1.15;margin:0;text-wrap:balance}h1{font-size:28px;text-align:center}h2{font-size:23px}h3{font-size:19px}p{margin:0}
+a{color:inherit;text-decoration:underline;text-decoration-color:var(--farba);text-decoration-thickness:2px;text-underline-offset:4px}
+button,input,select,textarea{font:inherit;color:inherit}button{border:0;background:none;cursor:pointer;touch-action:manipulation;-webkit-tap-highlight-color:transparent}
+:focus-visible{outline:3px solid var(--farba);outline-offset:2px}[hidden]{display:none!important}
+
+/* rozlozenie */
+.obrazovka{display:flex;flex-direction:column;gap:15px;width:100%;max-width:460px;min-height:100dvh;margin:0 auto;padding:max(26px,env(safe-area-inset-top)) clamp(20px,9%,45px) max(24px,env(safe-area-inset-bottom))}
+.obrazovka>h1{margin-bottom:9px}.dole{margin-top:auto}.zoznam{display:flex;flex-direction:column;gap:12px}.stred{text-align:center}.tlmene{color:var(--mut);font-size:16px}.citanie{font-size:18px;line-height:1.6;max-width:65ch}
+.siroka{display:grid;gap:26px;width:100%;max-width:1240px;margin:0 auto;padding:28px clamp(20px,4vw,40px)}
+@media(min-width:900px){.siroka{grid-template-columns:210px minmax(0,1fr)}.siroka.tri{grid-template-columns:210px minmax(0,1fr) 270px}}
+@media(max-width:899px){.siroka>nav.zoznam{display:grid;grid-template-columns:1fr 1fr}.siroka>nav.zoznam>h1{grid-column:1/-1}}
+.mriezka{display:grid;gap:15px;grid-template-columns:repeat(auto-fill,minmax(min(100%,var(--min,220px)),1fr))}
+
+/* ZRNO: podpis stylu. Na kazdej ploche, vzdy iba lavy a pravy okraj. */
+.riadok,.karta,.tlacidlo,.pole,.volba button,.stitok,.prepinac,.krokovac,.oznam,.bublina,.kostra{position:relative;isolation:isolate;overflow:hidden;border-radius:7px;background:var(--karta);--zf:color-mix(in srgb,var(--ink) 33%,transparent);--zl:var(--z-jemne-l);--zp:var(--z-jemne-p)}
+:is(.riadok,.karta,.tlacidlo,.pole,.volba button,.stitok,.prepinac,.krokovac,.oznam,.bublina,.kostra)::before,:is(.riadok,.karta,.tlacidlo,.pole,.volba button,.stitok,.prepinac,.krokovac,.oznam,.bublina,.kostra)::after{content:"";position:absolute;z-index:-1;top:0;bottom:0;width:44px;background:var(--zf);pointer-events:none;-webkit-mask:var(--zl) 0 var(--zy,0)/44px 240px repeat-y;mask:var(--zl) 0 var(--zy,0)/44px 240px repeat-y}
+:is(.riadok,.karta,.tlacidlo,.pole,.volba button,.stitok,.prepinac,.krokovac,.oznam,.bublina,.kostra)::before{left:0}
+:is(.riadok,.karta,.tlacidlo,.pole,.volba button,.stitok,.prepinac,.krokovac,.oznam,.bublina,.kostra)::after{right:0;-webkit-mask-image:var(--zp);mask-image:var(--zp)}
+:nth-child(2n){--zy:-53px}:nth-child(3n){--zy:-117px}:nth-child(5n){--zy:-181px}
+.volba button,.stitok{--zl:var(--z-male-l);--zp:var(--z-male-p)}
+.tlacidlo,.riadok.vybrany,.karta.vybrana,.volba [aria-pressed=true],.stitok[aria-pressed=true],.oznam,.bublina.moja{background:var(--btn);color:var(--nabtn);--zf:color-mix(in srgb,var(--svetla) 55%,transparent);--zl:var(--z-silne-l);--zp:var(--z-silne-p)}
+.volba [aria-pressed=true],.stitok[aria-pressed=true]{--zl:var(--z-male-silne-l);--zp:var(--z-male-silne-p)}
+.hotovy:not(.vybrany){--zf:var(--farba);--zl:var(--z-hotove-l);--zp:var(--z-hotove-p)}
+
+/* prvky */
+.riadok{display:flex;align-items:center;justify-content:space-between;gap:12px;width:100%;min-height:48px;padding:8px 20px;text-align:left;text-decoration:none}.riadok>:first-child{min-width:0;overflow-wrap:anywhere}.riadok>:last-child:not(:first-child){flex:none;font-variant-numeric:tabular-nums}
+.hotovy>:first-child::after{content:"";display:inline-block;width:13px;height:7px;margin:0 0 4px 10px;border:solid currentColor;border-width:0 0 2.5px 2.5px;transform:rotate(-45deg)}
+.karta{display:flex;flex-direction:column;gap:6px;padding:16px 20px;text-align:left;width:100%;text-decoration:none}.karta>img{display:block;width:calc(100% + 40px);max-width:none;margin:-16px -20px 8px;aspect-ratio:4/3;object-fit:cover}
+.tlacidlo{display:flex;align-items:center;justify-content:center;width:100%;min-height:58px;padding:8px 24px;font-weight:600;font-size:18px;text-align:center;text-decoration:none}
+.tlacidlo.druhe{background:var(--karta);color:var(--ink);--zf:color-mix(in srgb,var(--ink) 33%,transparent);--zl:var(--z-jemne-l);--zp:var(--z-jemne-p)}.tlacidlo.zle{background:var(--zle);color:#fff;--zf:rgba(255,205,195,.5)}.tlacidlo.male{width:auto;min-height:46px;font-size:16px}:disabled{opacity:.5;cursor:default}
+.pole{display:block;padding:9px 20px 10px}.pole>small{display:block;font-size:15px;color:var(--mut)}.pole :is(input,select,textarea){display:block;width:100%;min-height:28px;padding:0;border:0;border-radius:0;background:none;outline:0;font-size:18px;resize:vertical}.pole select{margin-left:-4px;width:calc(100% + 4px)}.pole ::placeholder{color:var(--mut);opacity:1}.pole:focus-within{box-shadow:inset 0 0 0 3px var(--farba)}.pole.chyba{box-shadow:inset 0 0 0 3px var(--zle)}.sprava-chyby{color:var(--zle);font-size:16px;margin-top:-6px;padding-left:20px}
+.volba{display:grid;grid-auto-flow:column;grid-auto-columns:1fr;gap:6px}.volba button{min-height:46px;padding:0 6px}.stitky{display:flex;flex-wrap:wrap;gap:8px}.stitok{min-height:44px;padding:0 16px;font-size:16px}
+.prepinac{display:flex;align-items:center;justify-content:space-between;gap:12px;width:100%;min-height:54px;padding:8px 14px 8px 20px;text-align:left}.prepinac>i{flex:none;position:relative;width:52px;height:30px;border-radius:7px;background:var(--podklad);box-shadow:inset 0 0 0 1.5px var(--mut)}.prepinac>i::after{content:"";position:absolute;top:4px;left:4px;width:22px;height:22px;border-radius:5px;background:var(--mut);transition:transform .18s}.prepinac[aria-checked=true]>i{background:var(--farba);box-shadow:none}.prepinac[aria-checked=true]>i::after{transform:translateX(22px);background:#fff}
+.krokovac{display:flex;align-items:center;justify-content:space-between;min-height:58px;padding:6px}.krokovac button{width:46px;height:46px;border-radius:7px;background:var(--podklad);font-size:24px;line-height:1}.krokovac output{font:600 24px var(--nadpis);font-variant-numeric:lining-nums}
+.listy{display:grid;grid-auto-flow:column;grid-auto-columns:1fr;gap:4px;margin:0 -14px}.listy>*{display:flex;align-items:center;justify-content:center;min-height:48px;padding:0 4px;border-radius:7px;font-size:15px;color:var(--mut);text-decoration:none}.listy>:is([aria-current=page],[aria-selected=true]){background:var(--karta);color:var(--ink);font-weight:600}
+.oznam{display:flex;align-items:center;justify-content:space-between;gap:10px;min-height:56px;padding:6px 8px 6px 20px}.oznam button{flex:none;min-height:44px;padding:0 12px;font-weight:600;text-decoration:underline;text-underline-offset:3px}
+.bublina{align-self:flex-start;max-width:88%;padding:12px 20px}.bublina.moja{align-self:flex-end}
+.kostra{min-height:48px;animation:kostra 1.6s ease-in-out infinite alternate}@keyframes kostra{to{opacity:.55}}
+dialog{width:min(420px,calc(100% - 40px));padding:28px 22px 22px;border:0;border-radius:12px;background:var(--podklad);color:var(--ink);text-align:center}dialog[open]{display:flex;flex-direction:column;gap:12px}dialog::backdrop{background:rgba(28,34,33,.5)}dialog.zdola{width:100%;max-width:460px;margin:auto auto 0;border-radius:18px 18px 0 0;padding-bottom:max(28px,env(safe-area-inset-bottom))}
+.tabulka{width:100%;overflow-x:auto}.tabulka table{width:100%;border-collapse:separate;border-spacing:0 6px;text-align:left}.tabulka th{padding:4px 16px;font-size:15px;font-weight:500;color:var(--mut)}.tabulka td{padding:12px 16px;background:var(--karta);font-variant-numeric:tabular-nums}.tabulka td:first-child{border-radius:7px 0 0 7px}.tabulka td:last-child{border-radius:0 7px 7px 0}.tabulka .cislo{text-align:right}
+.velke{font:600 58px/1 var(--nadpis);font-variant-numeric:lining-nums;text-align:center}
+
+/* kresby zo zrna: <canvas data-zrno="..."> */
+canvas[data-zrno]{display:block;width:100%}.kruh{position:relative;width:202px;height:202px;margin:0 auto}.kruh canvas{height:100%}.kruh>div{position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center}.kruh strong{font:600 70px/1 var(--nadpis);font-variant-numeric:lining-nums}.kruh small{font-size:16px;color:var(--mut)}
+canvas[data-zrno=stlpce]{height:170px}canvas[data-zrno=pas]{height:26px;border-radius:7px}canvas[data-zrno=krivka]{height:130px}.popisky{display:grid;grid-auto-flow:column;grid-auto-columns:1fr;text-align:center;font-size:15px;color:var(--mut)}
+.kalendar{display:grid;grid-template-columns:repeat(7,1fr);gap:5px}.kalendar button{position:relative;aspect-ratio:1;padding:0;border-radius:6px;overflow:hidden;background:var(--karta);font-size:15px}.kalendar canvas{position:absolute;inset:0;height:100%}.kalendar span{position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);padding:4px;border-radius:4px;background:var(--karta);line-height:1}.kalendar [aria-pressed=true]{box-shadow:0 0 0 3px var(--ink)}
+.ikona{width:96px;height:96px;border-radius:23%}
+@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+/*KONIEC STYLU*/
+.obrazovka{padding-top:26px;padding-bottom:24px}
+.hlavicka{display:grid;grid-template-columns:48px minmax(0,1fr) 48px;align-items:center;margin:0 -12px 4px}.hlavicka h1{font-size:23px}
+.ik{width:48px;height:48px;display:grid;place-items:center;padding:0;border-radius:7px}.ik svg{width:24px;height:24px;fill:none;stroke:currentColor;stroke-width:2.5;stroke-linecap:round;stroke-linejoin:round}
+.uvod{display:flex;align-items:center;justify-content:center;position:relative;min-height:48px}.uvod .ik{position:absolute;right:-12px;top:0}
+.pole input{font-size:22px;min-height:36px}
+.velke{margin-top:4px}.velke small{font:500 17px var(--text);display:block;color:var(--mut);margin-bottom:6px}
+.popis{text-align:center;color:var(--mut);font-size:16px}
+.spoj{gap:3px}.spoj>div{display:flex;justify-content:space-between;gap:12px;align-items:baseline}.spoj b{font:600 23px/1.2 var(--nadpis);font-variant-numeric:lining-nums tabular-nums}.spoj small{font-size:16px;color:var(--mut)}.spoj.vybrana small{color:inherit}
+.spoj div>:last-child{flex:none;text-align:right}.spoj .nazov{min-width:0;overflow-wrap:anywhere}
+.spoj.obch:not(.vybrana){width:calc(100% - 44px);align-self:flex-end;padding:10px 16px;background:color-mix(in srgb,var(--karta) 38%,var(--podklad))}.spoj.obch b{font-size:18px}.spoj.obch:not(.vybrana) :is(b,span){color:var(--mut)}
+.zle-text{color:var(--zle)!important;font-weight:600}.vybrana .zle-text{color:#FFC9C0!important}
+dialog.zdola{text-align:left;max-height:88dvh;overflow:auto}dialog h2{text-align:center}
+.trasa{display:grid;grid-template-columns:auto minmax(0,1fr);gap:4px 16px;font-variant-numeric:tabular-nums}.trasa .kon{font-weight:600}.trasa .med{color:var(--mut);font-size:16px}
+.prestup{text-align:center;color:var(--mut);font-size:16px}
+.drobne{font-size:15px;color:var(--mut);text-align:center}.drobne a{color:var(--ink);display:inline-block;padding:4px 0}
+.cesta{display:flex;flex-direction:column;gap:10px}
+.ramik{position:relative;height:210px;border-radius:7px;overflow:hidden;background:var(--podklad)}#mapa{position:absolute;inset:0;font:inherit}
+#zvacsi{position:absolute;inset:0;width:100%;border-radius:7px}#zvacsi span{position:absolute;right:8px;bottom:8px;width:38px;height:38px;display:grid;place-items:center;border-radius:7px;background:var(--karta)}#zvacsi svg{width:20px;height:20px;fill:none;stroke:currentColor;stroke-width:2.5;stroke-linecap:round;stroke-linejoin:round}#trasa{width:100%;min-height:48px;padding:0;font:inherit;line-height:1.15;text-wrap:balance}
+.volba.sposob button{display:flex;flex-direction:column;align-items:center;justify-content:center;min-height:62px;line-height:1.25;font-size:15px}.volba.sposob b{font:600 19px var(--nadpis);font-variant-numeric:lining-nums}
+.naMape{display:none}
+.cesta.cela{position:fixed;inset:0;z-index:5;gap:0;background:var(--podklad)}.cela .ramik{position:absolute;inset:0;height:auto;border-radius:0}.cela #zvacsi{display:none}
+.cela .panel{position:absolute;left:0;right:0;bottom:0;max-width:460px;margin:0 auto;padding:18px 22px 22px;border-radius:18px 18px 0 0;background:var(--podklad);display:flex;flex-direction:column;gap:12px}.panel{display:flex;flex-direction:column;gap:10px}
+.cela .naMape.ik{display:grid;position:absolute;z-index:2;top:14px;right:14px;background:var(--karta)}.cela .naMape.ik+.ik{top:72px}
+.zn-ja{width:22px;height:22px;border-radius:50%;background:var(--farba);border:4px solid #F1F2EE;outline:2px solid var(--farba)}
+.zn-stanica{width:38px;height:38px;border-radius:7px;background:var(--ink);display:grid;place-items:center;outline:3px solid #F1F2EE}.zn-stanica svg{width:24px;height:24px;fill:none;stroke:#F1F2EE;stroke-width:2.2;stroke-linecap:round}
+#mapa .maplibregl-ctrl-attrib{margin:6px;padding:2px 7px;min-height:0;border-radius:5px;background:color-mix(in srgb,var(--podklad) 82%,transparent);font:500 11px/1.4 var(--text);color:var(--mut)}#mapa .maplibregl-ctrl-attrib-button{display:none}#mapa .maplibregl-ctrl-attrib-inner{display:block}#mapa .maplibregl-ctrl-attrib a{color:inherit;text-decoration:none}
+#paticka{display:flex;flex-direction:column;align-items:center;gap:4px}.odkaz{min-height:44px;padding:0 6px;font-size:15px;text-decoration:underline;text-decoration-thickness:2px;text-underline-offset:4px;color:var(--ink)}
+#domov>h1{margin-bottom:0}#popis:empty,#popis:has(>span:empty),#cestaPopis:empty,#navrhy:empty{display:none}
+.navod{list-style:none;margin:14px 0 0;padding:0 6px}.navod li{display:grid;grid-template-columns:38px minmax(0,1fr);gap:16px;min-height:68px;position:relative;font-weight:600}.navod li>span{padding-top:7px;line-height:1.25}.navod small{display:block;font-weight:500;font-size:15px;color:var(--mut)}
+.navod i{display:grid;place-items:center;justify-self:center;width:38px;height:38px;position:relative;z-index:1}.navod .stvorec{border-radius:7px;background:var(--ink)}.navod svg{width:24px;height:24px;fill:none;stroke:#F1F2EE;stroke-width:2.2;stroke-linecap:round;stroke-linejoin:round}
+.navod .bod::before{content:"";width:22px;height:22px;border-radius:50%;background:var(--farba);border:4px solid #F1F2EE;outline:2px solid var(--farba)}
+.navod li:not(:last-child)::after{content:"";position:absolute;left:16.5px;top:36px;bottom:-2px;width:5px}.navod .peso::after{background:radial-gradient(circle,var(--ink) 2.2px,transparent 2.6px) center top/5px 10px repeat-y}.navod .vlakom::after{background:linear-gradient(var(--ink) 0 0) center/5px 100% no-repeat}
+#obnov{background:var(--karta)}#obnov:disabled{opacity:1}#obnov.toci svg{animation:toci .8s linear infinite}@keyframes toci{to{transform:rotate(360deg)}}
+.stav{min-height:23px;margin-top:-12px;text-align:center;font-size:15px;color:var(--mut)}.stav.ok{color:var(--ink);font-weight:600}.stav.ok::after{content:"";display:inline-block;width:12px;height:6px;margin:0 0 4px 9px;border:solid currentColor;border-width:0 0 2.5px 2.5px;transform:rotate(-45deg)}
+#spoje{transition:opacity .2s}#spoje.obnovuje{opacity:.4}
+.spoj{gap:7px}.pas{display:flex;align-items:center;flex-wrap:wrap;gap:4px}.pas em{flex:1 1 auto;min-height:28px;padding:3px 9px;border-radius:5px;background:color-mix(in srgb,var(--ink) 13%,var(--karta));font-style:normal;font-size:15px;line-height:22px;white-space:nowrap}
+.sprestupom .pas em{background:var(--farba);color:#F1F2EE}.pas i{padding:0 4px;font-style:normal;font-size:15px;font-weight:600;white-space:nowrap}.pas i.kratky{color:var(--zle)}
+.vybrana .pas em{background:color-mix(in srgb,#fff 16%,var(--ink));color:var(--nabtn)}.vybrana.sprestupom .pas em{background:#E3E5E1;color:var(--ink)}.vybrana .pas i.kratky{color:#FFC9C0}
+.pr{display:flex;align-items:center;gap:8px;font-weight:600;font-size:16px;line-height:1.25}.pr svg{flex:none;width:21px;height:21px;fill:none;stroke:currentColor;stroke-width:2.5;stroke-linecap:round;stroke-linejoin:round}.spoj.obch:not(.vybrana) .pas em{background:color-mix(in srgb,var(--farba) 62%,var(--podklad));color:#fff}.spoj.obch:not(.vybrana) .pr{color:var(--mut)}
+.kostra.vys{min-height:84px}
+@media(min-width:900px){#vysledky:not([hidden]){display:grid;grid-template-columns:minmax(0,1.15fr) minmax(0,1fr);grid-template-rows:auto auto auto auto 1fr;column-gap:34px;max-width:1080px;align-items:start;padding-inline:32px}#vysledky>.hlavicka,#vysledky>.stav,#vysledky>.popis{grid-column:1/-1}.hlavicka{margin-inline:0}#vysledky>.cesta{grid-column:1;grid-row:4/6;position:sticky;top:24px}#vysledky>.cesta.cela{position:fixed;top:0}#vysledky>#spoje{grid-column:2;grid-row:4}#vysledky>#paticka{grid-column:2;grid-row:5;margin-top:0}#vysledky>.cesta[hidden]~#spoje,#vysledky>.cesta[hidden]~#paticka{grid-column:1/-1;width:100%;max-width:460px;justify-self:center}.cesta:not(.cela) .ramik{height:min(56vh,480px)}dialog.zdola{margin:auto;border-radius:12px;padding-bottom:22px}#domov{padding-top:9vh}}
+.kroky{margin:0;padding-left:24px;display:flex;flex-direction:column;gap:8px}.qr{width:200px;height:200px;margin:0 auto;border-radius:7px;background:#F1F2EE;fill:var(--ink)}.adresa{overflow-wrap:anywhere;font-weight:600}
+#stiahnut{margin:auto auto 0}
+</style></head><body>
+<main class="obrazovka" id="domov">
+  <h1>Kam ideš?</h1>
+  <label class="pole"><small>Cieľová stanica</small><input id="kam" autofocus autocomplete="off" autocorrect="off" spellcheck="false" enterkeyhint="go" placeholder="Napríklad Žilina"></label>
+  <div class="zoznam" id="navrhy"></div>
+  <ol class="navod" id="navod" aria-label="Čo appka urobí">
+    <li class="peso"><i class="bod"></i><span>Zistí, kde si</span></li>
+    <li class="vlakom"><i class="stvorec"><svg viewBox="0 0 24 24"><rect x="6" y="3.5" width="12" height="13" rx="3"/><path d="M6 11h12M9 20l1.5-3.5M15 20l-1.5-3.5"/></svg></i><span>Nájde najbližšiu stanicu<small>a koľko ti k nej potrvá cesta</small></span></li>
+    <li><i class="stvorec"><svg viewBox="0 0 24 24"><path d="M7 21V4h11l-3 4 3 4H7"/></svg></i><span>Ukáže najbližšie vlaky<small>a kedy budeš v cieli</small></span></li>
+  </ol>
+  <button class="odkaz" id="stiahnut" hidden>Stiahnuť appku</button>
+</main>
+<main class="obrazovka" id="vysledky" hidden>
+  <div class="hlavicka"><button class="ik" id="spat" aria-label="Späť"><svg viewBox="0 0 24 24"><path d="M14 5l-7 7 7 7"/></svg></button><h1><button id="trasa" aria-label="Zmeniť východziu stanicu"></button></h1><button class="ik" id="obnov" aria-label="Obnoviť"><svg viewBox="0 0 24 24"><path d="M19 12a7 7 0 1 1-2-5l2 2M19 4v5h-5"/></svg></button></div>
+  <p class="stav" id="stav" role="status"></p><p class="popis" id="popis"></p>
+  <section class="cesta" id="cesta" hidden>
+    <div class="ramik" id="ramik"><div id="mapa" role="img" aria-label="Mapa cesty na stanicu"></div><button id="zvacsi" aria-label="Zväčšiť mapu"><span><svg viewBox="0 0 24 24"><path d="M14 4h6v6M20 4l-7 7M10 20H4v-6M4 20l7-7"/></svg></span></button></div>
+    <button class="ik naMape" id="zmensi" aria-label="Zavrieť mapu"><svg viewBox="0 0 24 24"><path d="M6 6l12 12M18 6L6 18"/></svg></button><button class="ik naMape" id="cela" aria-label="Ukázať celú cestu"><svg viewBox="0 0 24 24"><path d="M4 9V4h5M20 9V4h-5M4 15v5h5M20 15v5h-5"/></svg></button>
+    <div class="panel"><div class="volba sposob" id="sposob"></div><p class="popis" id="cestaPopis"></p></div>
+  </section>
+  <div class="zoznam" id="spoje"></div>
+  <div id="paticka" class="dole" hidden><button class="tlacidlo" id="dalsie">Neskoršie vlaky</button><button class="odkaz" id="info">O appke a zdroje dát</button></div>
+</main>
+<dialog class="zdola" id="okno"></dialog>
+<script src="adresa.js"></script>
+<script src="stanice.js"></script>
+<script src="maplibre-gl.js"></script>
+<script src="most-web.js"></script>
+<script src="mapa.js"></script>
+<script>/* ZRNO, verzia 6. Vloz pred koniec <body>. Vytvori zrnite pasy pre CSS a kresli <canvas data-zrno>.
+   Po zmene --farba alebo --podklad zavolaj Zrno.obnov(). Zmena data-hodnota sa prekresli sama. */
+(()=>{const D=document,Q=D.documentElement,dpr=Math.min(3,Math.max(1,devicePixelRatio||1)),px=Math.max(1,Math.round(dpr/2));
+const obm=v=>Math.max(0,Math.min(1,v)),hl=(a,b,x)=>{x=obm((x-a)/(b-a));return x*x*(3-2*x)};
+const nah=(x,y)=>{let a=Math.imul(x+17,374761393)+Math.imul(y+91,668265263)|0;a=Math.imul(a^a>>>13,1274126177);return((a^a>>>16)>>>0)/4294967296};
+// 1. pasy na okraje: hustota = k * (1 - 2*vzdialenost/270)^m
+const pas=(k,m,vpravo)=>{const c=D.createElement("canvas"),w=c.width=Math.round(44*dpr),h=c.height=Math.round(240*dpr),g=c.getContext("2d");for(let y=0,j=0;y<h;y+=px,j++)for(let x=0,i=0;x<w;x+=px,i++)if(nah(i+(vpravo?300:0)+k*900,j)<k*Math.pow(1-2*(x+px/2)/dpr/270,m))g.fillRect(vpravo?w-x-px:x,y,px,px);return`url(${c.toDataURL()})`};
+for(const[n,k,m]of[["jemne",.56,15],["silne",.8,15],["hotove",.95,30],["male",.6,44],["male-silne",.8,44]]){Q.style.setProperty(`--z-${n}-l`,pas(k,m,0));Q.style.setProperty(`--z-${n}-p`,pas(k,m,1))}
+// 2. farby
+let F={};const cg=Object.assign(D.createElement("canvas"),{width:1,height:1}).getContext("2d",{willReadFrequently:true});
+const farby=()=>{const s=D.createElement("i");D.body.append(s);const f=v=>{s.style.color=v;cg.clearRect(0,0,1,1);cg.fillStyle=getComputedStyle(s).color;cg.fillRect(0,0,1,1);return[...cg.getImageData(0,0,1,1).data]};const mix=p=>`color-mix(in srgb,var(--ink) ${p}%,var(--podklad))`;F={farba:f("var(--farba)"),siva:f(mix(42)),tmava:f(mix(46)),karta:f("var(--karta)"),btn:f("var(--btn)"),svetla:f("var(--svetla)"),ink:f("var(--ink)"),nabtn:f("var(--nabtn)")};s.remove()};
+// 3. kresby: funkcia vrati [hustota, farba zrna, farba podkladu] alebo nic
+const cisla=c=>(c.dataset.hodnota||"0").split(",").map(Number);
+const K={
+kruh(c){const v=obm(cisla(c)[0]);return(x,y,w)=>{const s=202/w,X=x*s-101,Y=y*s-101,r=Math.hypot(X,Y);if(r<88||r>100)return;return Math.abs(Math.atan2(X,Y))<=Math.PI*v&&v>0?[.35+.65*hl(88,100,r),"farba"]:[.2,"siva"]}},
+stlpce(c){const v=cisla(c),z=+(c.dataset.vybrany??-1),M=Math.max(...v,1e-9);return(x,y,w,h)=>{const k=w/v.length,i=Math.floor(x/k),q=x-i*k,b=Math.min(28,k*.66),l=(k-b)/2;if(q<l||q>l+b)return;const d=y-h+Math.max(3,v[i]/M*(h-4));if(d>=0)return[.16+.84*Math.exp(-d/26),i==z?"farba":"tmava"]}},
+pas(c){const v=obm(cisla(c)[0]);return(x,y,w)=>x>v*w?[.13,"siva"]:[.22+.78*Math.exp(-(v*w-x)/30),"farba"]},
+krivka(c){const v=cisla(c),M=Math.max(...v,1e-9)*1.12;return(x,y,w,h)=>{const u=x/w*(v.length-1),i=Math.min(v.length-2,Math.floor(u)),t=u-i,d=y-h+(v[i]+(v[i+1]-v[i])*t*t*(3-2*t))/M*h;if(d>=0)return d<2.6?[1,"farba"]:[.7*Math.exp(-d/24),"farba"]}},
+bunka(c){const v=obm(cisla(c)[0]);return(x,y,w,h)=>[v*(.55+.45*hl(.45,0,Math.min(x,w-x,y,h-y)/w)),"farba","karta"]},
+ikona(c){const t=c.dataset.variant!="svetla";return(x,y,w)=>[.95*Math.pow(1-2*Math.min(x,w-x)/w,3.2),t?"svetla":"farba",t?"btn":"karta"]}};
+const kresli=c=>{const w=c.clientWidth,h=c.clientHeight,druh=c.dataset.zrno;if(!w||!h||!K[druh])return;const f=K[druh](c),W=c.width=Math.round(w*dpr),H=c.height=Math.round(h*dpr),g=c.getContext("2d"),o=g.createImageData(W,H),A=o.data;
+for(let j=0,J=0;j<H;j+=px,J++)for(let i=0,I=0;i<W;i+=px,I++){const r=f((i+px/2)/dpr,(j+px/2)/dpr,w,h),q=r&&F[nah(I+7,J+3)<r[0]?r[1]:r[2]];if(q)for(let y=j;y<Math.min(H,j+px);y++)for(let x=i;x<Math.min(W,i+px);x++){const n=(y*W+x)*4;A[n]=q[0];A[n+1]=q[1];A[n+2]=q[2];A[n+3]=255}}g.putImageData(o,0,0);
+if(druh=="ikona"){g.scale(dpr,dpr);g.fillStyle=`rgb(${F[c.dataset.variant!="svetla"?"nabtn":"ink"].slice(0,3)})`;g.textAlign="center";g.font=`600 ${w*.62}px "Zilla Slab",Georgia,serif`;g.fillText(c.dataset.pismeno||"",w/2,w*.7)}};
+const ro=new ResizeObserver(e=>e.forEach(x=>kresli(x.target))),vid=new WeakSet,najdi=k=>k.querySelectorAll?.("canvas[data-zrno]").forEach(c=>{if(!vid.has(c)){vid.add(c);ro.observe(c)}});
+const obnov=()=>{farby();D.querySelectorAll("canvas[data-zrno]").forEach(kresli)};
+farby();najdi(D);new MutationObserver(m=>m.forEach(z=>{if(z.type=="attributes")z.target.matches("canvas[data-zrno]")&&kresli(z.target);else z.addedNodes.forEach(n=>n.nodeType==1&&najdi(n.parentNode||n))})).observe(D.body,{childList:true,subtree:true,attributes:true,attributeFilter:["data-hodnota","data-vybrany","data-pismeno","data-variant"]});
+D.fonts?.load('600 40px "Zilla Slab"').then(()=>D.querySelectorAll('canvas[data-zrno=ikona]').forEach(kresli)).catch(()=>{});
+window.Zrno={obnov}})();
+</script>
+<script src="appka.js"></script>
+<script src="qrcode.js"></script>
+<script src="web.js"></script>
+</body></html>

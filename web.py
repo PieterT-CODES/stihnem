@@ -1,0 +1,28 @@
+# Zlozi web do docs/ (GitHub Pages) z tych istych suborov ako appka pre Android
+import os,re,shutil,hashlib,json,subprocess,sys
+from PIL import Image
+D='docs';shutil.rmtree(D,ignore_errors=True)
+subprocess.run([sys.executable,'stranka.py',D],check=True)
+h=open(D+'/index.html').read();css=re.search(r'<style>(.*?)</style>',h,re.S)[1]
+def r(a,b):
+    global h
+    assert h.count(a)==1,a;h=h.replace(a,b)
+r('<title>Stihnem</title>','''<title>Stihnem: najbližší vlak, ktorý ešte chytíš</title>
+<meta name="description" content="Napíš, kam ideš. Appka zistí, kde si, nájde najbližšiu stanicu, cestu k nej a prvý vlak, ktorý stihneš. Neoficiálna appka.">
+<meta name="theme-color" content="#D3D5D1"><link rel="manifest" href="manifest.webmanifest"><link rel="icon" href="ikona-192.png"><link rel="apple-touch-icon" href="ikona-180.png"><meta name="apple-mobile-web-app-title" content="Stihnem">
+<meta property="og:title" content="Stihnem"><meta property="og:description" content="Najbližší vlak, ktorý ešte chytíš.">''')
+r('<script src="stanice.js"></script>','<script src="adresa.js"></script>\n<script src="stanice.js"></script>')
+r('<script src="maplibre-gl.js"></script>','<script src="maplibre-gl.js"></script>\n<script src="most-web.js"></script>')
+r('<script src="appka.js"></script>','<script src="appka.js"></script>\n<script src="qrcode.js"></script>\n<script src="web.js"></script>')
+open(D+'/index.html','w').write(h)
+s=open('web/sukromie.html').read().replace('/*STYL*/',css.split('/*KONIEC STYLU*/')[0]);open(D+'/sukromie.html','w').write(s)
+for f in('most-web.js','web.js','qrcode.js'):shutil.copy('web/'+f,D)
+bg=Image.open('res/drawable-nodpi/ikona_pozadie.png').convert('RGBA');bg.alpha_composite(Image.open('res/drawable-nodpi/ikona_vlak.png'));bg=bg.convert('RGB').crop((40,40,392,392))
+for n in(180,192,512):bg.resize((n,n),Image.LANCZOS).save(f'{D}/ikona-{n}.png')
+json.dump({'name':'Stihnem','short_name':'Stihnem','lang':'sk','description':'Najbližší vlak, ktorý ešte chytíš.','start_url':'./','scope':'./','id':'./','display':'standalone','background_color':'#D3D5D1','theme_color':'#D3D5D1','icons':[{'src':f'ikona-{n}.png','sizes':f'{n}x{n}','type':'image/png','purpose':p} for n in(192,512) for p in('any','maskable')]},open(D+'/manifest.webmanifest','w'),ensure_ascii=False,indent=1)
+open(D+'/.nojekyll','w').close()
+if os.path.exists('Stihnem.apk'):shutil.copy('Stihnem.apk',D+'/stihnem.apk')
+z=sorted(os.path.relpath(os.path.join(a,f),D) for a,_,b in os.walk(D) for f in b if f not in('.nojekyll','stihnem.apk','sw.js'))
+v='stihnem-'+hashlib.sha256(b''.join(open(f'{D}/{f}','rb').read() for f in z if f!='stanice.js')).hexdigest()[:10]
+open(D+'/sw.js','w').write(open('web/sw.js').read().replace('/*VERZIA*/',v).replace('/*SUBORY*/',','.join(json.dumps(x) for x in z)))
+print('docs',v,len(z),'suborov')

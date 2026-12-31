@@ -1,0 +1,3 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources><color name="podklad">#D3D5D1</color><color name="tmava">#242928</color>
+<style name="Zrno" parent="@android:style/Theme.Material.Light.NoActionBar"><item name="android:windowBackground">@color/podklad</item><item name="android:statusBarColor">@color/podklad</item><item name="android:navigationBarColor">@color/podklad</item><item name="android:windowLightStatusBar">true</item></style></resources>
