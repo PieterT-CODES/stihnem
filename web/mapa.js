@@ -30,7 +30,7 @@ window.Mapa={
    m.touchZoomRotate.disableRotation();m.addControl(new maplibregl.AttributionControl({compact:false}),"top-left");this.pohyb(false);
    m.on("load",()=>{hotova=true;if(cakaju){kresliTrasu(cakaju);cakaju=null}zarovnaj()});m.on("error",()=>{});window.__mapa=m;return true}catch(e){m=null;return false}},
  pohyb(ano){if(!m)return;for(const k of["dragPan","scrollZoom","touchZoomRotate","doubleClickZoom","keyboard"])m[k][ano?"enable":"disable"]();if(ano)m.touchZoomRotate.disableRotation()},
- stanica(s){if(!m)return;ciel??=new maplibregl.Marker({element:znacka("zn-stanica",'<svg viewBox="0 0 24 24"><rect x="6" y="3.5" width="12" height="13" rx="3"/><path d="M6 11h12M9 20l1.5-3.5M15 20l-1.5-3.5"/></svg>')}).setLngLat([s.lon,s.lat]).addTo(m);ciel.setLngLat([s.lon,s.lat])},
+ stanica(s,ikona){if(!m)return;ciel??=new maplibregl.Marker({element:znacka("zn-stanica","")}).setLngLat([s.lon,s.lat]).addTo(m);ciel.getElement().innerHTML=ikona||'<svg viewBox="0 0 24 24"><rect x="6" y="3.5" width="12" height="13" rx="3"/><path d="M6 11h12M9 20l1.5-3.5M15 20l-1.5-3.5"/></svg>';ciel.setLngLat([s.lon,s.lat])},
  ja(p){if(!m)return;if(!p){ja?.remove();ja=null;return}ja??=new maplibregl.Marker({element:znacka("zn-ja","")}).setLngLat([p.lon,p.lat]).addTo(m);ja.setLngLat([p.lon,p.lat])},
  trasa(body,p,s,zarovnat){if(!m)return;if(hotova)kresliTrasu(body);else cakaju=body;const b=new maplibregl.LngLatBounds();[...body,...(p?[[p.lon,p.lat]]:[]),[s.lon,s.lat]].forEach(x=>b.extend(x));ram=b;if(zarovnat)zarovnaj()},
  velkost(){if(m){m.resize();zarovnaj()}},ukaz(){zarovnaj(true)},

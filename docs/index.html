@@ -107,6 +107,7 @@ dialog.zdola{text-align:left;max-height:88dvh;overflow:auto}dialog h2{text-align
 .sprestupom .pas em{background:var(--farba);color:#F1F2EE}.pas i{padding:0 4px;font-style:normal;font-size:15px;font-weight:600;white-space:nowrap}.pas i.kratky{color:var(--zle)}
 .vybrana .pas em{background:color-mix(in srgb,#fff 16%,var(--ink));color:var(--nabtn)}.vybrana.sprestupom .pas em{background:#E3E5E1;color:var(--ink)}.vybrana .pas i.kratky{color:#FFC9C0}
 .pr{display:flex;align-items:center;gap:8px;font-weight:600;font-size:16px;line-height:1.25}.pr svg{flex:none;width:21px;height:21px;fill:none;stroke:currentColor;stroke-width:2.5;stroke-linecap:round;stroke-linejoin:round}.spoj.obch:not(.vybrana) .pas em{background:color-mix(in srgb,var(--farba) 62%,var(--podklad));color:#fff}.spoj.obch:not(.vybrana) .pr{color:var(--mut)}
+.pas em svg{width:19px;height:19px;margin-right:6px;vertical-align:-4px;fill:none;stroke:currentColor;stroke-width:2.2;stroke-linecap:round;stroke-linejoin:round}.trasa small{display:block;font-weight:500;font-size:15px;color:var(--mut)}
 .kostra.vys{min-height:84px}
 @media(min-width:900px){#vysledky:not([hidden]){display:grid;grid-template-columns:minmax(0,1.15fr) minmax(0,1fr);grid-template-rows:auto auto auto auto 1fr;column-gap:34px;max-width:1080px;align-items:start;padding-inline:32px}#vysledky>.hlavicka,#vysledky>.stav,#vysledky>.popis{grid-column:1/-1}.hlavicka{margin-inline:0}#vysledky>.cesta{grid-column:1;grid-row:4/6;position:sticky;top:24px}#vysledky>.cesta.cela{position:fixed;top:0}#vysledky>#spoje{grid-column:2;grid-row:4}#vysledky>#paticka{grid-column:2;grid-row:5;margin-top:0}#vysledky>.cesta[hidden]~#spoje,#vysledky>.cesta[hidden]~#paticka{grid-column:1/-1;width:100%;max-width:460px;justify-self:center}.cesta:not(.cela) .ramik{height:min(56vh,480px)}dialog.zdola{margin:auto;border-radius:12px;padding-bottom:22px}#domov{padding-top:9vh}}
 .kroky{margin:0;padding-left:24px;display:flex;flex-direction:column;gap:8px}.qr{width:200px;height:200px;margin:0 auto;border-radius:7px;background:#F1F2EE;fill:var(--ink)}.adresa{overflow-wrap:anywhere;font-weight:600}
@@ -137,6 +138,7 @@ dialog.zdola{text-align:left;max-height:88dvh;overflow:auto}dialog h2{text-align
 <dialog class="zdola" id="okno"></dialog>
 <script src="adresa.js"></script>
 <script src="stanice.js"></script>
+<script src="vyluky.js"></script>
 <script src="maplibre-gl.js"></script>
 <script src="most-web.js"></script>
 <script src="mapa.js"></script>

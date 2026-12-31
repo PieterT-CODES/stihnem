@@ -23,6 +23,6 @@ json.dump({'name':'Stihnem','short_name':'Stihnem','lang':'sk','description':'Na
 open(D+'/.nojekyll','w').close()
 if os.path.exists('Stihnem.apk'):shutil.copy('Stihnem.apk',D+'/stihnem.apk')
 z=sorted(os.path.relpath(os.path.join(a,f),D) for a,_,b in os.walk(D) for f in b if f not in('.nojekyll','stihnem.apk','sw.js'))
-v='stihnem-'+hashlib.sha256(b''.join(open(f'{D}/{f}','rb').read() for f in z if f!='stanice.js')).hexdigest()[:10]
+v='stihnem-'+hashlib.sha256(b''.join(open(f'{D}/{f}','rb').read() for f in z if f not in('stanice.js','vyluky.js'))).hexdigest()[:10]
 open(D+'/sw.js','w').write(open('web/sw.js').read().replace('/*VERZIA*/',v).replace('/*SUBORY*/',','.join(json.dumps(x) for x in z)))
 print('docs',v,len(z),'suborov')

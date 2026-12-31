@@ -17,6 +17,7 @@ Zľava: zadáš cieľ, vidíš cestu na stanicu aj najbližšie vlaky, mapu si m
 - Pýta sa jedinú vec: „Kam ideš?“ Čas a polohu zistí sama.
 - Ukáže cestu na stanicu na mape a čas pešo, bicyklom aj autom.
 - Zobrazí priame vlaky aj prestupy, čas čakania a meškanie, ak je známe.
+- Pri výluke povie, že namiesto vlaku ide náhradný autobus, a kde stojí.
 - Označí spojenia, pri ktorých by si sa vracal späť.
 - Funguje na mobile aj počítači, v prehliadači aj nainštalovaná.
 
@@ -32,6 +33,7 @@ Hľadá iba vlaky na Slovensku, bez autobusov a MHD. Na vyhľadanie spojenia tre
 
 - **Spojenia, meškania a cesta na stanicu:** [Transitous](https://transitous.org), [zdroje dát](https://transitous.org/sources/)
 - **Zoznam staníc:** otvorený grafikon ŽSR, na webe sa obnovuje raz denne
+- **Náhradné autobusy:** zoznam [výluk ZSSK](https://www.zssk.sk/vyluky/), na webe sa obnovuje raz denne
 - **Mapa:** [OpenFreeMap](https://openfreemap.org), © [OpenMapTiles](https://www.openmaptiles.org/), © [OpenStreetMap](https://www.openstreetmap.org/copyright)
 
 Časy sú informatívne. Pri dôležitej ceste si ich over na stanici alebo u dopravcu.
@@ -49,11 +51,12 @@ Web aj Android appka vznikajú z tých istých súborov v priečinku `web`.
 | Zložiť web do `docs` | `python3 web.py` |
 | Zostaviť Android appku | `./zostav.sh` |
 | Obnoviť zoznam staníc | `python3 stanice.py cesta/zsr.zip` |
+| Obnoviť zoznam výluk | `python3 vyluky.py` |
 | Vygenerovať písmo mapy | `python3 pismo_mapy.py` |
-| Spustiť skúšky | `python3 test/test.py` |
+| Spustiť skúšky | `python3 test/test.py`, `python3 test/nahradne.py` |
 | Nové obrázky do README | `python3 test/ukazka.py` |
 
-Priečinok `docs` zverejňuje GitHub Pages cez `.github/workflows/web.yml`. Na zostavenie Android appky treba vlastný podpisový kľúč `kluc.jks` a jeho heslo v súbore `heslo.txt`. Do repozitára nepatria.
+Priečinok `docs` zverejňuje GitHub Pages cez `.github/workflows/web.yml`. Na zostavenie Android appky treba vlastný podpisový kľúč `kluc.jks` a jeho heslo v súbore `heslo.txt`. Do repozitára nepatria. Zastávky náhradných autobusov, ktoré nie sú pri stanici, majú polohu v `zastavky.json`. Výluky, ktoré v zozname ZSSK nie sú, sa píšu ručne do `vyluky_ine.json`.
 
 ## Chyby a nápady
 
