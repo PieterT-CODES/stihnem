@@ -4,7 +4,7 @@ const SLUZBA="https://api.transitous.org";
 let watch=null,chce=false;
 const nasla=p=>window.poloha?.(p.coords.latitude,p.coords.longitude,Math.round(p.coords.accuracy)),zle=x=>window.polohaChyba?.(x.code==1?"zakazana":"neznama");
 const stop=()=>{if(watch!=null)navigator.geolocation.clearWatch(watch);watch=null};
-const pocuvaj=()=>{chce=true;if(inde.length==2&&inde.every(Number.isFinite))return window.poloha?.(inde[0],inde[1],10);if(!navigator.geolocation)return window.polohaChyba?.("neznama");stop();watch=navigator.geolocation.watchPosition(nasla,zle,{enableHighAccuracy:true,maximumAge:15000,timeout:20000})};
+const pocuvaj=()=>{chce=true;if(inde.length==2&&inde.every(Number.isFinite))return void setTimeout(()=>window.poloha?.(inde[0],inde[1],10),50);if(!navigator.geolocation)return window.polohaChyba?.("neznama");stop();watch=navigator.geolocation.watchPosition(nasla,zle,{enableHighAccuracy:true,maximumAge:15000,timeout:20000})};
 window.WEB=true;
 /* ?poloha=48.37,17.58 ukaze appku z ineho miesta, na skusky a ukazky */
 const inde=(new URLSearchParams(location.search).get("poloha")||"").split(",").map(Number);
