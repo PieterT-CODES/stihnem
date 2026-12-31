@@ -1,0 +1,22 @@
+[
+ {"slug":"trnava-bratislava","nazov":"Trnava – Bratislava","trasa":["Trnava","Bratislava hl.st."],
+  "smery":[{"z":["Trnava"],"do":["Bratislava hl.st."]},{"z":["Bratislava hl.st."],"do":["Trnava"]}]},
+ {"slug":"bratislava-dunajska-streda-komarno","nazov":"Bratislava – Dunajská Streda – Komárno","trasa":["Bratislava hl.st.","Bratislava-N.Mesto","Dunajská Streda","Komárno"],
+  "smery":[{"z":["Bratislava hl.st.","Bratislava-N.Mesto"],"do":["Dunajská Streda"]},{"z":["Dunajská Streda"],"do":["Bratislava hl.st.","Bratislava-N.Mesto"]},{"z":["Dunajská Streda"],"do":["Komárno"]},{"z":["Komárno"],"do":["Dunajská Streda"]},{"z":["Bratislava hl.st.","Bratislava-N.Mesto"],"do":["Komárno"]}]},
+ {"slug":"bratislava-banska-bystrica","nazov":"Bratislava – Banská Bystrica","trasa":["Bratislava hl.st.","Nové Zámky","Levice","Zvolen osob.st.","Banská Bystrica"],
+  "smery":[{"z":["Bratislava hl.st."],"do":["Banská Bystrica"]},{"z":["Banská Bystrica"],"do":["Bratislava hl.st."]}]},
+ {"slug":"bratislava-prievidza","nazov":"Bratislava – Prievidza","trasa":["Bratislava hl.st.","Trnava","Leopoldov","Prievidza"],
+  "smery":[{"z":["Bratislava hl.st."],"do":["Prievidza"]},{"z":["Prievidza"],"do":["Bratislava hl.st."]},{"z":["Topoľčany"],"do":["Prievidza"]},{"z":["Prievidza"],"do":["Topoľčany"]}]},
+ {"slug":"bratislava-vieden","nazov":"Bratislava – Viedeň","trasa":["Bratislava hl.st.","Marchegg"],
+  "smery":[{"z":["Bratislava hl.st."],"do":["Wien Hbf"]},{"z":["Wien Hbf"],"do":["Bratislava hl.st."]},{"z":["Bratislava-Petržalka"],"do":["Wien Hbf"]},{"z":["Wien Hbf"],"do":["Bratislava-Petržalka"]}]},
+ {"slug":"presov-kosice","nazov":"Prešov – Košice","trasa":["Prešov","Kysak","Košice"],
+  "smery":[{"z":["Prešov"],"do":["Košice"]},{"z":["Košice"],"do":["Prešov"]}]},
+ {"slug":"zilina-rajec","nazov":"Žilina – Rajec","trasa":["Žilina","Rajec"],
+  "smery":[{"z":["Žilina"],"do":["Rajec"]},{"z":["Rajec"],"do":["Žilina"]}]},
+ {"slug":"puchov-vsetin","nazov":"Púchov – Vsetín","trasa":["Púchov","Vsetín"],
+  "smery":[{"z":["Púchov"],"do":["Vsetín"]},{"z":["Vsetín"],"do":["Púchov"]},{"z":["Púchov"],"do":["Strelenka"]},{"z":["Strelenka"],"do":["Púchov"]}]},
+ {"slug":"trnava-kuty","nazov":"Trnava – Kúty","trasa":["Trnava","Kúty"],
+  "smery":[{"z":["Trnava"],"do":["Kúty"]},{"z":["Kúty"],"do":["Trnava"]}]},
+ {"slug":"kuty-skalica","nazov":"Kúty – Skalica","trasa":["Kúty","Skalica na Slovensku"],
+  "smery":[{"z":["Kúty"],"do":["Skalica na Slovensku"]},{"z":["Skalica na Slovensku"],"do":["Kúty"]}]}
+]
