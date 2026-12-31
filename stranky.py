@@ -257,11 +257,23 @@ def prekryv(t, x, y):
 
 
 def rok_trate(t, plan, zssk, dnes):
-    spolu = {}
+    # prace v stanici iba ked trvaju nepretrzite, denne vyluky jednej kolaje v stanici cestujuci nezbada
+    vyber = []
     for p in plan['rok']:
         m = t.miesto(p)
-        if not m or p['terminy'][-1][1] < dnes or (not m[1] and not p['nad'] and p['co'] != 'oprava nástupišťa'):
-            continue
+        if m and p['terminy'][-1][1] >= dnes and (m[1] or p['nad'] or p['nepretrzite']):
+            vyber.append((m, p))
+    # Zarnovica 1. - 30. aprila, 1. - 31. maja: na seba nadvazujuce etapy su jedna praca
+    nadviazane = []
+    for m, p in sorted(vyber, key=lambda x: x[1]['terminy'][0][0]):
+        q = next((q for n, q in nadviazane if n == m and q['co'] == p['co'] and q['nad'] == p['nad'] and q['presne'] and p['presne'] and len(q['terminy']) == len(p['terminy']) == 1
+                  and (d_(p['terminy'][0][0]) - d_(q['terminy'][0][1])).days == 1), None)
+        if q:
+            q['terminy'] = [[q['terminy'][0][0], p['terminy'][0][1]]]
+        else:
+            nadviazane.append((m, {**p}))
+    spolu = {}
+    for m, p in nadviazane:
         k = (m, terminy_text(p, dnes), p['nad'])
         if m[1] and p['nad'] and any(v['nad'] and v['dni'][-1][1] >= p['terminy'][-1][1] and prekryv(t, m, (v['a'], v['b'])) for v in zssk):
             continue
@@ -286,11 +298,11 @@ def karta_prace(p, dnes):
 def tabulka_rok(prace, s_tratou=None):
     r = []
     for p in prace:
-        nad = f'<span class="nad">{BUS}náhradný autobus</span>' if p['nad'] else ''
+        nad = f'<span class="nad">{BUS}náhradný autobus</span>' if p['nad'] and not p.get('bez_znacky') else ''
         kde = E(usek_text(p['a'], p['b'])) if p.get('a') in KOD else E(p['text'])
         if s_tratou and p.get('slug'):
             kde = f'<a href="{p["slug"]}/">{kde}</a>'
-        r.append(f'''<tr data-do="{p['terminy'][-1][1]}"><td>{E(p['kedy'])}</td><td>{kde}<small>{E(spoj(p['veci']))}</small>{nad}</td></tr>''')
+        r.append(f'''<tr data-do="{p['terminy'][-1][1]}"><td>{E(p['kedy'])}</td><td>{kde}<small>{E(spoj(p['veci']))}{"" if p.get('b') or p['nad'] else " v stanici"}</small>{nad}</td></tr>''')
     return '<div class="tabulka rok"><table><thead><tr><th scope="col">Kedy</th><th scope="col">Kde</th></tr></thead><tbody>\n' + '\n'.join(r) + '\n</tbody></table></div>'
 
 
@@ -595,7 +607,7 @@ def prehlad(vsetky, D_, vyluky, plan, dnes, meta):
         text = f'{nazov_konca(p, "a")} – {nazov_konca(p, "b")}' if p['b'] else nazov_konca(p, 'a')
         k = (text, terminy_text(p, dnes))
         t = trat_pre(p)
-        x = rr.setdefault(k, {'text': text, 'kedy': k[1], 'terminy': p['terminy'], 'nad': 0, 'veci': [], 'slug': t.slug if t else ''})
+        x = rr.setdefault(k, {'text': text, 'b': p['b'], 'kedy': k[1], 'terminy': p['terminy'], 'nad': 1, 'bez_znacky': 1, 'veci': [], 'slug': t.slug if t else ''})
         if p['co'] not in x['veci']:
             x['veci'].append(p['co'])
     rr = sorted(rr.values(), key=lambda p: (max(p['terminy'][0][0], dnes), p['terminy'][-1][1], p['text']))
