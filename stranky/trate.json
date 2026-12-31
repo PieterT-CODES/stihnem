@@ -18,7 +18,7 @@
   "trasa": [["Bratislava hl.st.", "Trnava", "Leopoldov", "Alekšince", "Topoľčany", "Prievidza"]], "navyse": ["Zbehy"],
   "ciele": [["do Prievidze", "Prievidza"], ["do Bratislavy", "Bratislava hl.st."]],
   "smery": [{"z": ["Leopoldov"], "do": ["Prievidza"]}, {"z": ["Prievidza"], "do": ["Leopoldov"]}],
-  "vediet": ["Priamy vlak medzi Bratislavou a Prievidzou v tomto cestovnom poriadku nejazdí. Prestupuje sa v Leopoldove."]},
+  "vediet": [{"t": "Priamy vlak medzi Bratislavou a Prievidzou v tomto cestovnom poriadku nejazdí. Prestupuje sa v Leopoldove.", "do": "2027-12-11"}]},
 
  {"slug": "bratislava-vieden", "nazov": "Bratislava – Viedeň",
   "trasa": [["Bratislava hl.st.", "Marchegg", "Wien Hbf"], ["Bratislava-Petržalka", "Kittsee", "Wien Hbf"]],
@@ -38,10 +38,14 @@
   "smery": [{"z": ["Žilina"], "do": ["Rajec"]}, {"z": ["Rajec"], "do": ["Žilina"]}]},
 
  {"slug": "puchov-vsetin", "nazov": "Púchov – Vsetín",
-  "trasa": [["Púchov", "Strelenka", "Horní Lideč", "Vsetín"]],
+  "trasa": [["Púchov", "Vsetín"], ["Púchov", "Strelenka"]],
   "ciele": [["do Vsetína", "Vsetín"], ["do Púchova", "Púchov"]],
   "smery": [{"z": ["Púchov"], "do": ["Vsetín"]}, {"z": ["Vsetín"], "do": ["Púchov"]}],
-  "vediet": ["Autobus nahrádza Valašský expres. Medzi Púchovom a Žilinou tieto vlaky počas výluky nejdú vôbec, použi iný spoj.", "Osobné vlaky z Púchova jazdia ďalej, končia v Strelenke pri hranici.", "Z Púchova do Horní Lidče a Vsetína jazdia aj autobusy Zlínskeho kraja, linky 100 a 101. Do 12. júna 2027 nahrádzajú regionálne vlaky.", "Od 9. apríla má jazdiť aspoň po jednej koľaji, naplno od augusta 2027. Termín sa už dvakrát posunul."],
+  "vediet": [
+    {"t": "Autobus nahrádza Valašský expres. Medzi Púchovom a Žilinou tieto vlaky počas výluky nejdú vôbec, použi iný spoj.", "do": "2027-04-08"},
+    "Osobné vlaky medzi Púchovom a Strelenkou pri hranici jazdia aj počas výluky.",
+    {"t": "Na trase Vsetín – Horní Lideč – Púchov jazdia aj autobusy Zlínskeho kraja, linky 100 a 101. Do 12. júna 2027 nahrádzajú regionálne vlaky.", "do": "2027-06-12"},
+    {"t": "Po 8. apríli má byť v prevádzke iba jedna koľaj, plná prevádzka sa čaká od augusta 2027. Koniec výluky sa už dvakrát posunul.", "do": "2027-08-01"}],
   "medzery": "Práce na českej strane v pláne ŽSR nie sú, sledujeme ich na stránke Českých dráh."},
 
  {"slug": "trnava-kuty", "nazov": "Trnava – Kúty",

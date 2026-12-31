@@ -10,7 +10,10 @@ def r(a,b):
 r('<title>Stihnem</title>','''<title>Stihnem: najbližší vlak, ktorý ešte chytíš</title>
 <meta name="description" content="Napíš, kam ideš. Appka zistí, kde si, nájde najbližšiu stanicu, cestu k nej a prvý vlak, ktorý stihneš. Neoficiálna appka.">
 <meta name="theme-color" content="#D3D5D1"><link rel="manifest" href="manifest.webmanifest"><link rel="icon" href="ikona-192.png"><link rel="apple-touch-icon" href="ikona-180.png"><meta name="apple-mobile-web-app-title" content="Stihnem">
-<meta property="og:title" content="Stihnem"><meta property="og:description" content="Najbližší vlak, ktorý ešte chytíš.">''')
+<meta property="og:title" content="Stihnem"><meta property="og:description" content="Najbližší vlak, ktorý ešte chytíš."><meta property="og:url" content="WEB"><meta property="og:image" content="WEBikona-512.png">
+<link rel="canonical" href="WEB"><script type="application/ld+json">{"@context":"https://schema.org","@type":"WebSite","name":"Stihnem","url":"WEB","inLanguage":"sk"}</script>'''.replace('WEB',open('domena.txt').read().strip()))
+r('<button class="odkaz" id="stiahnut" hidden>Stiahnuť appku</button>','<div class="spodok"><a class="odkaz" href="vyluky/">Výluky vlakov</a><button class="odkaz" id="stiahnut" hidden>Stiahnuť appku</button></div>')
+r('#stiahnut{margin:auto auto 0}','.spodok{display:flex;justify-content:center;gap:24px;margin-top:auto}.spodok a{display:inline-flex;align-items:center}')
 r('<script src="stanice.js"></script>','<script src="adresa.js"></script>\n<script src="stanice.js"></script>')
 r('<script src="maplibre-gl.js"></script>','<script src="maplibre-gl.js"></script>\n<script src="most-web.js"></script>')
 r('<script src="appka.js"></script>','<script src="appka.js"></script>\n<script src="qrcode.js"></script>\n<script src="web.js"></script>')
@@ -26,3 +29,4 @@ z=sorted(os.path.relpath(os.path.join(a,f),D) for a,_,b in os.walk(D) for f in b
 v='stihnem-'+hashlib.sha256(b''.join(open(f'{D}/{f}','rb').read() for f in z if f not in('stanice.js','vyluky.js'))).hexdigest()[:10]
 open(D+'/sw.js','w').write(open('web/sw.js').read().replace('/*VERZIA*/',v).replace('/*SUBORY*/',','.join(json.dumps(x) for x in z)))
 print('docs',v,len(z),'suborov')
+subprocess.run([sys.executable,'stranky.py'],check=True) # az po zozname suborov, stranky sa do offline appky neukladaju

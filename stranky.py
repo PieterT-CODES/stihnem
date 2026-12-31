@@ -4,9 +4,10 @@ import datetime as D, hashlib, heapq, html, json, os, re, shutil, sys, time
 from math import asin, cos, radians, sin, sqrt
 from vyluky import Stanice, nacitaj_stanice, slova
 
-WEB = 'https://stihnem.sk/'
+WEB = open('domena.txt', encoding='utf-8').read().strip()
 VON = 'docs'
 E = html.escape
+NB = '\u00a0'
 MES1 = 'január február marec apríl máj jún júl august september október november december'.split()
 MES2 = 'januára februára marca apríla mája júna júla augusta septembra októbra novembra decembra'.split()
 MES6 = 'januári februári marci apríli máji júni júli auguste septembri októbri novembri decembri'.split()
@@ -71,7 +72,7 @@ def cele(n):
 
 
 def kratko(n):
-    return n.replace('hlavná stanica', 'hl. st.').replace('osobná stanica', 'os. st.').replace(' na Slovensku', '')
+    return n.replace('hlavná stanica', f'hl.{NB}st.').replace('osobná stanica', f'os.{NB}st.').replace(' na Slovensku', '')
 
 
 # ---------- cestina datumov ----------
@@ -81,7 +82,7 @@ def d_(x):
 
 def den(x, rok=False):
     x = d_(x) if isinstance(x, str) else x
-    return f'{x.day}. {MES2[x.month - 1]}' + (f' {x.year}' if rok or x.year != ROK else '')
+    return f'{x.day}.{NB}{MES2[x.month - 1]}' + (f'{NB}{x.year}' if rok or x.year != ROK else '')
 
 
 def spoj(c):
@@ -103,7 +104,7 @@ def rozsah(a, b):
     if a == b:
         return den(x)
     if (x.year, x.month) == (y.year, y.month):
-        return f'{x.day}. – {den(y)}'
+        return f'{x.day}.{NB}– {den(y)}'
     return f'{den(x)} – {den(y)}'
 
 
@@ -112,12 +113,17 @@ def dni_text(dni, od='', velke=True):
     dni = sorted(d for d in dni if d >= od)
     u, mesiace = useky(dni), {d[:7] for d in dni}
     if len(dni) <= 4 and len(mesiace) == 1 and not (len(u) == 1 and len(dni) > 2):
-        c = [f'{DNI[d_(x).weekday()]} {d_(x).day}.' for x in dni]
+        c = [f'{DNI[d_(x).weekday()]}{NB}{d_(x).day}.' for x in dni]
         return spoj(c) + den(dni[-1])[len(str(d_(dni[-1]).day)) + 1:]
     if len(mesiace) == 1:
-        c = [f'{d_(a).day}.' if a == b else f'{d_(a).day}. – {d_(b).day}.' for a, b in u]
-        return spoj(c) + den(dni[-1])[len(str(d_(dni[-1]).day)) + 1:]
+        return dni_kratko(dni)
     return spoj([rozsah(a, b) for a, b in u])
+
+
+def dni_kratko(dni):
+    """18. a 19. januára (jeden mesiac)"""
+    c = [f'{d_(a).day}.' if a == b else f'{d_(a).day}.{NB}– {d_(b).day}.' for a, b in useky(dni)]
+    return spoj(c) + den(dni[-1])[len(str(d_(dni[-1]).day)) + 1:]
 
 
 def terminy_text(p, dnes):
@@ -126,7 +132,7 @@ def terminy_text(p, dnes):
         if t[0][0] < dnes:
             return 'do ' + den(t[0][1]) + (' a ' + spoj([rozsah(*x) for x in t[1:]]) if t[1:] else '')
         if len({x[0][:7] for x in t} | {x[1][:7] for x in t}) == 1 and len(t) > 1:
-            return spoj([f'{d_(a).day}. – {d_(b).day}.' for a, b in t]) + ' ' + MES2[d_(t[0][0]).month - 1]
+            return spoj([f'{d_(a).day}.{NB}– {d_(b).day}.' for a, b in t]) + NB + MES2[d_(t[0][0]).month - 1]
         return spoj([rozsah(*x) for x in t])
     a, b = d_(t[0][0]).month, d_(t[-1][1]).month
     return MES1[a - 1] if a == b else f'{MES1[a - 1]} a {MES1[b - 1]}' if b - a == 1 else f'{MES1[a - 1]} až {MES1[b - 1]}'
@@ -142,6 +148,10 @@ def casy(od, do):
 
 def trva(m):
     return f'{m} min' if m < 60 else f'{m // 60} h' + (f' {m % 60} min' if m % 60 else '')
+
+
+def trva_od(a, b):
+    return trva(a) if a == b else f'{a} až {b} min' if b < 60 else f'{trva(a)} až {trva(b)}'
 
 
 # ---------- trat ----------
@@ -313,8 +323,15 @@ def mnozne(n, a, b, c):
     return f'{n} {a if n == 1 else b if 2 <= n <= 4 else c}'
 
 
+def male(drobne, dnes):
+    if not drobne:
+        return ''
+    kde = [f'{usek_text(k, None)} ({dni_kratko([d for d in v if d[:7] == v[0][:7]])})' for k, v in drobne.items()]
+    return f'<p class="tlmene">Menšie práce v staniciach, náhradný autobus sa neplánuje: {E(spoj(kde))}.</p>'
+
+
 def premavka(t, dop, autobus):
-    d = dop['trate'][t.slug]['smery']
+    d = [{**a, **b} for a, b in zip(t.smery, dop['trate'][t.slug]['smery'])]
     if autobus:
         o = []
         for s in d:
@@ -324,16 +341,15 @@ def premavka(t, dop, autobus):
             r += f'<tr><td>{"Denne" if pr == vk == ned else "Víkend" if vk == ned else "Sobota"}</td><td>{", ".join(vk)}</td></tr>' + (f'<tr><td>Nedeľa</td><td>{", ".join(ned)}</td></tr>' if ned != vk else '')
             o.append(f'<h3>{E(smer_text(s))}</h3>\n<div class="tabulka odchody"><table><tbody>{r}</tbody></table></div>')
         tr = sorted({x[2] for s in d for x in s['praca']})
-        return f'<section id="odchody"><h2>Odchody náhradného autobusu</h2>\n' + '\n'.join(o) + f'\n<p class="tlmene">Cesta trvá {trva(tr[0])}{" až " + trva(tr[-1]) if tr[-1] != tr[0] else ""}. Platí mimo sviatkov, na konkrétny deň si čas over v appke.</p></section>'
+        return f'<section id="odchody"><h2>Odchody náhradného autobusu</h2>\n' + '\n'.join(o) + f'\n<p class="tlmene">Cesta trvá {trva_od(tr[0], tr[-1])}. Platí mimo sviatkov, na konkrétny deň si čas over v appke.</p></section>'
     r = []
     for s in d:
         p, vk = s['praca'], sorted({len(s['sobota']), len(s['nedela'])})
         if not p:
             continue
         r.append(f'<tr><td>{E(smer_text(s))}{"<small>" + E(s["cez"]) + "</small>" if s.get("cez") else ""}</td><td class="cislo">{p[0][0]}</td><td class="cislo">{p[-1][0]}</td><td class="cislo">{len(p)}{"<small>víkend " + str(vk[0]) + "</small>" if vk != [len(p)] else ""}</td></tr>')
-    naj = [(min(x[2] for x in s['praca']), s) for s in d if s['praca']]
-    f = min(naj, key=lambda x: x[0])
-    veta = f'Najrýchlejší vlak {smer_text(f[1])} potrebuje {trva(f[0])}.'
+    f = min(x[2] for x in d[0]['praca'])
+    veta = f'Najrýchlejší {smer_text(d[0])} ide {trva(f)}.'
     return f'''<section id="premavka"><h2>Bežná premávka</h2>
 <div class="tabulka premavka"><table><thead><tr><th scope="col">Smer</th><th scope="col" class="cislo">Prvý</th><th scope="col" class="cislo">Posledný</th><th scope="col" class="cislo">Vlakov</th></tr></thead><tbody>
 {chr(10).join(r)}
@@ -347,14 +363,21 @@ def stav(t, zssk, prace, rok, plan, dnes):
     nad = [v for v in zssk if v['dnes'] and v['nad']]
     ine = [v for v in zssk if v['dnes'] and not v['nad']]
     dnes_p = [p for p in prace if dnes in p['dni']]
+    # rocny plan rozhoduje iba v dnoch, ktore tyzdenny ani mesacny nepokryva
+    v_plane = any(a <= dnes <= b for a, b in plan['rozsah']['tyzdne'] + plan['rozsah']['mesiace'])
+    mozno = next((p for p in rok if p['nad'] and p['presne'] and not v_plane and any(a <= dnes <= b for a, b in p['terminy'])), None)
+    skoncene = next((v for v in ZDROJE if v['dni'][-1][1] < dnes and t.zo_zssk(v)), None)
     vety = []
-    if nad:
+    if STARE:
+        druh, nadpis = 'pozor', 'Výluku si dnes over'
+        vety.append(f'Zoznam výluk ZSSK sa nám naposledy podarilo načítať {den(STARE, True)}.')
+    elif nad:
         v = max(nad, key=lambda v: (v['cela'], v['dni'][-1][1]))
         kon = next(y for x, y in v['dni'] if x <= dnes <= y)
         c = casy(v['od'], v['do'])
         if v['cela']:
             druh, nadpis = 'autobus', 'Namiesto vlakov ide autobus'
-            vety.append(f'Náhradný autobus jazdí {dt} aj ďalšie dni, do {den(kon, True)}.' if kon != dnes else f'Náhradný autobus jazdí {dt}.')
+            vety.append(f'Platí {dt} a potrvá do {den(kon, True)}.' if kon != dnes else f'Platí {dt}, podľa plánu posledný deň.')
         else:
             druh, nadpis = 'autobus', 'Na časti trate ide autobus'
             vety.append(f'{usek_text(v["a"], v["b"])}, {dt}{", " + c if c else ""}. Namiesto vlakov ide náhradný autobus' + (f' do {den(kon, True)}.' if kon != dnes else '.'))
@@ -362,6 +385,12 @@ def stav(t, zssk, prace, rok, plan, dnes):
         p = next(p for p in dnes_p if p['nad'])
         druh, nadpis = 'autobus', 'Na časti trate má ísť autobus'
         vety.append(f'{usek_text(p["a"], p["b"])}, {dt}, {casy(p["od"], p["do"]) or "celý deň"}. Je to v pláne ŽSR, zoznam ZSSK náhradný autobus na tento deň neuvádza.')
+    elif mozno:
+        druh, nadpis = 'pozor', 'Na časti trate môže ísť autobus'
+        vety.append(f'Ročný plán ŽSR tu {mozno["kedy"]} počíta s náhradným autobusom, {usek_text(mozno["a"], mozno["b"])}. ZSSK {dt} výluku nehlási, pred cestou si to over.')
+    elif skoncene:
+        druh, nadpis = 'pozor', 'Výluka už mala skončiť'
+        vety.append(f'Podľa {skoncene["podla"]} mala trvať do {den(skoncene["dni"][-1][1], True)}. Či vlaky už naozaj jazdia, si pred cestou over.')
     elif ine:
         druh, nadpis = 'zmena', 'Dnes platí zmena'
         for v in ine[:3]:
@@ -394,7 +423,7 @@ SIPKA = '<svg class="ik" viewBox="0 0 24 24" aria-hidden="true"><path d="M9 5l7 
 
 def obal(adresa, titul, popis, obsah, hore, meta, omrvinky):
     """adresa: 'vyluky/kuty-skalica/' ; hore: cesta ku korenu"""
-    url = WEB + adresa
+    url, titul, popis = WEB + adresa, titul.replace(NB, ' '), popis.replace(NB, ' ')
     ld = {'@context': 'https://schema.org', '@graph': [
         {'@type': 'WebPage', '@id': url, 'url': url, 'name': titul, 'description': popis, 'inLanguage': 'sk', 'dateModified': meta['zmena'], 'isPartOf': {'@type': 'WebSite', 'name': 'Stihnem', 'url': WEB}},
         {'@type': 'BreadcrumbList', 'itemListElement': [{'@type': 'ListItem', 'position': i + 1, 'name': n, 'item': WEB + a} for i, (n, a) in enumerate(omrvinky)]}]}
@@ -430,10 +459,10 @@ def stranka_trate(t, vsetky, D_, dnes, meta):
     h1 = f'Výluky vlakov {t.nazov}'
     c = [f'''<main>
 <section class="uvod">
-<h1>{E(h1)}</h1>
+<h1>Výluky vlakov <span>{E(t.nazov)}</span></h1>
 <div class="karta stav {druh}"><p class="hlavne">{ikona}<strong>{E(nadpis)}</strong></p>
 {chr(10).join(f'<p>{E(x)}</p>' for x in vety)}
-<p class="stare" hidden>Táto stránka sa dlhšie neaktualizovala. Pred cestou si výluku over <a href="https://www.zssk.sk/vyluky/">na webe ZSSK</a>.</p></div>
+<p class="stare"{" hidden" if not STARE else ""}>Táto stránka sa dlhšie neaktualizovala. Pred cestou si výluku over <a href="https://www.zssk.sk/vyluky/">na webe ZSSK</a>.</p></div>
 <div class="akcie">''']
     slovo = 'spoj' if nad else 'vlak'
     for i, (kam, st) in enumerate(t.ciele):
@@ -457,15 +486,13 @@ def stranka_trate(t, vsetky, D_, dnes, meta):
 <p>{E(usek_text(v['a'], v['b']))}</p>{f'<p class="nad">{BUS}<strong>Ide náhradný autobus</strong></p>' if v['nad'] else ''}<p class="tlmene">{E(v['typ'])}. Potvrdené v zozname ZSSK, vlaky: {E(', '.join(v['vlaky'][:12]))}{' a ďalšie' if len(v['vlaky']) > 12 else ''}.</p></li>''')
         q += [karta_prace(p, dnes) for p in prace]
         q.append('</ol>')
-        if drobne:
-            q.append('<p class="tlmene">Menšie práce v staniciach, bez náhradného autobusu: ' + E('; '.join(f'{usek_text(k, None)} {dni_text(v, dnes)}' for k, v in drobne.items())) + '.</p>')
+        q.append(male(drobne, dnes))
         if prace:
             q.append(f'<p class="tlmene">Termíny sú z plánu ŽSR{" na " + MES1[d_(meta["do"]).month - 1] if d_(meta["do"]) - d_(dnes) < D.timedelta(45) else ""} a môžu sa zmeniť. Ktorých vlakov sa to dotkne, ZSSK v zozname výluk zatiaľ neuvádza.{medzery}</p>')
         c.append('\n'.join(q) + '</section>')
-    elif not nad:
-        c.append(f'<section id="prace"><h2>Najbližšie práce na trati</h2>\n<p>Do {den(meta["do"])} tu ŽSR neplánuje práce, ktoré by zatvorili trať.{medzery}</p>' + ('<p class="tlmene">Menšie práce v staniciach, bez náhradného autobusu: ' + E('; '.join(f'{usek_text(k, None)} {dni_text(v, dnes)}' for k, v in drobne.items())) + '.</p>' if drobne else '') + '</section>')
-    elif medzery:
-        c.append(f'<section id="prace"><h2>Práce na slovenskej strane</h2>\n<p>Do {den(meta["do"])} tu ŽSR neplánuje práce, ktoré by zatvorili trať.{medzery}</p></section>')
+    elif not nad or medzery:
+        veta = f'Do {den(meta["do"])} tu ŽSR neplánuje práce, ktoré by zatvorili trať.' if meta['do'] >= dnes else 'Plán ŽSR na najbližšie dni zatiaľ nemáme.'
+        c.append(f'<section id="prace"><h2>{"Práce na slovenskej strane" if nad else "Najbližšie práce na trati"}</h2>\n<p>{veta}{medzery}</p>' + ('' if nad else male(drobne, dnes)) + '</section>')
     if rok:
         c.append(f'<section id="rok"><h2>Väčšie práce v roku {meta["rok"]}</h2>\n{tabulka_rok(rok)}\n<p class="tlmene">Z ročného plánu ŽSR, termíny sa ešte môžu posunúť.</p></section>')
     if not nad:
@@ -473,6 +500,7 @@ def stranka_trate(t, vsetky, D_, dnes, meta):
     c.append('</main>\n' + dalsie(t, vsetky, D_, '../'))
     titul = f'{h1}: dnes a {MES1[d_(dnes).month - 1] if d_(dnes).day < 25 else MES1[d_(dnes).month % 12]} {d_(dnes).year if d_(dnes).day < 25 or d_(dnes).month < 12 else d_(dnes).year + 1}'
     popis = ' '.join([nadpis + '.'] + [re.sub(r'^ZSSK .*? výluku nehlási\.$', '', x) for x in vety]).replace('  ', ' ').strip()
+    popis += ' Odchody a zastávky autobusu.' if nad else ''
     popis = popis if len(popis) <= 158 else popis[:157].rsplit(' ', 1)[0].rstrip(' ,.–') + '…'
     return obal(f'vyluky/{t.slug}/', titul, popis, '\n'.join(c), '../../', meta, [('Stihnem', ''), ('Výluky vlakov', 'vyluky/'), (t.nazov, f'vyluky/{t.slug}/')])
 
@@ -483,6 +511,8 @@ def kratky_stav(t, D_, dnes):
         return 'dnes autobus'
     if druh == 'zmena':
         return 'dnes zmena'
+    if druh == 'pozor':
+        return 'over si'
     n = next((p for p in prace if p['nad']), None)
     if n:
         d = d_(n['dni'][0])
@@ -527,14 +557,14 @@ def prehlad(vsetky, D_, vyluky, plan, dnes, meta):
     c = [f'''<main>
 <section class="uvod">
 <h1>Výluky vlakov na Slovensku</h1>
-<div class="karta stav {'autobus' if bus else 'volno'}"><p class="hlavne">{BUS if bus else FAJKA}<strong>{E('Dnes ide náhradný autobus ' + ('na jednej trati' if len(bus) == 1 else f'na {len(bus)} tratiach') if bus else 'Dnes bez náhradných autobusov')}</strong></p>
-<p>Stav {E(dt)}, ako ho hlásia ZSSK a České dráhy.</p>
-<p class="stare" hidden>Táto stránka sa dlhšie neaktualizovala. Pred cestou si výluku over <a href="https://www.zssk.sk/vyluky/">na webe ZSSK</a>.</p></div>
+<div class="karta stav {'pozor' if STARE else 'autobus' if bus else 'volno'}"><p class="hlavne">{POZOR if STARE else BUS if bus else FAJKA}<strong>{E('Výluky si dnes over' if STARE else 'Dnes ide náhradný autobus ' + ('na jednej trati' if len(bus) == 1 else f'na {len(bus)} tratiach') if bus else 'Dnes bez náhradných autobusov')}</strong></p>
+<p>{E(f'Zoznam výluk ZSSK sa nám naposledy podarilo načítať {den(STARE, True)}.' if STARE else f'Stav {dt}, ako ho hlásia ZSSK a České dráhy.')}</p>
+<p class="stare"{" hidden" if not STARE else ""}>Táto stránka sa dlhšie neaktualizovala. Pred cestou si výluku over <a href="https://www.zssk.sk/vyluky/">na webe ZSSK</a>.</p></div>
 <div class="akcie"><a class="tlacidlo" href="../" rel="nofollow">Nájsť najbližší vlak</a></div>
 </section>''']
-    if bus:
+    if bus and not STARE:
         c.append('<section id="dnes"><h2>Kde dnes ide autobus</h2>\n<ul class="zoznam">' + '\n'.join(map(riadok, bus)) + '</ul></section>')
-    if ine:
+    if ine and not STARE:
         c.append('<section id="zmeny"><h2>Iné zmeny dnes</h2>\n<ul class="zoznam">' + '\n'.join(map(riadok, ine)) + '</ul></section>')
     # najblizsie nahradne autobusy z planu ZSR, cele Slovensko
     q = []
@@ -570,12 +600,16 @@ def prehlad(vsetky, D_, vyluky, plan, dnes, meta):
             x['veci'].append(p['co'])
     rr = sorted(rr.values(), key=lambda p: (max(p['terminy'][0][0], dnes), p['terminy'][-1][1], p['text']))
     if rr:
-        c.append(f'<section id="rok"><h2>Výluky s náhradným autobusom v roku {meta["rok"]}</h2>\n{tabulka_rok(rr, True)}\n<p class="tlmene">Z ročného plánu ŽSR, {mnozne(len(rr), "úsek", "úseky", "úsekov")}. Termíny sa ešte môžu posunúť.</p></section>')
+        po = {}
+        for x in rr:
+            po.setdefault(max(x['terminy'][0][0], dnes)[:7], []).append(x)
+        m = '\n'.join(f'<details><summary class="riadok"><span>{MES1[int(k[5:]) - 1]}{"" if int(k[:4]) == ROK else " " + k[:4]}</span><small>{mnozne(len(v), "úsek", "úseky", "úsekov")}{SIPKA}</small></summary>\n{tabulka_rok(v, True)}</details>' for k, v in po.items())
+        c.append(f'<section id="rok"><h2>Náhradné autobusy v roku {meta["rok"]}</h2>\n<p>Väčšie práce, pri ktorých ŽSR počíta s náhradným autobusom, podľa mesiaca, v ktorom sa začnú.</p>\n<div class="zoznam">{m}</div>\n<p class="tlmene">Z ročného plánu ŽSR, termíny sa ešte môžu posunúť.</p></section>')
     v = next((v for v in bus if v.get('listok') == 0 and v.get('bicykel') == 0), None)
     if v:
         c.append(f'<section id="autobus"><h2>Keď ide náhradný autobus</h2>\n<ul><li>Zastávka nemusí byť pri stanici. Kde presne autobus stojí, nájdeš na stránke trate a ukáže ti to aj appka.</li>{pravidla(v)}</ul>\n<p class="tlmene">Takto to ZSSK uvádza pri výlukách Kúty – Skalica a Kúty – Brodské. Pri iných sa podmienky môžu líšiť.</p></section>')
     c.append('</main>')
-    popis = f'Dnes ide náhradný autobus: {spoj([meno(v, "z") + " – " + meno(v, "k") for v in bus])}. ' if bus else 'Dnes bez náhradných autobusov. '
+    popis = '' if STARE else f'Dnes ide náhradný autobus: {spoj([meno(v, "z") + " – " + meno(v, "k") for v in bus])}. ' if bus else 'Dnes bez náhradných autobusov. '
     popis += f'Najbližšie výluky podľa trate a plán na rok {meta["rok"]}.'
     r = d_(dnes) + D.timedelta(7)
     return obal('vyluky/', f'Výluky vlakov dnes a v roku {r.year}: kde ide náhradný autobus', popis[:158], '\n'.join(c), '../', meta, [('Stihnem', ''), ('Výluky vlakov', 'vyluky/')])
@@ -586,15 +620,19 @@ def nazov_konca(p, k):
     return kratko(cele(KOD[kod][1])) if kod else p[k]
 
 
-def zloz(dnes, von=VON):
-    global ROK, meta_dnes
+def zloz(dnes, von=VON, cerstve=False):
+    """cerstve: na skusky, akoby sa zdroje nacitali prave v tento den"""
+    global ROK, meta_dnes, STARE
     ROK, meta_dnes = (d_(dnes) + D.timedelta(14)).year, dnes
     VY, plan, dop = js('web/vyluky.js', 'VYLUKY'), json.load(open('stranky/plan.json', encoding='utf-8')), json.load(open('stranky/doprava.json', encoding='utf-8'))
     vyluky = VY['zoznam']
     trate = [Trat(t) for t in json.load(open('stranky/trate.json', encoding='utf-8'))]
+    if cerstve:
+        VY['overene'], plan['overene'] = int(D.datetime.fromisoformat(dnes + 'T03:00:00+00:00').timestamp() * 1000), dnes
     ov = D.datetime.fromtimestamp(VY['overene'] / 1000, D.timezone.utc) + D.timedelta(hours=2 if letny(D.datetime.fromtimestamp(VY['overene'] / 1000, D.timezone.utc)) else 1)
     meta = {'dnes': dnes, 'zssk': f'{ov.day}. {ov.month}. {ov.year} o {ov.hour}:{ov.minute:02d}', 'zsr': '{2}. {1}. {0}'.format(*map(int, plan['overene'].split('-'))),
             'rok': plan['rozsah']['rok'], 'do': max(x[1] for x in plan['rozsah']['tyzdne'] + plan['rozsah']['mesiace']), 'dop': dop}
+    STARE = ov.date() if (d_(dnes) - ov.date()).days >= 2 else None
     # styl a skripty
     css = '\n'.join(l for l in open('styl/zrno.css', encoding='utf-8').read().split('\n') if not l.startswith('@import'))
     css = open('styl/zrno-cisla.css', encoding='utf-8').read() + ''.join(f'@font-face{{font-family:"{t}";font-weight:{w};font-display:swap;src:url({f}.woff2) format("woff2")}}\n' for t, w, f in (('Hanken Grotesk', 500, 'HankenGrotesk_500Medium'), ('Hanken Grotesk', 600, 'HankenGrotesk_600SemiBold'), ('Zilla Slab', 600, 'ZillaSlab_600SemiBold'))) + css + open('stranky/web/stranka.css', encoding='utf-8').read()

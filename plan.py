@@ -200,7 +200,7 @@ def zloz(subory):
     prace = []
     for p in spolu.values():
         m = miesto(p['kde'], S)
-        if m and (m['b'] or not NAKLADNA.search(p['kde'])):
+        if m and (m['b'] or p['nad'] or not NAKLADNA.search(p['kde'])):
             prace.append({**m, 'co': ucel(p['co']), 'nad': p['nad'], 'od': p['od'], 'do': p['do'], 'dni': sorted(set(p['dni'])), 'kde': p['kde'], 'povodne': p['co']})
     rok = []
     for p in roky:
@@ -209,7 +209,7 @@ def zloz(subory):
         # jedna praca byva v stanici aj na priľahlej trati, cestujuceho zaujima trat
         casti = [m for m in (miesto(x, S) for x in p['kde'].split('\n')) if m]
         m = next((x for x in casti if x['b']), casti[0] if casti else None)
-        if m and (m['b'] or not NAKLADNA.search(p['kde'])):
+        if m and (m['b'] or p['nad'] or not NAKLADNA.search(p['kde'])):
             rok.append({**m, 'co': ucel(p['co']), 'nad': p['nad'], 'nepretrzite': p['nepretrzite'], 'terminy': p['terminy'], 'presne': p['presne'], 'rameno': p['rameno'], 'kde': p['kde'].replace('\n', '; '), 'povodne': p['co']})
     prace.sort(key=lambda p: (p['dni'][0], p['od'], p['a'], p['b']))
     rok.sort(key=lambda p: (p['terminy'][0][0], p['a'], p['b']))
