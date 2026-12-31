@@ -67,7 +67,7 @@ with sync_playwright() as pw:
             ok(not r, f'{sirka} {a}: {r[:3]}')
     p = nova(390); p.goto(Z + 'vyluky/trnava-bratislava/'); ok(p.is_hidden('.stare') and p.inner_text('.hlavne').startswith(('Dnes', 'Na', 'Namiesto', 'Výlu')), 'cerstva stranka')
     p.click('.tlacidlo >> nth=0'); p.wait_for_selector('#vysledky:not([hidden])'); p.wait_for_function('document.getElementById("trasa").textContent.includes("–")'); ok(p.inner_text('#trasa') == 'Trnava – Bratislava hl.\xa0st.', 'tlacidlo otvori appku s cielom: ' + p.inner_text('#trasa'))
-    p = nova(390); p.goto(Z); p.click('text=Výluky vlakov'); p.wait_for_url('**/vyluky/'); ok(p.locator('.trate a').count() == 10, 'odkaz z appky na vyluky')
+    p = nova(390); p.goto(Z); p.click('text=Výluky'); p.wait_for_url('**/vyluky/'); ok(p.locator('.trate a').count() == 10, 'odkaz z appky na vyluky')
     p = nova(390, 1); p.goto(Z + 'vyluky/trnava-bratislava/'); ok(not p.inner_text('.hlavne').startswith('Dnes') and p.is_hidden('.stare'), 'vcerajsia stranka netvrdi dnes: ' + p.inner_text('.hlavne'))
     p = nova(390, 25); p.goto(Z + 'vyluky/trnava-bratislava/'); ok(p.is_visible('.stare'), 'stara stranka varuje'); konce = p.eval_on_selector_all('[data-do]', 'e=>e.map(x=>x.dataset.do)'); ok(all(x >= str(D.date.fromisoformat(den) + D.timedelta(25)) for x in konce), 'stara stranka skryje minule terminy')
     b.close()

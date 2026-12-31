@@ -65,14 +65,20 @@ def cesta(a, b):
 
 def cele(n):
     """Holíč n.Moravou -> Holíč nad Moravou"""
-    for a, b in ((r'\bn\. ?', 'nad '), (r'\bp\. ?', 'pod '), (r'\bhl\. ?st\.', 'hlavná stanica'), (r'\bosob\. ?st\.', 'osobná stanica'), (r'\bN\. ?Mesto', 'Nové Mesto'), (r'\bN\. ?Ves', 'Nová Ves'),
-                 (r'\bpredm\.', 'predmestie'), (r'\bzast\.', 'zastávka'), (r'^Wien Hbf$', 'Viedeň'), (r'\bz\.$', 'zastávka'), (r'\bnákl\. ?st\.', 'nákladná stanica')):
+    for a, b in ((r'\bhl\. ?n\.$', 'hlavní nádraží'), (r'\bn\.Rim\.-', 'nad Rimavicou-'), (r'\bn\.L\.', 'nad Labem '), (r'\bn\.Mor\.-', 'nad Moravou-'), (r'\bp\.Sv\.', 'pod Svatým '), (r'\bn\. ?', 'nad '), (r'\bp\. ?', 'pod '), (r'\bb\. ?', 'bei '),  (r'\bhl\. ?st\.', 'hlavná stanica'), (r'\bosob\. ?st\.', 'osobná stanica'), (r'\bN\. ?Mesto', 'Nové Mesto'), (r'\bN\. ?Ves', 'Nová Ves'),
+                 (r'\bpredm\.', 'predmestie'), (r'\bzast\.', 'zastávka'), (r'^Wien Hbf$', 'Viedeň'), (r'\bz\.(?=$| \()', 'zastávka'), (r'\bnákl\. ?st\.', 'nákladná stanica'), (r'Spiš\.', 'Spišská '), (r'Bohuslav\.$', 'Bohuslavice'), (r' Jas\.$', ' Jaskyňa'),
+                 (r'Uh\.Hrad\.', 'Uherského Hradiště'), (r'Č\.Těš\.', 'Českého Těšína'), (r'-zariečie', '-Záriečie')):
         n = re.sub(a, b, n)
     return n
 
 
+def adresa(n):
+    """Nové Mesto nad Váhom -> nove-mesto-nad-vahom"""
+    return '-'.join(slova(n))
+
+
 def kratko(n):
-    return n.replace('hlavná stanica', f'hl.{NB}st.').replace('osobná stanica', f'os.{NB}st.').replace(' na Slovensku', '')
+    return n.replace('hlavná stanica', f'hl.{NB}st.').replace('osobná stanica', f'os.{NB}st.').replace('hlavní nádraží', f'hl.{NB}n.').replace(' na Slovensku', '')
 
 
 # ---------- cestina datumov ----------
@@ -342,6 +348,10 @@ def male(drobne, dnes):
     return f'<p class="tlmene">Menšie práce v staniciach, náhradný autobus sa neplánuje: {E(spoj(kde))}.</p>'
 
 
+def odchody_nazivo(t):
+    return '<p>Odchody naživo: ' + spoj([f'<a href="../../stanice/{adresa(cele(s))}/">{E(kratko(cele(s)))}</a>' for _, s in t.ciele if PODLA[s].startswith('56')]) + '</p>'
+
+
 def premavka(t, dop, autobus):
     d = [{**a, **b} for a, b in zip(t.smery, dop['trate'][t.slug]['smery'])]
     if autobus:
@@ -353,7 +363,7 @@ def premavka(t, dop, autobus):
             r += f'<tr><td>{"Denne" if pr == vk == ned else "Víkend" if vk == ned else "Sobota"}</td><td>{", ".join(vk)}</td></tr>' + (f'<tr><td>Nedeľa</td><td>{", ".join(ned)}</td></tr>' if ned != vk else '')
             o.append(f'<h3>{E(smer_text(s))}</h3>\n<div class="tabulka odchody"><table><tbody>{r}</tbody></table></div>')
         tr = sorted({x[2] for s in d for x in s['praca']})
-        return f'<section id="odchody"><h2>Odchody náhradného autobusu</h2>\n' + '\n'.join(o) + f'\n<p class="tlmene">Cesta trvá {trva_od(tr[0], tr[-1])}. Platí mimo sviatkov, na konkrétny deň si čas over v appke.</p></section>'
+        return f'<section id="odchody"><h2>Odchody náhradného autobusu</h2>\n' + '\n'.join(o) + f'\n<p class="tlmene">Cesta trvá {trva_od(tr[0], tr[-1])}. Platí mimo sviatkov, na konkrétny deň si čas over v appke.</p>{odchody_nazivo(t)}</section>'
     r = []
     for s in d:
         p, vk = s['praca'], sorted({len(s['sobota']), len(s['nedela'])})
@@ -366,7 +376,8 @@ def premavka(t, dop, autobus):
 <div class="tabulka premavka"><table><thead><tr><th scope="col">Smer</th><th scope="col" class="cislo">Prvý</th><th scope="col" class="cislo">Posledný</th><th scope="col" class="cislo">Vlakov</th></tr></thead><tbody>
 {chr(10).join(r)}
 </tbody></table></div>
-<p class="tlmene">Priame vlaky v pracovný deň mimo sviatkov. {E(veta)}</p></section>'''
+<p class="tlmene">Priame vlaky v pracovný deň mimo sviatkov. {E(veta)}</p>
+{odchody_nazivo(t)}</section>'''
 
 
 def stav(t, zssk, prace, rok, plan, dnes):
@@ -433,18 +444,22 @@ POZOR = '<svg class="ik" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" 
 SIPKA = '<svg class="ik" viewBox="0 0 24 24" aria-hidden="true"><path d="M9 5l7 7-7 7"/></svg>'
 
 
-def obal(adresa, titul, popis, obsah, hore, meta, omrvinky):
+PATA = '''<p>Neoficiálna stránka appky Stihnem, nepatrí ZSSK ani ŽSR. Mimoriadne udalosti, napríklad poruchy, tu nie sú. Dôležitú cestu si over u dopravcu.</p>
+<p>Zdroje: <a href="https://www.zssk.sk/vyluky/">výluky ZSSK</a>, overené {zssk}, <a href="https://zsr.sk/sluzby-verejnosti/pre-cestujucich/plan-vyluk">plán výluk ŽSR</a>, overený {zsr}{navyse}, cestovný poriadok ŽSR cez <a href="https://transitous.org/sources/">Transitous</a>.</p>'''
+
+
+def obal(adresa, titul, popis, obsah, hore, meta, omrvinky, vsetky=('vyluky/', 'Všetky výluky'), pata=None, skript='vyluky/stranka.js', graf=(), hlava=''):
     """adresa: 'vyluky/kuty-skalica/' ; hore: cesta ku korenu"""
     url, titul, popis = WEB + adresa, titul.replace(NB, ' '), popis.replace(NB, ' ')
     ld = {'@context': 'https://schema.org', '@graph': [
         {'@type': 'WebPage', '@id': url, 'url': url, 'name': titul, 'description': popis, 'inLanguage': 'sk', 'dateModified': meta['zmena'], 'isPartOf': {'@type': 'WebSite', 'name': 'Stihnem', 'url': WEB}},
-        {'@type': 'BreadcrumbList', 'itemListElement': [{'@type': 'ListItem', 'position': i + 1, 'name': n, 'item': WEB + a} for i, (n, a) in enumerate(omrvinky)]}]}
+        {'@type': 'BreadcrumbList', 'itemListElement': [{'@type': 'ListItem', 'position': i + 1, 'name': n, 'item': WEB + a} for i, (n, a) in enumerate(omrvinky)]}, *graf]}
     return f'''<!DOCTYPE html>
 <html lang="sk" data-den="{meta['dnes']}"><head><meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <meta name="color-scheme" content="only light"><title>{E(titul)}</title>
 <meta name="description" content="{E(popis)}">
-<link rel="canonical" href="{url}">
+<link rel="canonical" href="{url}">{hlava}
 <meta property="og:type" content="website"><meta property="og:locale" content="sk_SK"><meta property="og:site_name" content="Stihnem"><meta property="og:title" content="{E(titul)}"><meta property="og:description" content="{E(popis)}"><meta property="og:url" content="{url}"><meta property="og:image" content="{WEB}ikona-512.png">
 <meta name="theme-color" content="#D3D5D1"><link rel="icon" href="{hore}ikona-192.png"><link rel="apple-touch-icon" href="{hore}ikona-180.png">
 <link rel="preload" href="{hore}vyluky/ZillaSlab_600SemiBold.woff2" as="font" type="font/woff2" crossorigin><link rel="preload" href="{hore}vyluky/HankenGrotesk_500Medium.woff2" as="font" type="font/woff2" crossorigin>
@@ -452,14 +467,13 @@ def obal(adresa, titul, popis, obsah, hore, meta, omrvinky):
 <script type="application/ld+json">{json.dumps(ld, ensure_ascii=False, separators=(',', ':'))}</script>
 </head><body>
 <div class="web{" prehlad" if len(omrvinky) < 3 else ""}">
-<header><a class="znacka" href="{hore}"><img src="{hore}ikona-192.png" width="34" height="34" alt="">Stihnem</a>{'' if len(omrvinky) < 3 else f'<a href="{hore}vyluky/">Všetky výluky</a>'}</header>
+<header><a class="znacka" href="{hore}"><img src="{hore}ikona-192.png" width="34" height="34" alt="">Stihnem</a>{'' if len(omrvinky) < 3 else f'<a href="{hore}{vsetky[0]}">{vsetky[1]}</a>'}</header>
 {obsah}
 <footer>
-<p>Neoficiálna stránka appky Stihnem, nepatrí ZSSK ani ŽSR. Mimoriadne udalosti, napríklad poruchy, tu nie sú. Dôležitú cestu si over u dopravcu.</p>
-<p>Zdroje: <a href="https://www.zssk.sk/vyluky/">výluky ZSSK</a>, overené {meta['zssk']}, <a href="https://zsr.sk/sluzby-verejnosti/pre-cestujucich/plan-vyluk">plán výluk ŽSR</a>, overený {meta['zsr']}{meta.get('navyse', '')}, cestovný poriadok ŽSR cez <a href="https://transitous.org/sources/">Transitous</a>.</p>
+{pata or PATA.format(zssk=meta['zssk'], zsr=meta['zsr'], navyse=meta.get('navyse', ''))}
 </footer>
 </div>
-<script src="{hore}vyluky/zrno.js?{meta['verzia']}" defer></script><script src="{hore}vyluky/stranka.js?{meta['verzia']}" defer></script>
+<script src="{hore}vyluky/zrno.js?{meta['verzia']}" defer></script><script src="{hore}{skript}?{meta['verzia']}" defer></script>
 </body></html>
 '''
 

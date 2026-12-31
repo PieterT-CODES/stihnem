@@ -23,6 +23,10 @@
 "6a18d1f9e8fb",
 "2026-12-31"
 ],
+"meskania/": [
+"71a1166887ac",
+"2026-12-31"
+],
 "presov-kosice": [
 "f179e644ee93",
 "2026-12-31"
@@ -31,12 +35,3736 @@
 "c283c4c5f4f9",
 "2026-12-31"
 ],
+"stanice/": [
+"c85ffaf9b4a9",
+"2026-12-31"
+],
+"stanice/aleksince/": [
+"31dbb42f0d62",
+"2026-12-31"
+],
+"stanice/andac/": [
+"b6efb9a98e92",
+"2026-12-31"
+],
+"stanice/bacuch/": [
+"798814066fe1",
+"2026-12-31"
+],
+"stanice/bahon/": [
+"fdf943bdc7ce",
+"2026-12-31"
+],
+"stanice/bajc/": [
+"338226a57ead",
+"2026-12-31"
+],
+"stanice/banov/": [
+"98473fc974c8",
+"2026-12-31"
+],
+"stanice/banovce-nad-bebravou/": [
+"06fd3d3d02ca",
+"2026-12-31"
+],
+"stanice/banovce-nad-ondavou/": [
+"0649eadc70be",
+"2026-12-31"
+],
+"stanice/banska-bela/": [
+"c6cb627a08a7",
+"2026-12-31"
+],
+"stanice/banska-bystrica-mesto/": [
+"fdc0b3b5df9d",
+"2026-12-31"
+],
+"stanice/banska-bystrica/": [
+"84f813a7ca88",
+"2026-12-31"
+],
+"stanice/banska-stiavnica/": [
+"79edaa9aaa5b",
+"2026-12-31"
+],
+"stanice/bansky-studenec/": [
+"dd337428b08d",
+"2026-12-31"
+],
+"stanice/barca/": [
+"1fa36fea4419",
+"2026-12-31"
+],
+"stanice/bardejov/": [
+"575e744708e3",
+"2026-12-31"
+],
+"stanice/bartosova-lehotka/": [
+"c95068f12131",
+"2026-12-31"
+],
+"stanice/bartosovce/": [
+"9816fe2031bb",
+"2026-12-31"
+],
+"stanice/bela-nad-cirochou/": [
+"7849f5f4af27",
+"2026-12-31"
+],
+"stanice/belusa/": [
+"0e270d7a6db4",
+"2026-12-31"
+],
+"stanice/benus/": [
+"aa8eb9e3e57d",
+"2026-12-31"
+],
+"stanice/bernolakovo/": [
+"d5f4d0ed20b9",
+"2026-12-31"
+],
+"stanice/besa/": [
+"e83aefa31121",
+"2026-12-31"
+],
+"stanice/biel/": [
+"a30c2c7c2551",
+"2026-12-31"
+],
+"stanice/bielovce/": [
+"ffced3a2a406",
+"2026-12-31"
+],
+"stanice/bina/": [
+"f5ced91e6daa",
+"2026-12-31"
+],
+"stanice/binovce/": [
+"638ebbbc03ea",
+"2026-12-31"
+],
+"stanice/blhovce/": [
+"cf29e4965688",
+"2026-12-31"
+],
+"stanice/bodza/": [
+"ceac8eac3753",
+"2026-12-31"
+],
+"stanice/bohdanovce/": [
+"c0459cef541d",
+"2026-12-31"
+],
+"stanice/boleraz/": [
+"c14ddfe2d59f",
+"2026-12-31"
+],
+"stanice/borsa/": [
+"55db9e404824",
+"2026-12-31"
+],
+"stanice/borsky-mikulas/": [
+"9bdb19e57219",
+"2026-12-31"
+],
+"stanice/bosany/": [
+"c8f800e5d72b",
+"2026-12-31"
+],
+"stanice/branc/": [
+"a2dfe75e3fab",
+"2026-12-31"
+],
+"stanice/bratislava-hlavna-stanica/": [
+"dc02efad7907",
+"2026-12-31"
+],
+"stanice/bratislava-lamac/": [
+"ece445f6a32c",
+"2026-12-31"
+],
+"stanice/bratislava-nove-mesto/": [
+"733ccc041143",
+"2026-12-31"
+],
+"stanice/bratislava-petrzalka/": [
+"3a55333899b4",
+"2026-12-31"
+],
+"stanice/bratislava-predmestie/": [
+"949ae1e9d311",
+"2026-12-31"
+],
+"stanice/bratislava-raca/": [
+"f0d384fce165",
+"2026-12-31"
+],
+"stanice/bratislava-vajnory/": [
+"6fc094bf437b",
+"2026-12-31"
+],
+"stanice/bratislava-vinohrady/": [
+"a01c3076488e",
+"2026-12-31"
+],
+"stanice/bratislava-vrakuna/": [
+"f377808f2a2e",
+"2026-12-31"
+],
+"stanice/bratislava-zelezna-studienka/": [
+"dd92c7497db9",
+"2026-12-31"
+],
+"stanice/brekov/": [
+"3f2472edc85f",
+"2026-12-31"
+],
+"stanice/brestovany/": [
+"8b413be34d4e",
+"2026-12-31"
+],
+"stanice/brestovec/": [
+"0311e6cd1093",
+"2026-12-31"
+],
+"stanice/breznicka/": [
+"d9dfe64a22d1",
+"2026-12-31"
+],
+"stanice/brezno-halny/": [
+"08a11ff5282f",
+"2026-12-31"
+],
+"stanice/brezno-mesto/": [
+"2377a7a53153",
+"2026-12-31"
+],
+"stanice/brezno-rohozna/": [
+"df9fb05f3be5",
+"2026-12-31"
+],
+"stanice/brezno/": [
+"e06f518aee0e",
+"2026-12-31"
+],
+"stanice/brodno/": [
+"66e996d9818a",
+"2026-12-31"
+],
+"stanice/brodske/": [
+"e621b455e283",
+"2026-12-31"
+],
+"stanice/brusno-kupele/": [
+"d26ae53953b8",
+"2026-12-31"
+],
+"stanice/bujakovo-zastavka/": [
+"85d801e303eb",
+"2026-12-31"
+],
+"stanice/bukova/": [
+"b314e19ae4fe",
+"2026-12-31"
+],
+"stanice/busovce/": [
+"640b09482cc5",
+"2026-12-31"
+],
+"stanice/bystre/": [
+"a54f853588b5",
+"2026-12-31"
+],
+"stanice/bystricany/": [
+"c931d80d89a1",
+"2026-12-31"
+],
+"stanice/bytca/": [
+"98c4a0fd6958",
+"2026-12-31"
+],
+"stanice/bytcica/": [
+"3a26dac7c5b2",
+"2026-12-31"
+],
+"stanice/bzenica/": [
+"3d6940b40bb4",
+"2026-12-31"
+],
+"stanice/bziny/": [
+"25d97cff56f6",
+"2026-12-31"
+],
+"stanice/cachtice/": [
+"a10f3edeb5af",
+"2026-12-31"
+],
+"stanice/cadca-mesto/": [
+"45e789bb37ce",
+"2026-12-31"
+],
+"stanice/cadca-zastavka/": [
+"f4db79b553de",
+"2026-12-31"
+],
+"stanice/cadca/": [
+"1fb8dc679224",
+"2026-12-31"
+],
+"stanice/cakajovce/": [
+"cf185d396783",
+"2026-12-31"
+],
+"stanice/camovce/": [
+"9ba74cc9322b",
+"2026-12-31"
+],
+"stanice/cana/": [
+"41a8a854da07",
+"2026-12-31"
+],
+"stanice/cata/": [
+"be51748b8f5c",
+"2026-12-31"
+],
+"stanice/cecejovce/": [
+"3bcf897b48f7",
+"2026-12-31"
+],
+"stanice/celovce/": [
+"a3f3caf4fb9d",
+"2026-12-31"
+],
+"stanice/cerencany/": [
+"a804044a9f9c",
+"2026-12-31"
+],
+"stanice/cerhov/": [
+"7a5e99fce545",
+"2026-12-31"
+],
+"stanice/cerova-lieskove/": [
+"55ad6530141e",
+"2026-12-31"
+],
+"stanice/cervena-skala/": [
+"83df21b4a51e",
+"2026-12-31"
+],
+"stanice/cervenica/": [
+"3b8af19ebfaf",
+"2026-12-31"
+],
+"stanice/ceske-brezovo/": [
+"86dc79e97b4d",
+"2026-12-31"
+],
+"stanice/cestice/": [
+"5853852020f2",
+"2026-12-31"
+],
+"stanice/chotin/": [
+"081031ad2eac",
+"2026-12-31"
+],
+"stanice/chrabrany/": [
+"2c593cf59b8a",
+"2026-12-31"
+],
+"stanice/chrast-nad-hornadom/": [
+"a0a64761a926",
+"2026-12-31"
+],
+"stanice/chrenovec/": [
+"15a00154c0c9",
+"2026-12-31"
+],
+"stanice/chvatimech/": [
+"f7d0c333787f",
+"2026-12-31"
+],
+"stanice/chynorany/": [
+"31ffce222412",
+"2026-12-31"
+],
+"stanice/cierna-nad-tisou-zastavka/": [
+"bf3ed41b35cc",
+"2026-12-31"
+],
+"stanice/cierna-nad-tisou/": [
+"ed7496fb2de6",
+"2026-12-31"
+],
+"stanice/cierne-nad-toplou/": [
+"19e3e987dd33",
+"2026-12-31"
+],
+"stanice/cierne-polesie/": [
+"7d5e13b58157",
+"2026-12-31"
+],
+"stanice/cierne-pri-cadci-zastavka/": [
+"6c19295192a3",
+"2026-12-31"
+],
+"stanice/cierne-pri-cadci/": [
+"dc5477056840",
+"2026-12-31"
+],
+"stanice/cifer/": [
+"b922d503f9af",
+"2026-12-31"
+],
+"stanice/ciz-kupele/": [
+"e31769b90c65",
+"2026-12-31"
+],
+"stanice/danielov-dom/": [
+"f0e99f0808cb",
+"2026-12-31"
+],
+"stanice/dedinky/": [
+"567262cfd663",
+"2026-12-31"
+],
+"stanice/demjata-obec/": [
+"a79d94b0d0a4",
+"2026-12-31"
+],
+"stanice/detva/": [
+"39b65f739144",
+"2026-12-31"
+],
+"stanice/devinska-nova-ves/": [
+"02c986e8963f",
+"2026-12-31"
+],
+"stanice/devinske-jazero/": [
+"2bca69b0b23f",
+"2026-12-31"
+],
+"stanice/diviaky/": [
+"13956ade51f5",
+"2026-12-31"
+],
+"stanice/dlha-nad-oravou/": [
+"2fd2f809ef7e",
+"2026-12-31"
+],
+"stanice/dlhe-nad-cirochou-obec/": [
+"b17c50aa08f9",
+"2026-12-31"
+],
+"stanice/dlhe-nad-cirochou/": [
+"51570aca9fab",
+"2026-12-31"
+],
+"stanice/dobra/": [
+"dfc497fbe51e",
+"2026-12-31"
+],
+"stanice/dobsinska-ladova-jaskyna/": [
+"2ffb77d0260b",
+"2026-12-31"
+],
+"stanice/dohnany/": [
+"952245cf2bde",
+"2026-12-31"
+],
+"stanice/dolna-sec/": [
+"b2417d420a7a",
+"2026-12-31"
+],
+"stanice/dolne-hamre/": [
+"7a6a608cddcf",
+"2026-12-31"
+],
+"stanice/dolne-kockovce/": [
+"817fc9f7f247",
+"2026-12-31"
+],
+"stanice/dolne-krskany/": [
+"780449ca037b",
+"2026-12-31"
+],
+"stanice/dolne-nastice/": [
+"96750aedc76b",
+"2026-12-31"
+],
+"stanice/dolny-bar/": [
+"f9168473ca69",
+"2026-12-31"
+],
+"stanice/dolny-hricov/": [
+"17e5d5fc162a",
+"2026-12-31"
+],
+"stanice/dolny-kubin-zastavka/": [
+"0d6cc57e5567",
+"2026-12-31"
+],
+"stanice/dolny-kubin/": [
+"795892a5cc72",
+"2026-12-31"
+],
+"stanice/dolny-smokovec/": [
+"745e3650a015",
+"2026-12-31"
+],
+"stanice/dolny-stal/": [
+"261905d2b489",
+"2026-12-31"
+],
+"stanice/drienovska-nova-ves-obec/": [
+"90f1c6618d52",
+"2026-12-31"
+],
+"stanice/drienovska-nova-ves/": [
+"5c1bd4ba2e3b",
+"2026-12-31"
+],
+"stanice/dubnica-nad-vahom/": [
+"277cac873e08",
+"2026-12-31"
+],
+"stanice/dubova/": [
+"04b6de40defa",
+"2026-12-31"
+],
+"stanice/dunajov/": [
+"a33e43a5c6d5",
+"2026-12-31"
+],
+"stanice/dunajska-streda/": [
+"e144e172617b",
+"2026-12-31"
+],
+"stanice/dvory-nad-zitavou/": [
+"6efa0f62cf30",
+"2026-12-31"
+],
+"stanice/dycka/": [
+"402f83291be2",
+"2026-12-31"
+],
+"stanice/filakovo-zastavka/": [
+"bb99ca53b0b7",
+"2026-12-31"
+],
+"stanice/filakovo/": [
+"c2553e0c6683",
+"2026-12-31"
+],
+"stanice/forbasy/": [
+"f407e2655b06",
+"2026-12-31"
+],
+"stanice/fulianka/": [
+"03a71396a09f",
+"2026-12-31"
+],
+"stanice/galanta/": [
+"bd3e75bf6c4b",
+"2026-12-31"
+],
+"stanice/gan/": [
+"31e45ea7514e",
+"2026-12-31"
+],
+"stanice/ganovce/": [
+"e28f13876b50",
+"2026-12-31"
+],
+"stanice/gasparovo/": [
+"d1821077a2c1",
+"2026-12-31"
+],
+"stanice/gbelce/": [
+"a6881d4e8545",
+"2026-12-31"
+],
+"stanice/gbely/": [
+"dd687ea7f322",
+"2026-12-31"
+],
+"stanice/gelnica-mesto/": [
+"ec6a24b443ec",
+"2026-12-31"
+],
+"stanice/gelnica/": [
+"acc7bd7f63ee",
+"2026-12-31"
+],
+"stanice/gortva/": [
+"421e74d79b42",
+"2026-12-31"
+],
+"stanice/hacava-skalie/": [
+"6acba4d22a84",
+"2026-12-31"
+],
+"stanice/hacava/": [
+"9e9d2f322c86",
+"2026-12-31"
+],
+"stanice/hajnacka/": [
+"92d821c722e1",
+"2026-12-31"
+],
+"stanice/handlova/": [
+"62a5889fee99",
+"2026-12-31"
+],
+"stanice/haniska-pri-kosiciach/": [
+"afeb17bd343f",
+"2026-12-31"
+],
+"stanice/haniska-pri-presove/": [
+"84a1da8980d3",
+"2026-12-31"
+],
+"stanice/hankovce/": [
+"7dddde690244",
+"2026-12-31"
+],
+"stanice/hanusovce-nad-toplou-mesto/": [
+"d921f7665399",
+"2026-12-31"
+],
+"stanice/hanusovce-nad-toplou/": [
+"825ef28e0c4e",
+"2026-12-31"
+],
+"stanice/hazin-nad-cirochou/": [
+"16368e5bc46e",
+"2026-12-31"
+],
+"stanice/helcmanovce/": [
+"c8fa487c8f77",
+"2026-12-31"
+],
+"stanice/helpa/": [
+"8a494ea320b3",
+"2026-12-31"
+],
+"stanice/hencovce/": [
+"0fedb220696b",
+"2026-12-31"
+],
+"stanice/hertnik/": [
+"4b6332f54e04",
+"2026-12-31"
+],
+"stanice/hlinik-nad-hronom/": [
+"c56f4ab13ad3",
+"2026-12-31"
+],
+"stanice/hlinne/": [
+"62a544b00d4e",
+"2026-12-31"
+],
+"stanice/hlohovec/": [
+"1841f83e004c",
+"2026-12-31"
+],
+"stanice/hnilec/": [
+"768018b23bf4",
+"2026-12-31"
+],
+"stanice/hnusta-zastavka/": [
+"6adfa90b01e7",
+"2026-12-31"
+],
+"stanice/hnusta/": [
+"68c8a2f92f24",
+"2026-12-31"
+],
+"stanice/hodejov/": [
+"9d718d1e5748",
+"2026-12-31"
+],
+"stanice/holic-nad-moravou/": [
+"13fa4d2f689d",
+"2026-12-31"
+],
+"stanice/holisa/": [
+"4c642aa0352f",
+"2026-12-31"
+],
+"stanice/horna-lehota/": [
+"a15573f79341",
+"2026-12-31"
+],
+"stanice/horna-stubna-obec/": [
+"8c222de62b57",
+"2026-12-31"
+],
+"stanice/horna-stubna-zastavka/": [
+"cb40129193b1",
+"2026-12-31"
+],
+"stanice/horna-stubna/": [
+"4f69bcc9846a",
+"2026-12-31"
+],
+"stanice/horna-zlatna/": [
+"02d6537f8528",
+"2026-12-31"
+],
+"stanice/horne-ozorovce/": [
+"3b9165d0bab8",
+"2026-12-31"
+],
+"stanice/horne-srnie/": [
+"39ef8211d038",
+"2026-12-31"
+],
+"stanice/horny-hricov/": [
+"d424888b4d17",
+"2026-12-31"
+],
+"stanice/horny-pial/": [
+"44007dbd6c7e",
+"2026-12-31"
+],
+"stanice/horny-smokovec/": [
+"e7b1de79559f",
+"2026-12-31"
+],
+"stanice/hrabovec-nad-laborcom/": [
+"7b515c30de98",
+"2026-12-31"
+],
+"stanice/hrachoviste/": [
+"f62ecb6cb1d3",
+"2026-12-31"
+],
+"stanice/hrachovo/": [
+"b1acaeb5450a",
+"2026-12-31"
+],
+"stanice/hrboltova/": [
+"f57ca5f0afe7",
+"2026-12-31"
+],
+"stanice/hrhov/": [
+"517fa76e63c3",
+"2026-12-31"
+],
+"stanice/hronovce/": [
+"26d619fdcb13",
+"2026-12-31"
+],
+"stanice/hronsek/": [
+"33c60ad350e7",
+"2026-12-31"
+],
+"stanice/hronska-dubrava/": [
+"3fdfc565f04c",
+"2026-12-31"
+],
+"stanice/hronske-klacany/": [
+"aa9e8e22c4c8",
+"2026-12-31"
+],
+"stanice/hronsky-benadik/": [
+"ae3d3e909887",
+"2026-12-31"
+],
+"stanice/hul/": [
+"ff885d8ca1e7",
+"2026-12-31"
+],
+"stanice/humenne-mesto/": [
+"9bf39160650d",
+"2026-12-31"
+],
+"stanice/humenne/": [
+"ab6e2945bfec",
+"2026-12-31"
+],
+"stanice/huncovce/": [
+"d6d08b7a0c42",
+"2026-12-31"
+],
+"stanice/hurbanovo/": [
+"d8785c6ee8e7",
+"2026-12-31"
+],
+"stanice/hutniky/": [
+"bb040cb05200",
+"2026-12-31"
+],
+"stanice/ilava/": [
+"e330dc6cf628",
+"2026-12-31"
+],
+"stanice/ipelsky-sokolec/": [
+"aadb2b597e3c",
+"2026-12-31"
+],
+"stanice/istebne/": [
+"94753a0c8b52",
+"2026-12-31"
+],
+"stanice/ivanka-pri-dunaji/": [
+"e31648d0f2e8",
+"2026-12-31"
+],
+"stanice/ivanka-pri-nitre/": [
+"b9027e4431a0",
+"2026-12-31"
+],
+"stanice/jablonica/": [
+"0da6824f20fb",
+"2026-12-31"
+],
+"stanice/jaklovce/": [
+"d3d905ae8732",
+"2026-12-31"
+],
+"stanice/jalna/": [
+"738c66770dd8",
+"2026-12-31"
+],
+"stanice/jalovec/": [
+"5d0621bda51e",
+"2026-12-31"
+],
+"stanice/jastraba/": [
+"14b50b44fefd",
+"2026-12-31"
+],
+"stanice/jatov/": [
+"4cf8e661f60a",
+"2026-12-31"
+],
+"stanice/jazernica/": [
+"89b7404f62c5",
+"2026-12-31"
+],
+"stanice/jelsovce/": [
+"5ec560a0e193",
+"2026-12-31"
+],
+"stanice/jesenske-udolie/": [
+"df6bf012745f",
+"2026-12-31"
+],
+"stanice/jesenske-zastavka/": [
+"d608a560ff52",
+"2026-12-31"
+],
+"stanice/jesenske/": [
+"d3988855a095",
+"2026-12-31"
+],
+"stanice/kalinovo/": [
+"06d837ec027d",
+"2026-12-31"
+],
+"stanice/kalna-nad-hronom/": [
+"d73617f41fec",
+"2026-12-31"
+],
+"stanice/kalsa/": [
+"af6b8a647f7e",
+"2026-12-31"
+],
+"stanice/kamanova/": [
+"6506b2bd9150",
+"2026-12-31"
+],
+"stanice/kamenica-nad-cirochou-dv/": [
+"6b109f0499ed",
+"2026-12-31"
+],
+"stanice/kamenica-nad-cirochou/": [
+"eb31213ed53d",
+"2026-12-31"
+],
+"stanice/kamenin/": [
+"13e6ebcc503a",
+"2026-12-31"
+],
+"stanice/kamenny-most-nad-hronom/": [
+"0b16ee4962aa",
+"2026-12-31"
+],
+"stanice/kapusany-pri-presove/": [
+"a0494a0cc2fc",
+"2026-12-31"
+],
+"stanice/katov/": [
+"d129b0a9f612",
+"2026-12-31"
+],
+"stanice/kendice/": [
+"83cd28679385",
+"2026-12-31"
+],
+"stanice/kezmarok-pradiaren/": [
+"af48cfaf7b45",
+"2026-12-31"
+],
+"stanice/kezmarok-zastavka/": [
+"4eaff50c1be9",
+"2026-12-31"
+],
+"stanice/kezmarok/": [
+"ac26a10e8606",
+"2026-12-31"
+],
+"stanice/klacany/": [
+"574b14b9824f",
+"2026-12-31"
+],
+"stanice/klace/": [
+"490586457851",
+"2026-12-31"
+],
+"stanice/klastor-pod-znievom/": [
+"937eee9c1675",
+"2026-12-31"
+],
+"stanice/klcovany/": [
+"0a0f9d36d3f4",
+"2026-12-31"
+],
+"stanice/kluknava/": [
+"ff0c054389e4",
+"2026-12-31"
+],
+"stanice/klusov/": [
+"6776489e857b",
+"2026-12-31"
+],
+"stanice/kmetovo/": [
+"48900de487f4",
+"2026-12-31"
+],
+"stanice/kochanovce/": [
+"505cdccbefcb",
+"2026-12-31"
+],
+"stanice/kociha/": [
+"54fcd48eb5fc",
+"2026-12-31"
+],
+"stanice/kokava-nad-rimavicou-liesnica/": [
+"6c2d3eefd55f",
+"2026-12-31"
+],
+"stanice/kokava-nad-rimavicou/": [
+"e43f3f620bca",
+"2026-12-31"
+],
+"stanice/komarany/": [
+"9066d6d5c1e5",
+"2026-12-31"
+],
+"stanice/komarno-zavody/": [
+"ffa104553321",
+"2026-12-31"
+],
+"stanice/komarno/": [
+"3f643cdba9e3",
+"2026-12-31"
+],
+"stanice/komjatice/": [
+"e9395a521e3f",
+"2026-12-31"
+],
+"stanice/koniarovce/": [
+"4962e2079515",
+"2026-12-31"
+],
+"stanice/konska-pri-rajci/": [
+"6806306927ee",
+"2026-12-31"
+],
+"stanice/kopcany/": [
+"93ba692707a5",
+"2026-12-31"
+],
+"stanice/kos/": [
+"24a0c79910ad",
+"2026-12-31"
+],
+"stanice/koseca/": [
+"3f7c605a77fd",
+"2026-12-31"
+],
+"stanice/kosice-predmestie/": [
+"b418e9e8c9b5",
+"2026-12-31"
+],
+"stanice/kosice/": [
+"ea848869924c",
+"2026-12-31"
+],
+"stanice/koskovce/": [
+"1cc8340eaae0",
+"2026-12-31"
+],
+"stanice/kostany-nad-turcom/": [
+"04afbe3d389a",
+"2026-12-31"
+],
+"stanice/kostolany-nad-hornadom/": [
+"1dcd03a14ce5",
+"2026-12-31"
+],
+"stanice/kostolna-zariecie/": [
+"f9b7b4b8ca39",
+"2026-12-31"
+],
+"stanice/kozarovce/": [
+"e11faa4fee4a",
+"2026-12-31"
+],
+"stanice/kozelnik/": [
+"c9c800c3aaff",
+"2026-12-31"
+],
+"stanice/kralova-lehota/": [
+"9d4399453eea",
+"2026-12-31"
+],
+"stanice/kralovany-zastavka/": [
+"801193efa5bd",
+"2026-12-31"
+],
+"stanice/kralovany/": [
+"bcf69a48c5ac",
+"2026-12-31"
+],
+"stanice/krasna-horka/": [
+"763771e95a8c",
+"2026-12-31"
+],
+"stanice/krasna-nad-hornadom/": [
+"763aa013387b",
+"2026-12-31"
+],
+"stanice/krasno-nad-kysucou/": [
+"cb0bd6cf20ec",
+"2026-12-31"
+],
+"stanice/krasny-brod/": [
+"00501ba2b743",
+"2026-12-31"
+],
+"stanice/kremnica/": [
+"f616be582148",
+"2026-12-31"
+],
+"stanice/kremnicke-bane/": [
+"486e9ebd3305",
+"2026-12-31"
+],
+"stanice/kriva/": [
+"b3c4bca7921e",
+"2026-12-31"
+],
+"stanice/krivan/": [
+"97462f73ec3b",
+"2026-12-31"
+],
+"stanice/krizovany-nad-dudvahom/": [
+"c3d588524409",
+"2026-12-31"
+],
+"stanice/krompachy/": [
+"01aa26052ebe",
+"2026-12-31"
+],
+"stanice/krpelany/": [
+"05f5e5159e6b",
+"2026-12-31"
+],
+"stanice/krusovce/": [
+"c9d65eb58ec5",
+"2026-12-31"
+],
+"stanice/kuklov/": [
+"5fe5d0ad249b",
+"2026-12-31"
+],
+"stanice/kutniky/": [
+"6d815ac34200",
+"2026-12-31"
+],
+"stanice/kuty/": [
+"f8b515293228",
+"2026-12-31"
+],
+"stanice/kuzmice/": [
+"dad3604a5390",
+"2026-12-31"
+],
+"stanice/kvetoslavov-zastavka/": [
+"06814037c5dc",
+"2026-12-31"
+],
+"stanice/kvetoslavov/": [
+"52a555a9b6ad",
+"2026-12-31"
+],
+"stanice/kysak/": [
+"41d4045b7e95",
+"2026-12-31"
+],
+"stanice/kysucke-nove-mesto/": [
+"3b7d998355a1",
+"2026-12-31"
+],
+"stanice/lada/": [
+"8056abe2d234",
+"2026-12-31"
+],
+"stanice/ladce/": [
+"152c3f31d3da",
+"2026-12-31"
+],
+"stanice/lastovce/": [
+"7e95c0caa0b6",
+"2026-12-31"
+],
+"stanice/lehnice/": [
+"bc9380130dc0",
+"2026-12-31"
+],
+"stanice/leopoldov-zastavka/": [
+"ff52d08cce50",
+"2026-12-31"
+],
+"stanice/leopoldov/": [
+"cbb5850a697b",
+"2026-12-31"
+],
+"stanice/letanovce/": [
+"b4596fce4b7c",
+"2026-12-31"
+],
+"stanice/levice/": [
+"7076eea6e3dd",
+"2026-12-31"
+],
+"stanice/licartovce/": [
+"2938684c440c",
+"2026-12-31"
+],
+"stanice/lietavska-lucka/": [
+"565c11785eb5",
+"2026-12-31"
+],
+"stanice/likier/": [
+"85ae76bd558a",
+"2026-12-31"
+],
+"stanice/lipany/": [
+"408f1761b275",
+"2026-12-31"
+],
+"stanice/lipniky/": [
+"92181eef7a89",
+"2026-12-31"
+],
+"stanice/lipovnik/": [
+"24265b540d62",
+"2026-12-31"
+],
+"stanice/liptovska-tepla/": [
+"30c8087f9899",
+"2026-12-31"
+],
+"stanice/liptovske-vlachy/": [
+"4e1cf603bbbe",
+"2026-12-31"
+],
+"stanice/liptovsky-hradok/": [
+"0df5abcd6346",
+"2026-12-31"
+],
+"stanice/liptovsky-mikulas/": [
+"0c002efc3f19",
+"2026-12-31"
+],
+"stanice/liskova-zastavka/": [
+"4548a93538cf",
+"2026-12-31"
+],
+"stanice/lok/": [
+"59432f4854bc",
+"2026-12-31"
+],
+"stanice/lopej/": [
+"0cde4381a16c",
+"2026-12-31"
+],
+"stanice/lovinobana-zastavka/": [
+"efb42ecee071",
+"2026-12-31"
+],
+"stanice/lovinobana/": [
+"46d4e18ec58a",
+"2026-12-31"
+],
+"stanice/lubisa/": [
+"270d3c68f3b7",
+"2026-12-31"
+],
+"stanice/lubochna/": [
+"85070e54fcf9",
+"2026-12-31"
+],
+"stanice/lucatin/": [
+"43d91e448ebf",
+"2026-12-31"
+],
+"stanice/lucenec/": [
+"8cd2abfc439f",
+"2026-12-31"
+],
+"stanice/lucivna/": [
+"baf166698fbd",
+"2026-12-31"
+],
+"stanice/lucnica-nad-zitavou/": [
+"07cd650fb070",
+"2026-12-31"
+],
+"stanice/ludanice/": [
+"ab9e3d51a2f3",
+"2026-12-31"
+],
+"stanice/ludovitov/": [
+"f35b86425afb",
+"2026-12-31"
+],
+"stanice/luky-pod-makytou/": [
+"cb003fa839bc",
+"2026-12-31"
+],
+"stanice/luzianky/": [
+"4760531bd38f",
+"2026-12-31"
+],
+"stanice/lysa-pod-makytou/": [
+"192e72ce8d20",
+"2026-12-31"
+],
+"stanice/makov/": [
+"26f32e18a310",
+"2026-12-31"
+],
+"stanice/mala-lodina/": [
+"1e9c98bc36f2",
+"2026-12-31"
+],
+"stanice/mala-mana/": [
+"494fece42952",
+"2026-12-31"
+],
+"stanice/mala-paka/": [
+"a5b420fba25e",
+"2026-12-31"
+],
+"stanice/malacky/": [
+"0c0e7c1f8f93",
+"2026-12-31"
+],
+"stanice/maly-cepcin/": [
+"121b5492354e",
+"2026-12-31"
+],
+"stanice/mana-zastavka/": [
+"99a08d1d5f0f",
+"2026-12-31"
+],
+"stanice/mana/": [
+"5ba628bb339f",
+"2026-12-31"
+],
+"stanice/margecany-zastavka/": [
+"f0ab634aaf69",
+"2026-12-31"
+],
+"stanice/margecany/": [
+"673106784173",
+"2026-12-31"
+],
+"stanice/markusovce/": [
+"a92748a2063d",
+"2026-12-31"
+],
+"stanice/martin-sever/": [
+"639833b04415",
+"2026-12-31"
+],
+"stanice/martin/": [
+"8bf9146fc70b",
+"2026-12-31"
+],
+"stanice/martinova/": [
+"9e33bbd88878",
+"2026-12-31"
+],
+"stanice/matejovce-nad-hornadom/": [
+"79947fb490b5",
+"2026-12-31"
+],
+"stanice/matejovce-pri-poprade/": [
+"505d3f972ca6",
+"2026-12-31"
+],
+"stanice/medzibrod/": [
+"494dea8083fc",
+"2026-12-31"
+],
+"stanice/medzibrodie-nad-oravou/": [
+"b911a82731ae",
+"2026-12-31"
+],
+"stanice/medzilaborce-mesto/": [
+"6793fe425942",
+"2026-12-31"
+],
+"stanice/medzilaborce/": [
+"f64e8299d124",
+"2026-12-31"
+],
+"stanice/melcice/": [
+"fbe6b3d2466c",
+"2026-12-31"
+],
+"stanice/michal-na-ostrove/": [
+"781916c4cafd",
+"2026-12-31"
+],
+"stanice/michal-nad-zitavou/": [
+"07d1a99ae0f2",
+"2026-12-31"
+],
+"stanice/michalany/": [
+"c5dd14da79be",
+"2026-12-31"
+],
+"stanice/michalova-zastavka/": [
+"ae95cd594ea2",
+"2026-12-31"
+],
+"stanice/michalova/": [
+"6599d324173b",
+"2026-12-31"
+],
+"stanice/michalovce/": [
+"0351840b4b82",
+"2026-12-31"
+],
+"stanice/miloslavov/": [
+"b1fa7b1233eb",
+"2026-12-31"
+],
+"stanice/mlynarce/": [
+"03691e7e08db",
+"2026-12-31"
+],
+"stanice/mlynky-zastavka/": [
+"ab24549da103",
+"2026-12-31"
+],
+"stanice/mlynky/": [
+"216c3c7ed730",
+"2026-12-31"
+],
+"stanice/mnichova-lehota/": [
+"f55acbe36890",
+"2026-12-31"
+],
+"stanice/mnisek-nad-hnilcom/": [
+"b930f540e8d4",
+"2026-12-31"
+],
+"stanice/modra-nad-cirochou/": [
+"d4975d3b9748",
+"2026-12-31"
+],
+"stanice/mokrad/": [
+"09e53681022b",
+"2026-12-31"
+],
+"stanice/mokrance/": [
+"32f806f9bcf1",
+"2026-12-31"
+],
+"stanice/moldava-nad-bodvou-mesto/": [
+"b93b4aaaa17c",
+"2026-12-31"
+],
+"stanice/moldava-nad-bodvou/": [
+"362f0edaa955",
+"2026-12-31"
+],
+"stanice/monastyr/": [
+"685040c0d723",
+"2026-12-31"
+],
+"stanice/moravsky-svaty-jan/": [
+"c3cb8bbb8551",
+"2026-12-31"
+],
+"stanice/muzla/": [
+"8ad1b1a15b2d",
+"2026-12-31"
+],
+"stanice/myjava/": [
+"614ae0fc1410",
+"2026-12-31"
+],
+"stanice/mytna-nova-ves/": [
+"82d0a5061cec",
+"2026-12-31"
+],
+"stanice/mytna/": [
+"0c96fca7dec0",
+"2026-12-31"
+],
+"stanice/nalepkovo-peklisko/": [
+"36441a61cd77",
+"2026-12-31"
+],
+"stanice/nalepkovo/": [
+"1790be6e0728",
+"2026-12-31"
+],
+"stanice/nemecka/": [
+"619b0c20fbf6",
+"2026-12-31"
+],
+"stanice/nemsova/": [
+"e9f63afd5cdf",
+"2026-12-31"
+],
+"stanice/nezbudska-lucka-strecno/": [
+"c883a3b645cf",
+"2026-12-31"
+],
+"stanice/nitra-zastavka/": [
+"bef5efae66f6",
+"2026-12-31"
+],
+"stanice/nitra/": [
+"9fe4d4ebc7c8",
+"2026-12-31"
+],
+"stanice/nizna-mysla/": [
+"199623e1be5f",
+"2026-12-31"
+],
+"stanice/nizna/": [
+"d142a93e192c",
+"2026-12-31"
+],
+"stanice/nizne-cabiny/": [
+"7f938ed29948",
+"2026-12-31"
+],
+"stanice/nizne-ruzbachy/": [
+"16b5ffbb5c2b",
+"2026-12-31"
+],
+"stanice/nizny-hrabovec/": [
+"ff5b054046db",
+"2026-12-31"
+],
+"stanice/nizny-kelcov/": [
+"8bded1c8a0a6",
+"2026-12-31"
+],
+"stanice/nizny-skalnik/": [
+"0013e4453595",
+"2026-12-31"
+],
+"stanice/nosice/": [
+"3112ee031bf1",
+"2026-12-31"
+],
+"stanice/nova-bana/": [
+"7f775942f557",
+"2026-12-31"
+],
+"stanice/nova-lesna/": [
+"2f982e526c31",
+"2026-12-31"
+],
+"stanice/nova-masa/": [
+"ef40844bb879",
+"2026-12-31"
+],
+"stanice/nova-polianka/": [
+"31ac1bc49661",
+"2026-12-31"
+],
+"stanice/nova-straz/": [
+"c8d1b2673678",
+"2026-12-31"
+],
+"stanice/nova-ves-nad-zitavou/": [
+"6e578ea51c6a",
+"2026-12-31"
+],
+"stanice/nova-vieska/": [
+"0cb9b6d3865e",
+"2026-12-31"
+],
+"stanice/novaky/": [
+"b811d3bccee3",
+"2026-12-31"
+],
+"stanice/nove-kosariska/": [
+"4009cf17e120",
+"2026-12-31"
+],
+"stanice/nove-mesto-nad-vahom/": [
+"1bee6cfb8d81",
+"2026-12-31"
+],
+"stanice/nove-zamky/": [
+"93a11adf7d89",
+"2026-12-31"
+],
+"stanice/novy-smokovec/": [
+"28992065808a",
+"2026-12-31"
+],
+"stanice/obisovce/": [
+"f6d744fac487",
+"2026-12-31"
+],
+"stanice/ochodnica/": [
+"ed02e798b083",
+"2026-12-31"
+],
+"stanice/okoc/": [
+"91329a0ac788",
+"2026-12-31"
+],
+"stanice/okolicna-na-ostrove/": [
+"5d286af18cdf",
+"2026-12-31"
+],
+"stanice/okolicne/": [
+"9cdb33a4058f",
+"2026-12-31"
+],
+"stanice/olcnava/": [
+"52cc8aefee30",
+"2026-12-31"
+],
+"stanice/ondrochov/": [
+"d8f456177087",
+"2026-12-31"
+],
+"stanice/opatova-pri-lucenci/": [
+"7bac501f9d70",
+"2026-12-31"
+],
+"stanice/oravsky-podzamok-zastavka/": [
+"3270b7872eca",
+"2026-12-31"
+],
+"stanice/oravsky-podzamok/": [
+"d3f931dfe5fc",
+"2026-12-31"
+],
+"stanice/orechova-poton/": [
+"540b8a4a03b5",
+"2026-12-31"
+],
+"stanice/orkucany/": [
+"a407aa0dbde9",
+"2026-12-31"
+],
+"stanice/oscadnica/": [
+"a77b6b9d67e9",
+"2026-12-31"
+],
+"stanice/oslany/": [
+"0125afbf877b",
+"2026-12-31"
+],
+"stanice/ostratice/": [
+"8dbecf443b6d",
+"2026-12-31"
+],
+"stanice/palarikovo/": [
+"edfe11ff623d",
+"2026-12-31"
+],
+"stanice/paprad/": [
+"5a35ffb3bf7e",
+"2026-12-31"
+],
+"stanice/parnica/": [
+"26be26112b89",
+"2026-12-31"
+],
+"stanice/partizanske-zastavka/": [
+"a461eaeb4dfc",
+"2026-12-31"
+],
+"stanice/partizanske/": [
+"272091132dc6",
+"2026-12-31"
+],
+"stanice/pastovce/": [
+"e083e2447cea",
+"2026-12-31"
+],
+"stanice/pavlovce/": [
+"2230b05ad418",
+"2026-12-31"
+],
+"stanice/pecovska-nova-ves/": [
+"a6b16dc31489",
+"2026-12-31"
+],
+"stanice/pekna-vyhliadka/": [
+"1c9c750cfa49",
+"2026-12-31"
+],
+"stanice/pezinok-grinava/": [
+"1c409f37b37a",
+"2026-12-31"
+],
+"stanice/pezinok/": [
+"afadb81fc8b2",
+"2026-12-31"
+],
+"stanice/piestany/": [
+"3afd98d0f95a",
+"2026-12-31"
+],
+"stanice/pila/": [
+"f9db6d352591",
+"2026-12-31"
+],
+"stanice/plavec/": [
+"74e1e479ff24",
+"2026-12-31"
+],
+"stanice/plavecky-stvrtok/": [
+"36deb9896178",
+"2026-12-31"
+],
+"stanice/plesivec/": [
+"78c079324251",
+"2026-12-31"
+],
+"stanice/plevnik-drienove/": [
+"985046bfbdf2",
+"2026-12-31"
+],
+"stanice/pod-lesom/": [
+"734459982509",
+"2026-12-31"
+],
+"stanice/podbiel/": [
+"4a80259f43bf",
+"2026-12-31"
+],
+"stanice/podbrezova/": [
+"206747e27679",
+"2026-12-31"
+],
+"stanice/podhajska/": [
+"662d46d29008",
+"2026-12-31"
+],
+"stanice/podhorany-pri-kezmarku/": [
+"a08b12eb14ad",
+"2026-12-31"
+],
+"stanice/podkrivan/": [
+"0a1ce4d50b04",
+"2026-12-31"
+],
+"stanice/podolinec/": [
+"a49bff43deaa",
+"2026-12-31"
+],
+"stanice/podrecany/": [
+"d09266187071",
+"2026-12-31"
+],
+"stanice/podturen/": [
+"f3de03bba80e",
+"2026-12-31"
+],
+"stanice/podunajske-biskupice/": [
+"16f0770209b6",
+"2026-12-31"
+],
+"stanice/podvysoka/": [
+"083980f3fa6c",
+"2026-12-31"
+],
+"stanice/pohorela/": [
+"0f7033f9fd28",
+"2026-12-31"
+],
+"stanice/pohorelska-masa/": [
+"885dda0ea9c4",
+"2026-12-31"
+],
+"stanice/pohronska-polhora/": [
+"d6f79473debb",
+"2026-12-31"
+],
+"stanice/pohronsky-ruskov/": [
+"128e040d2187",
+"2026-12-31"
+],
+"stanice/polomka/": [
+"c33aa18a0226",
+"2026-12-31"
+],
+"stanice/poltar/": [
+"cac5bd4466ec",
+"2026-12-31"
+],
+"stanice/poluvsie/": [
+"92f43261eb1e",
+"2026-12-31"
+],
+"stanice/poprad-spisska-sobota/": [
+"009830dec2c7",
+"2026-12-31"
+],
+"stanice/poprad-tatry/": [
+"171f5db671d6",
+"2026-12-31"
+],
+"stanice/popradske-pleso/": [
+"2a5dd808fe56",
+"2026-12-31"
+],
+"stanice/poriadie/": [
+"be7f347cae4d",
+"2026-12-31"
+],
+"stanice/porubka/": [
+"7ce8bf1191b8",
+"2026-12-31"
+],
+"stanice/povazska-bystrica/": [
+"48b486002047",
+"2026-12-31"
+],
+"stanice/povazska-tepla/": [
+"a67afa2b8d24",
+"2026-12-31"
+],
+"stanice/pozba/": [
+"082230b40269",
+"2026-12-31"
+],
+"stanice/prakovce-zastavka/": [
+"b28aed82ba5c",
+"2026-12-31"
+],
+"stanice/prakovce/": [
+"365140a035c0",
+"2026-12-31"
+],
+"stanice/predajna/": [
+"125a65011a49",
+"2026-12-31"
+],
+"stanice/predmier/": [
+"a94a460603a0",
+"2026-12-31"
+],
+"stanice/preselany-nad-nitrou-zastavka/": [
+"f3fb98ac7f1b",
+"2026-12-31"
+],
+"stanice/presov-mesto/": [
+"4156adee219e",
+"2026-12-31"
+],
+"stanice/presov/": [
+"6ce198e13cfb",
+"2026-12-31"
+],
+"stanice/pribenik/": [
+"dd68472b622e",
+"2026-12-31"
+],
+"stanice/pribeta/": [
+"49e1eaae8276",
+"2026-12-31"
+],
+"stanice/pribovce-rakovo/": [
+"3c4420b25513",
+"2026-12-31"
+],
+"stanice/priekopa/": [
+"87a87d20fe34",
+"2026-12-31"
+],
+"stanice/prievidza/": [
+"6cca2b42cb3f",
+"2026-12-31"
+],
+"stanice/prsa/": [
+"e6dcfd1d9655",
+"2026-12-31"
+],
+"stanice/psiare/": [
+"94f1677e304b",
+"2026-12-31"
+],
+"stanice/pstrusa/": [
+"726bb1491a05",
+"2026-12-31"
+],
+"stanice/puchov-zastavka/": [
+"b7e548ee8323",
+"2026-12-31"
+],
+"stanice/puchov-zavody/": [
+"b1df87d4b699",
+"2026-12-31"
+],
+"stanice/puchov/": [
+"e35eae851dc2",
+"2026-12-31"
+],
+"stanice/puste-ulany/": [
+"ebbf238c51db",
+"2026-12-31"
+],
+"stanice/radava/": [
+"f59e677545f6",
+"2026-12-31"
+],
+"stanice/radvan-nad-laborcom/": [
+"30dde812302d",
+"2026-12-31"
+],
+"stanice/radvan/": [
+"4651891a4f66",
+"2026-12-31"
+],
+"stanice/rajec/": [
+"1c13042c1e7e",
+"2026-12-31"
+],
+"stanice/rajecke-teplice/": [
+"45558ba48b3e",
+"2026-12-31"
+],
+"stanice/rakova/": [
+"dea5e2324c6f",
+"2026-12-31"
+],
+"stanice/rakovec/": [
+"39ea201f13b3",
+"2026-12-31"
+],
+"stanice/raslavice/": [
+"70abdb15f2ed",
+"2026-12-31"
+],
+"stanice/raztocno/": [
+"0acc4fcbdf19",
+"2026-12-31"
+],
+"stanice/reca/": [
+"1304c9111ed8",
+"2026-12-31"
+],
+"stanice/remata/": [
+"c08a19adcba0",
+"2026-12-31"
+],
+"stanice/richnava/": [
+"4c5ef2fbc902",
+"2026-12-31"
+],
+"stanice/rimavska-bana/": [
+"86294ba0714f",
+"2026-12-31"
+],
+"stanice/rimavska-pila/": [
+"9ada9fabdde3",
+"2026-12-31"
+],
+"stanice/rimavska-sobota/": [
+"1408809723eb",
+"2026-12-31"
+],
+"stanice/rimavske-brezovo/": [
+"fa33aefad2af",
+"2026-12-31"
+],
+"stanice/rimavske-janovce-obec/": [
+"9db6250de012",
+"2026-12-31"
+],
+"stanice/rimavske-janovce/": [
+"07cfa57c67b2",
+"2026-12-31"
+],
+"stanice/rimavske-zaluzany/": [
+"57cb745b8bd0",
+"2026-12-31"
+],
+"stanice/risnovce/": [
+"b672afa0a14a",
+"2026-12-31"
+],
+"stanice/rovinka/": [
+"d53cdb5fc0a2",
+"2026-12-31"
+],
+"stanice/rozkovany/": [
+"205f8a0bfb40",
+"2026-12-31"
+],
+"stanice/roznava/": [
+"f1f446a2873c",
+"2026-12-31"
+],
+"stanice/rudina/": [
+"049cc2955e66",
+"2026-12-31"
+],
+"stanice/rudno-nad-hronom/": [
+"38884329a9f9",
+"2026-12-31"
+],
+"stanice/ruskov/": [
+"a839decd8651",
+"2026-12-31"
+],
+"stanice/ruskovce/": [
+"6eed61a9bf01",
+"2026-12-31"
+],
+"stanice/rusovce/": [
+"04d6d35fa0ac",
+"2026-12-31"
+],
+"stanice/ruzin/": [
+"c4ff2399b966",
+"2026-12-31"
+],
+"stanice/ruzomberok-rybarpole/": [
+"b5b30edef022",
+"2026-12-31"
+],
+"stanice/ruzomberok/": [
+"266f42239415",
+"2026-12-31"
+],
+"stanice/rybany/": [
+"e9d342b0dde1",
+"2026-12-31"
+],
+"stanice/sabinov/": [
+"1f31090aca27",
+"2026-12-31"
+],
+"stanice/sahy/": [
+"12305ff02012",
+"2026-12-31"
+],
+"stanice/sajdikove-humence/": [
+"0d9bc79bf0b6",
+"2026-12-31"
+],
+"stanice/sala/": [
+"66ca86a2a74b",
+"2026-12-31"
+],
+"stanice/salkova/": [
+"469174370ae0",
+"2026-12-31"
+],
+"stanice/sarisske-luky/": [
+"2056840aa9a7",
+"2026-12-31"
+],
+"stanice/sarisske-michalany/": [
+"18c74e0d9e18",
+"2026-12-31"
+],
+"stanice/sasovske-podhradie/": [
+"d8c22d9e7ddc",
+"2026-12-31"
+],
+"stanice/sastin-straze/": [
+"96625c62e019",
+"2026-12-31"
+],
+"stanice/sedliacka-dubova/": [
+"574608fba18d",
+"2026-12-31"
+],
+"stanice/sekule/": [
+"8fc128e89d16",
+"2026-12-31"
+],
+"stanice/selpice/": [
+"a570926bcb3e",
+"2026-12-31"
+],
+"stanice/senec/": [
+"ee7e2a862dd0",
+"2026-12-31"
+],
+"stanice/senica/": [
+"00cdfe1f3571",
+"2026-12-31"
+],
+"stanice/senkvice/": [
+"12584bef828c",
+"2026-12-31"
+],
+"stanice/sered/": [
+"8c0c8f70e413",
+"2026-12-31"
+],
+"stanice/siba/": [
+"c9e3699476cc",
+"2026-12-31"
+],
+"stanice/sibir/": [
+"b36014fb7f1c",
+"2026-12-31"
+],
+"stanice/sid/": [
+"325cf46b6cb0",
+"2026-12-31"
+],
+"stanice/skalica-na-slovensku/": [
+"c37109eca742",
+"2026-12-31"
+],
+"stanice/skalite-kudlov/": [
+"76f213be224b",
+"2026-12-31"
+],
+"stanice/skalite-pod-polanou/": [
+"3fa313d760c7",
+"2026-12-31"
+],
+"stanice/skalite-serafinov/": [
+"5eda56b1d1e7",
+"2026-12-31"
+],
+"stanice/skalite-zastavka/": [
+"2aacfa7c9daa",
+"2026-12-31"
+],
+"stanice/skalite/": [
+"335fd0c535ee",
+"2026-12-31"
+],
+"stanice/sklene-pri-handlovej/": [
+"1b574b6e2c73",
+"2026-12-31"
+],
+"stanice/sladkovicovo/": [
+"918bcce42eb8",
+"2026-12-31"
+],
+"stanice/slana-lehota/": [
+"50ff20536360",
+"2026-12-31"
+],
+"stanice/slanec/": [
+"87a5b5539406",
+"2026-12-31"
+],
+"stanice/slepcany/": [
+"e0fc8f548a07",
+"2026-12-31"
+],
+"stanice/sliac-kupele/": [
+"b4fc9634fcc6",
+"2026-12-31"
+],
+"stanice/slovenska-lupca-priboj/": [
+"e49e36c3b6c8",
+"2026-12-31"
+],
+"stanice/slovenska-lupca/": [
+"70d6e0151b0d",
+"2026-12-31"
+],
+"stanice/slovenske-nove-mesto/": [
+"79a443df5a2c",
+"2026-12-31"
+],
+"stanice/smizany/": [
+"950478e1eba1",
+"2026-12-31"
+],
+"stanice/smolenice/": [
+"093cb87f6e4d",
+"2026-12-31"
+],
+"stanice/snina-mesto/": [
+"fe795e5494cc",
+"2026-12-31"
+],
+"stanice/snina-predmestie/": [
+"85c42f2bb995",
+"2026-12-31"
+],
+"stanice/snina/": [
+"8cd804038f39",
+"2026-12-31"
+],
+"stanice/soblahov/": [
+"54b60af47679",
+"2026-12-31"
+],
+"stanice/sol/": [
+"ed66ac601818",
+"2026-12-31"
+],
+"stanice/somotor/": [
+"112b03bc2b6d",
+"2026-12-31"
+],
+"stanice/spisska-bela-zastavka/": [
+"b69a2d7046bd",
+"2026-12-31"
+],
+"stanice/spisska-nova-ves/": [
+"5e372f070cff",
+"2026-12-31"
+],
+"stanice/spisske-tomasovce/": [
+"1c0a20caf73c",
+"2026-12-31"
+],
+"stanice/spisske-vlachy/": [
+"c6e142e5d2d4",
+"2026-12-31"
+],
+"stanice/spissky-stiavnik/": [
+"a946ac065dc0",
+"2026-12-31"
+],
+"stanice/stakcin/": [
+"788fba8f79b5",
+"2026-12-31"
+],
+"stanice/stanca/": [
+"014319fbcd7f",
+"2026-12-31"
+],
+"stanice/stankovany/": [
+"90fc320876d9",
+"2026-12-31"
+],
+"stanice/stara-lesna/": [
+"c7de63116a96",
+"2026-12-31"
+],
+"stanice/stara-lubovna/": [
+"e45c4d3a6637",
+"2026-12-31"
+],
+"stanice/stara-tura/": [
+"eed096f6adc8",
+"2026-12-31"
+],
+"stanice/stara-voda/": [
+"01e7bc9beebd",
+"2026-12-31"
+],
+"stanice/stary-smokovec/": [
+"826fbb428b1e",
+"2026-12-31"
+],
+"stanice/staskov-zastavka/": [
+"b248af2f75f6",
+"2026-12-31"
+],
+"stanice/staskov/": [
+"2a7f2a34774e",
+"2026-12-31"
+],
+"stanice/stozok/": [
+"4db639d270f8",
+"2026-12-31"
+],
+"stanice/stratena/": [
+"470d85bcb054",
+"2026-12-31"
+],
+"stanice/strazky-zastavka/": [
+"316842824680",
+"2026-12-31"
+],
+"stanice/strazske/": [
+"0f8716ca1508",
+"2026-12-31"
+],
+"stanice/strba-zastavka/": [
+"b9905613b362",
+"2026-12-31"
+],
+"stanice/strba/": [
+"a3c55e5a3884",
+"2026-12-31"
+],
+"stanice/strbske-pleso/": [
+"c42ad6c7b763",
+"2026-12-31"
+],
+"stanice/streda-nad-bodrogom/": [
+"892e3f5e0521",
+"2026-12-31"
+],
+"stanice/strekov/": [
+"5a65c9bee5b2",
+"2026-12-31"
+],
+"stanice/strelenka/": [
+"5c0a62e6797b",
+"2026-12-31"
+],
+"stanice/studeny-potok/": [
+"a9ec13df2c6e",
+"2026-12-31"
+],
+"stanice/sturovo/": [
+"bbddf9e5cde2",
+"2026-12-31"
+],
+"stanice/sucany/": [
+"9183de95203b",
+"2026-12-31"
+],
+"stanice/sukov/": [
+"83ba5883ebb6",
+"2026-12-31"
+],
+"stanice/surany-zastavka/": [
+"fdcc35d4aa13",
+"2026-12-31"
+],
+"stanice/surany/": [
+"98ee343e96a1",
+"2026-12-31"
+],
+"stanice/sutovo-ratkovo/": [
+"d26d075cd23d",
+"2026-12-31"
+],
+"stanice/svaty-jur/": [
+"c6bd4bb0e2dd",
+"2026-12-31"
+],
+"stanice/svedlar/": [
+"dc41403aa6f1",
+"2026-12-31"
+],
+"stanice/svinna/": [
+"2021b43cafea",
+"2026-12-31"
+],
+"stanice/svit/": [
+"69e04ed84921",
+"2026-12-31"
+],
+"stanice/svosov/": [
+"054e589277e8",
+"2026-12-31"
+],
+"stanice/svrcinovec-zastavka/": [
+"9152f49d54b7",
+"2026-12-31"
+],
+"stanice/svrcinovec/": [
+"b56a10db514e",
+"2026-12-31"
+],
+"stanice/sykavka/": [
+"648033f01738",
+"2026-12-31"
+],
+"stanice/tahanovce/": [
+"d61414668161",
+"2026-12-31"
+],
+"stanice/tatranska-lesna/": [
+"3f47fe039582",
+"2026-12-31"
+],
+"stanice/tatranska-lomnica-zastavka/": [
+"4229c8062d7e",
+"2026-12-31"
+],
+"stanice/tatranska-lomnica/": [
+"8ad129119801",
+"2026-12-31"
+],
+"stanice/tatranska-polianka/": [
+"41e3536514dd",
+"2026-12-31"
+],
+"stanice/tatranske-zruby/": [
+"e965e33e3c1d",
+"2026-12-31"
+],
+"stanice/tatransky-lieskovec/": [
+"b5c91f09d13d",
+"2026-12-31"
+],
+"stanice/tekovska-breznica/": [
+"578e1fcd2df9",
+"2026-12-31"
+],
+"stanice/tekovske-luzany/": [
+"17d128cae0c3",
+"2026-12-31"
+],
+"stanice/tekovsky-hradok/": [
+"dce0f6388ddb",
+"2026-12-31"
+],
+"stanice/telgart-penzion/": [
+"acfce67ed3eb",
+"2026-12-31"
+],
+"stanice/telgart/": [
+"2e3f1cfdc044",
+"2026-12-31"
+],
+"stanice/teplicka-nad-hornadom/": [
+"d2e8d4946556",
+"2026-12-31"
+],
+"stanice/tesarske-mlynany/": [
+"eac3f0072c40",
+"2026-12-31"
+],
+"stanice/tisovec-banovo/": [
+"54bc280f0b4d",
+"2026-12-31"
+],
+"stanice/tisovec-mesto/": [
+"038da5078fb1",
+"2026-12-31"
+],
+"stanice/tisovec-zavody/": [
+"86ef354bc242",
+"2026-12-31"
+],
+"stanice/tisovec/": [
+"38cdb4a5e28c",
+"2026-12-31"
+],
+"stanice/tlmace/": [
+"99c4c12ffb45",
+"2026-12-31"
+],
+"stanice/tomasovce/": [
+"f5b1ff0b4b35",
+"2026-12-31"
+],
+"stanice/topolcany/": [
+"daa79db6b352",
+"2026-12-31"
+],
+"stanice/topolnica/": [
+"4102843b0229",
+"2026-12-31"
+],
+"stanice/toporec/": [
+"c8f79ce8039a",
+"2026-12-31"
+],
+"stanice/tornala/": [
+"fbac81f0b0f4",
+"2026-12-31"
+],
+"stanice/trebejov/": [
+"4444fff2e25a",
+"2026-12-31"
+],
+"stanice/trebisov/": [
+"cf7fbda746fb",
+"2026-12-31"
+],
+"stanice/trencianska-tepla/": [
+"9d2d0bc64a84",
+"2026-12-31"
+],
+"stanice/trencianska-turna/": [
+"905c567896cd",
+"2026-12-31"
+],
+"stanice/trencianske-bohuslavice/": [
+"6eb24f4f8cdc",
+"2026-12-31"
+],
+"stanice/trencianske-jastrabie/": [
+"e221690284bc",
+"2026-12-31"
+],
+"stanice/trencin-opatova/": [
+"b5784a6cb84d",
+"2026-12-31"
+],
+"stanice/trencin-predmestie/": [
+"692dcc461c2d",
+"2026-12-31"
+],
+"stanice/trencin-zlatovce/": [
+"baa4d6b5d742",
+"2026-12-31"
+],
+"stanice/trencin/": [
+"4a78a7193f42",
+"2026-12-31"
+],
+"stanice/treti-hamor/": [
+"49a69a62b7a7",
+"2026-12-31"
+],
+"stanice/trnava-hora/": [
+"7638882c4ba9",
+"2026-12-31"
+],
+"stanice/trnava-predmestie/": [
+"e5e7499e78b3",
+"2026-12-31"
+],
+"stanice/trnava/": [
+"5ec91303cc16",
+"2026-12-31"
+],
+"stanice/trnovec-nad-vahom/": [
+"2d81195cc782",
+"2026-12-31"
+],
+"stanice/trstena/": [
+"78be92b66eb3",
+"2026-12-31"
+],
+"stanice/tulcik/": [
+"df2ea1ebb9c0",
+"2026-12-31"
+],
+"stanice/turany/": [
+"2d98f8bc07bf",
+"2026-12-31"
+],
+"stanice/turcek/": [
+"56d1320aa79b",
+"2026-12-31"
+],
+"stanice/turcianske-teplice/": [
+"543ed506a519",
+"2026-12-31"
+],
+"stanice/turna-nad-bodvou/": [
+"a8041c01d1d1",
+"2026-12-31"
+],
+"stanice/turzovka-zastavka/": [
+"5247b9b0198a",
+"2026-12-31"
+],
+"stanice/turzovka/": [
+"c4ff32f5bbb9",
+"2026-12-31"
+],
+"stanice/tvrdosin/": [
+"42e1ccf10d92",
+"2026-12-31"
+],
+"stanice/tvrdosovce/": [
+"9d2c3b779d21",
+"2026-12-31"
+],
+"stanice/udavske/": [
+"347b923c3996",
+"2026-12-31"
+],
+"stanice/ulany-nad-zitavou/": [
+"dc305cce0fd2",
+"2026-12-31"
+],
+"stanice/upor/": [
+"d9530b884e67",
+"2026-12-31"
+],
+"stanice/utekac/": [
+"8944ec2af1b3",
+"2026-12-31"
+],
+"stanice/vadovce/": [
+"415303d9b798",
+"2026-12-31"
+],
+"stanice/valaliky-terminal/": [
+"dc0ed7f65fb9",
+"2026-12-31"
+],
+"stanice/valaliky/": [
+"8d477666df39",
+"2026-12-31"
+],
+"stanice/valaska/": [
+"87e91f84a109",
+"2026-12-31"
+],
+"stanice/valkovna/": [
+"f62afe3e8b9c",
+"2026-12-31"
+],
+"stanice/vaniskovce/": [
+"29707f4dbff9",
+"2026-12-31"
+],
+"stanice/varin/": [
+"91643a25766c",
+"2026-12-31"
+],
+"stanice/vazec/": [
+"e2c43a29cd69",
+"2026-12-31"
+],
+"stanice/velaty/": [
+"ebe7454b5cd2",
+"2026-12-31"
+],
+"stanice/velicna/": [
+"1ae3998d59e0",
+"2026-12-31"
+],
+"stanice/velka-ida/": [
+"264c9964b0a6",
+"2026-12-31"
+],
+"stanice/velka-lodina/": [
+"496a92165123",
+"2026-12-31"
+],
+"stanice/velka-lomnica-golf/": [
+"e2a005c9722c",
+"2026-12-31"
+],
+"stanice/velka-luka/": [
+"e556bc1ec4fd",
+"2026-12-31"
+],
+"stanice/velka-paka/": [
+"099daf462c59",
+"2026-12-31"
+],
+"stanice/velka-ves/": [
+"e3cdaf692736",
+"2026-12-31"
+],
+"stanice/velke-bielice/": [
+"4c12d0504ba2",
+"2026-12-31"
+],
+"stanice/velke-blahovo/": [
+"37b4a81f8e7e",
+"2026-12-31"
+],
+"stanice/velke-kozmalovce/": [
+"91165d348207",
+"2026-12-31"
+],
+"stanice/velke-levare/": [
+"d8a926c0b7e4",
+"2026-12-31"
+],
+"stanice/velke-teriakovce/": [
+"4c9246e52ae4",
+"2026-12-31"
+],
+"stanice/velke-uherce/": [
+"8dec48cc977a",
+"2026-12-31"
+],
+"stanice/velky-biel/": [
+"a265bc364ba4",
+"2026-12-31"
+],
+"stanice/velky-hores/": [
+"fc54ff3b250a",
+"2026-12-31"
+],
+"stanice/velky-kyr/": [
+"5864a58b79b6",
+"2026-12-31"
+],
+"stanice/velky-meder/": [
+"84cdf0c58a25",
+"2026-12-31"
+],
+"stanice/velky-saris/": [
+"44622afdd040",
+"2026-12-31"
+],
+"stanice/velky-slavkov/": [
+"e2f406118367",
+"2026-12-31"
+],
+"stanice/viglas/": [
+"45473faa7379",
+"2026-12-31"
+],
+"stanice/visnove/": [
+"894289e3ceda",
+"2026-12-31"
+],
+"stanice/vitkovce/": [
+"307bde14e310",
+"2026-12-31"
+],
+"stanice/vlkanova/": [
+"704984bc99d0",
+"2026-12-31"
+],
+"stanice/volica/": [
+"8d8560e3e209",
+"2026-12-31"
+],
+"stanice/voznica/": [
+"b1f6b24cedbc",
+"2026-12-31"
+],
+"stanice/vrable/": [
+"f0cd0e15dc18",
+"2026-12-31"
+],
+"stanice/vranov-nad-toplou/": [
+"ce333463d36c",
+"2026-12-31"
+],
+"stanice/vranovske-dlhe/": [
+"cbbe8ffc38e8",
+"2026-12-31"
+],
+"stanice/vrbovce-zastavka/": [
+"b1876c79987a",
+"2026-12-31"
+],
+"stanice/vrbovce/": [
+"e90858e6910d",
+"2026-12-31"
+],
+"stanice/vrutky-nakladna-stanica/": [
+"1b43dcdf47f4",
+"2026-12-31"
+],
+"stanice/vrutky/": [
+"0c6b0074e143",
+"2026-12-31"
+],
+"stanice/vycapy-opatovce/": [
+"2ddf017df930",
+"2026-12-31"
+],
+"stanice/vychodna/": [
+"da72a52f2394",
+"2026-12-31"
+],
+"stanice/vydrnik/": [
+"f5e777025f16",
+"2026-12-31"
+],
+"stanice/vyskovce-nad-iplom/": [
+"e4791810a103",
+"2026-12-31"
+],
+"stanice/vysna-mysla/": [
+"be6554542cf9",
+"2026-12-31"
+],
+"stanice/vysne-cabiny/": [
+"034830eb6964",
+"2026-12-31"
+],
+"stanice/vysne-hagy/": [
+"15ed72ce92e0",
+"2026-12-31"
+],
+"stanice/vysoka-nad-kysucou/": [
+"01334299b3f6",
+"2026-12-31"
+],
+"stanice/zabokreky-nad-nitrou/": [
+"53f54d883385",
+"2026-12-31"
+],
+"stanice/zakarovce/": [
+"1b6cd4494858",
+"2026-12-31"
+],
+"stanice/zalaba/": [
+"76925910585b",
+"2026-12-31"
+],
+"stanice/zariecie/": [
+"de0e235cfe91",
+"2026-12-31"
+],
+"stanice/zarnovica/": [
+"6fb734bf5346",
+"2026-12-31"
+],
+"stanice/zavadka-nad-hronom-obec/": [
+"fbfd9d92caca",
+"2026-12-31"
+],
+"stanice/zavod/": [
+"58125d300f3b",
+"2026-12-31"
+],
+"stanice/zbehy-obec/": [
+"ec42586ba92e",
+"2026-12-31"
+],
+"stanice/zbehy/": [
+"594b142a5b82",
+"2026-12-31"
+],
+"stanice/zbojska/": [
+"58a25c6f669a",
+"2026-12-31"
+],
+"stanice/zbudske-dlhe/": [
+"47d565221751",
+"2026-12-31"
+],
+"stanice/zbynov/": [
+"c208897a07a4",
+"2026-12-31"
+],
+"stanice/zelene/": [
+"cb93872d20a9",
+"2026-12-31"
+],
+"stanice/zeliezovce/": [
+"d0ac15c344d4",
+"2026-12-31"
+],
+"stanice/zemianska-olca/": [
+"eb71abcfcc6f",
+"2026-12-31"
+],
+"stanice/zemianske-kostolany/": [
+"c229dedf1480",
+"2026-12-31"
+],
+"stanice/ziar-nad-hronom-zastavka/": [
+"0108362d3743",
+"2026-12-31"
+],
+"stanice/ziar-nad-hronom/": [
+"37b3f88761f3",
+"2026-12-31"
+],
+"stanice/zilina-predmestie/": [
+"a6501635ca7e",
+"2026-12-31"
+],
+"stanice/zilina-solinky/": [
+"3c3dc1b92da6",
+"2026-12-31"
+],
+"stanice/zilina-zariecie/": [
+"eac033bb1e84",
+"2026-12-31"
+],
+"stanice/zilina/": [
+"1dc386562499",
+"2026-12-31"
+],
+"stanice/zlate-moravce/": [
+"6851bedee19f",
+"2026-12-31"
+],
+"stanice/zlatna-na-ostrove/": [
+"335c571269db",
+"2026-12-31"
+],
+"stanice/zlatno/": [
+"a851c4226aa3",
+"2026-12-31"
+],
+"stanice/zohor/": [
+"2424b950b234",
+"2026-12-31"
+],
+"stanice/zvolen-mesto/": [
+"ce50e8b0ab5d",
+"2026-12-31"
+],
+"stanice/zvolen-nakladna-stanica/": [
+"23714c882228",
+"2026-12-31"
+],
+"stanice/zvolen-osobna-stanica/": [
+"46077c777ee9",
+"2026-12-31"
+],
+"stanice/zvolenska-slatina/": [
+"b33d43d87d18",
+"2026-12-31"
+],
 "trnava-bratislava": [
 "8b2826be0829",
 "2026-12-31"
 ],
 "trnava-kuty": [
 "3b826846e6c4",
+"2026-12-31"
+],
+"vlaky/": [
+"d2f360bc62df",
+"2026-12-31"
+],
+"vlaky/ec-120/": [
+"9a13dff7aae2",
+"2026-12-31"
+],
+"vlaky/ec-121/": [
+"775002ee60d0",
+"2026-12-31"
+],
+"vlaky/ec-122/": [
+"f6d6cebeb550",
+"2026-12-31"
+],
+"vlaky/ec-123/": [
+"56d23068e336",
+"2026-12-31"
+],
+"vlaky/ec-124/": [
+"a52f7d140559",
+"2026-12-31"
+],
+"vlaky/ec-1242/": [
+"6a90b39cef66",
+"2026-12-31"
+],
+"vlaky/ec-1246/": [
+"860e295c54e4",
+"2026-12-31"
+],
+"vlaky/ec-125/": [
+"1000b96f7e06",
+"2026-12-31"
+],
+"vlaky/ec-1250/": [
+"c01b67514915",
+"2026-12-31"
+],
+"vlaky/ec-1258/": [
+"2ac623126d0a",
+"2026-12-31"
+],
+"vlaky/ec-126/": [
+"52793d019fb5",
+"2026-12-31"
+],
+"vlaky/ec-127/": [
+"dad98aac3cf5",
+"2026-12-31"
+],
+"vlaky/ec-128/": [
+"5e2b88058685",
+"2026-12-31"
+],
+"vlaky/ec-129/": [
+"d489bc9faf6b",
+"2026-12-31"
+],
+"vlaky/ec-130/": [
+"9dbbefc9d45e",
+"2026-12-31"
+],
+"vlaky/ec-13165/": [
+"8dce7fff8e8f",
+"2026-12-31"
+],
+"vlaky/ec-140/": [
+"020c45e04c2c",
+"2026-12-31"
+],
+"vlaky/ec-141/": [
+"c7348408239b",
+"2026-12-31"
+],
+"vlaky/ec-142/": [
+"22ba9af93824",
+"2026-12-31"
+],
+"vlaky/ec-143/": [
+"5edb87699bdf",
+"2026-12-31"
+],
+"vlaky/ec-144/": [
+"1e518c5f1d7e",
+"2026-12-31"
+],
+"vlaky/ec-145/": [
+"1c6926f1548c",
+"2026-12-31"
+],
+"vlaky/ec-181/": [
+"361460b0e162",
+"2026-12-31"
+],
+"vlaky/ec-183/": [
+"415801f98149",
+"2026-12-31"
+],
+"vlaky/ec-185/": [
+"2b03f3616b4d",
+"2026-12-31"
+],
+"vlaky/ec-187/": [
+"b01cd83a0441",
+"2026-12-31"
+],
+"vlaky/ec-189/": [
+"0407ab3086ba",
+"2026-12-31"
+],
+"vlaky/ec-191/": [
+"005208cbee5d",
+"2026-12-31"
+],
+"vlaky/ec-193/": [
+"6818bd6b9b8f",
+"2026-12-31"
+],
+"vlaky/ec-220/": [
+"c408ffb33968",
+"2026-12-31"
+],
+"vlaky/ec-221/": [
+"a4793565dbfb",
+"2026-12-31"
+],
+"vlaky/ec-222/": [
+"ade3c31bc9f0",
+"2026-12-31"
+],
+"vlaky/ec-223/": [
+"6dda933a1f02",
+"2026-12-31"
+],
+"vlaky/ec-278/": [
+"e15745a716d7",
+"2026-12-31"
+],
+"vlaky/ec-279/": [
+"6906d9d7f08d",
+"2026-12-31"
+],
+"vlaky/ec-280/": [
+"39f7982fb855",
+"2026-12-31"
+],
+"vlaky/ec-281/": [
+"7cc61e94eace",
+"2026-12-31"
+],
+"vlaky/ec-282/": [
+"c9351be67b33",
+"2026-12-31"
+],
+"vlaky/ec-283/": [
+"6d25f17b0951",
+"2026-12-31"
+],
+"vlaky/ec-296/": [
+"d6acfd30c1a0",
+"2026-12-31"
+],
+"vlaky/ec-297/": [
+"0145f5680341",
+"2026-12-31"
+],
+"vlaky/ec-45/": [
+"d21abbaf1bc2",
+"2026-12-31"
+],
+"vlaky/ec-47/": [
+"9908a08b8f7f",
+"2026-12-31"
+],
+"vlaky/ec-48/": [
+"42819a926b35",
+"2026-12-31"
+],
+"vlaky/ec-49/": [
+"d59c3cfbdc5c",
+"2026-12-31"
+],
+"vlaky/en-442/": [
+"88a454ec490c",
+"2026-12-31"
+],
+"vlaky/en-443/": [
+"556e3a875ea2",
+"2026-12-31"
+],
+"vlaky/en-476/": [
+"2c24f4df516f",
+"2026-12-31"
+],
+"vlaky/en-477/": [
+"a6cf36f119c9",
+"2026-12-31"
+],
+"vlaky/ic-131/": [
+"3716b9aa427a",
+"2026-12-31"
+],
+"vlaky/ic-182/": [
+"c6205ba8b506",
+"2026-12-31"
+],
+"vlaky/ic-184/": [
+"872568eb50d7",
+"2026-12-31"
+],
+"vlaky/ic-186/": [
+"91bb63dffc91",
+"2026-12-31"
+],
+"vlaky/ic-188/": [
+"42132691212c",
+"2026-12-31"
+],
+"vlaky/ic-190/": [
+"2c755ac73e26",
+"2026-12-31"
+],
+"vlaky/ic-192/": [
+"4e8bc2422153",
+"2026-12-31"
+],
+"vlaky/ic-194/": [
+"e9afccd42f1c",
+"2026-12-31"
+],
+"vlaky/le-1241/": [
+"17336423455e",
+"2026-12-31"
+],
+"vlaky/le-1245/": [
+"32782cdbee60",
+"2026-12-31"
+],
+"vlaky/le-1255/": [
+"e738ad474fa9",
+"2026-12-31"
+],
+"vlaky/le-1263/": [
+"0e79df0ba0b2",
+"2026-12-31"
+],
+"vlaky/r-11850/": [
+"6dbedba87e52",
+"2026-12-31"
+],
+"vlaky/r-15843/": [
+"41b7279b2d9f",
+"2026-12-31"
+],
+"vlaky/r-340/": [
+"5280b401c9b9",
+"2026-12-31"
+],
+"vlaky/r-341/": [
+"3468e6fac2ee",
+"2026-12-31"
+],
+"vlaky/r-342/": [
+"e8892444a2b6",
+"2026-12-31"
+],
+"vlaky/r-343/": [
+"27f8dc02d7a8",
+"2026-12-31"
+],
+"vlaky/r-344/": [
+"395d80c0761f",
+"2026-12-31"
+],
+"vlaky/r-345/": [
+"ab0e1d6f452e",
+"2026-12-31"
+],
+"vlaky/r-346/": [
+"a181c55d2307",
+"2026-12-31"
+],
+"vlaky/r-347/": [
+"ef6ea02c1418",
+"2026-12-31"
+],
+"vlaky/r-348/": [
+"c1140fbccd42",
+"2026-12-31"
+],
+"vlaky/r-349/": [
+"9bba2fe93307",
+"2026-12-31"
+],
+"vlaky/r-680/": [
+"c0f76d88c7dd",
+"2026-12-31"
+],
+"vlaky/r-681/": [
+"b9995bc9e8f0",
+"2026-12-31"
+],
+"vlaky/r-700/": [
+"96b13a29aa98",
+"2026-12-31"
+],
+"vlaky/r-702/": [
+"7c51a5ba4a1d",
+"2026-12-31"
+],
+"vlaky/r-703/": [
+"71583e28792a",
+"2026-12-31"
+],
+"vlaky/r-704/": [
+"e3dac7a2d401",
+"2026-12-31"
+],
+"vlaky/r-705/": [
+"97e5ffd346ca",
+"2026-12-31"
+],
+"vlaky/r-706/": [
+"09ef0f5b55d1",
+"2026-12-31"
+],
+"vlaky/r-707/": [
+"c13b5ea785b2",
+"2026-12-31"
+],
+"vlaky/r-708/": [
+"cad4543f61ce",
+"2026-12-31"
+],
+"vlaky/r-709/": [
+"5dcf74dd321a",
+"2026-12-31"
+],
+"vlaky/r-710/": [
+"c48af5ef3c0c",
+"2026-12-31"
+],
+"vlaky/r-711/": [
+"06c4755df7b0",
+"2026-12-31"
+],
+"vlaky/r-712/": [
+"ac3d02a12da2",
+"2026-12-31"
+],
+"vlaky/r-713/": [
+"834af439f351",
+"2026-12-31"
+],
+"vlaky/r-714/": [
+"9d4ae8c51473",
+"2026-12-31"
+],
+"vlaky/r-715/": [
+"013a9f38b5b3",
+"2026-12-31"
+],
+"vlaky/r-716/": [
+"f9a87e1189fa",
+"2026-12-31"
+],
+"vlaky/r-717/": [
+"bcc42ca810d4",
+"2026-12-31"
+],
+"vlaky/r-718/": [
+"4436ca995c3b",
+"2026-12-31"
+],
+"vlaky/r-719/": [
+"97b54067f0d5",
+"2026-12-31"
+],
+"vlaky/r-720/": [
+"86ce9d297450",
+"2026-12-31"
+],
+"vlaky/r-721/": [
+"88b311ada7c7",
+"2026-12-31"
+],
+"vlaky/r-722/": [
+"da89d8438520",
+"2026-12-31"
+],
+"vlaky/r-723/": [
+"36b553ee7e50",
+"2026-12-31"
+],
+"vlaky/r-724/": [
+"2c09f3361cd4",
+"2026-12-31"
+],
+"vlaky/r-725/": [
+"01bd408d6303",
+"2026-12-31"
+],
+"vlaky/r-726/": [
+"f1255bab7fe5",
+"2026-12-31"
+],
+"vlaky/r-727/": [
+"6287ddd883a3",
+"2026-12-31"
+],
+"vlaky/r-728/": [
+"752571caa7fb",
+"2026-12-31"
+],
+"vlaky/r-729/": [
+"fe10d66173d6",
+"2026-12-31"
+],
+"vlaky/r-730/": [
+"98e75e5b71dd",
+"2026-12-31"
+],
+"vlaky/r-731/": [
+"5c167278db94",
+"2026-12-31"
+],
+"vlaky/r-732/": [
+"82d511f8ace0",
+"2026-12-31"
+],
+"vlaky/r-733/": [
+"4d7a09c3903c",
+"2026-12-31"
+],
+"vlaky/r-734/": [
+"a2d5cf9fbec7",
+"2026-12-31"
+],
+"vlaky/r-735/": [
+"68861220506a",
+"2026-12-31"
+],
+"vlaky/r-736/": [
+"559f762a9616",
+"2026-12-31"
+],
+"vlaky/r-737/": [
+"f89570aad56c",
+"2026-12-31"
+],
+"vlaky/r-739/": [
+"d622f4b91925",
+"2026-12-31"
+],
+"vlaky/r-740/": [
+"888b3d2acbba",
+"2026-12-31"
+],
+"vlaky/r-741/": [
+"05a24939af86",
+"2026-12-31"
+],
+"vlaky/r-742/": [
+"f9cfd6c66d66",
+"2026-12-31"
+],
+"vlaky/r-743/": [
+"144229e7e07e",
+"2026-12-31"
+],
+"vlaky/r-744/": [
+"0cb12298ae2e",
+"2026-12-31"
+],
+"vlaky/r-745/": [
+"9f881b9cc0e4",
+"2026-12-31"
+],
+"vlaky/r-746/": [
+"dc36c28e397d",
+"2026-12-31"
+],
+"vlaky/r-747/": [
+"eecab414dca9",
+"2026-12-31"
+],
+"vlaky/r-748/": [
+"4e45dcede6f3",
+"2026-12-31"
+],
+"vlaky/r-749/": [
+"98548f897dd7",
+"2026-12-31"
+],
+"vlaky/r-750/": [
+"60d20ce91b30",
+"2026-12-31"
+],
+"vlaky/r-751/": [
+"7e9013da5e6e",
+"2026-12-31"
+],
+"vlaky/r-752/": [
+"e7936cfdcf44",
+"2026-12-31"
+],
+"vlaky/r-753/": [
+"8d00bc27eefd",
+"2026-12-31"
+],
+"vlaky/r-754/": [
+"6b6581338778",
+"2026-12-31"
+],
+"vlaky/r-755/": [
+"3cceeb1e39ad",
+"2026-12-31"
+],
+"vlaky/r-770/": [
+"ce3012ad672d",
+"2026-12-31"
+],
+"vlaky/r-771/": [
+"c832fe13b84d",
+"2026-12-31"
+],
+"vlaky/r-772/": [
+"2fcb70406a7c",
+"2026-12-31"
+],
+"vlaky/r-773/": [
+"bc5aee6446e7",
+"2026-12-31"
+],
+"vlaky/r-780/": [
+"177c090e22dc",
+"2026-12-31"
+],
+"vlaky/r-830/": [
+"e459e111c5d3",
+"2026-12-31"
+],
+"vlaky/r-831/": [
+"2c0d84e30622",
+"2026-12-31"
+],
+"vlaky/r-832/": [
+"4535a9d2eead",
+"2026-12-31"
+],
+"vlaky/r-833/": [
+"7922c7748962",
+"2026-12-31"
+],
+"vlaky/r-834/": [
+"06faf8503823",
+"2026-12-31"
+],
+"vlaky/r-835/": [
+"c7c1428c78e0",
+"2026-12-31"
+],
+"vlaky/r-836/": [
+"95d0ad241fd1",
+"2026-12-31"
+],
+"vlaky/r-837/": [
+"92c2e3326871",
+"2026-12-31"
+],
+"vlaky/r-838/": [
+"7481632a2b1b",
+"2026-12-31"
+],
+"vlaky/r-839/": [
+"bd4a1cd0edf4",
+"2026-12-31"
+],
+"vlaky/r-840/": [
+"3ca8e33dba23",
+"2026-12-31"
+],
+"vlaky/r-841/": [
+"862ffa407fb3",
+"2026-12-31"
+],
+"vlaky/r-842/": [
+"43b2041d83ce",
+"2026-12-31"
+],
+"vlaky/r-844/": [
+"c571d0cb33bd",
+"2026-12-31"
+],
+"vlaky/r-845/": [
+"cecb70648028",
+"2026-12-31"
+],
+"vlaky/r-850/": [
+"0a0d48b1acf3",
+"2026-12-31"
+],
+"vlaky/r-853/": [
+"361b4d122e83",
+"2026-12-31"
+],
+"vlaky/r-855/": [
+"626954d51caf",
+"2026-12-31"
+],
+"vlaky/r-860/": [
+"92cfd88ee1c0",
+"2026-12-31"
+],
+"vlaky/r-861/": [
+"187449ece8e0",
+"2026-12-31"
+],
+"vlaky/r-870/": [
+"4fb2034eb0e5",
+"2026-12-31"
+],
+"vlaky/r-871/": [
+"ec73c3cbcb2b",
+"2026-12-31"
+],
+"vlaky/r-910/": [
+"019a8a0df22b",
+"2026-12-31"
+],
+"vlaky/r-911/": [
+"8064cc215e76",
+"2026-12-31"
+],
+"vlaky/r-912/": [
+"053caf7cff67",
+"2026-12-31"
+],
+"vlaky/r-913/": [
+"c132e2b4bc98",
+"2026-12-31"
+],
+"vlaky/r-914/": [
+"1945666c82c3",
+"2026-12-31"
+],
+"vlaky/r-915/": [
+"72afe61bcb0b",
+"2026-12-31"
+],
+"vlaky/r-916/": [
+"cd60523bc959",
+"2026-12-31"
+],
+"vlaky/r-917/": [
+"b373a3fc836b",
+"2026-12-31"
+],
+"vlaky/r-918/": [
+"a76a54957952",
+"2026-12-31"
+],
+"vlaky/r-919/": [
+"3fb5ef703996",
+"2026-12-31"
+],
+"vlaky/r-920/": [
+"794def4fa6ea",
+"2026-12-31"
+],
+"vlaky/r-921/": [
+"972f991103f2",
+"2026-12-31"
+],
+"vlaky/r-922/": [
+"dbd095213f52",
+"2026-12-31"
+],
+"vlaky/r-923/": [
+"a9136097aff3",
+"2026-12-31"
+],
+"vlaky/r-924/": [
+"060b75fbfc8a",
+"2026-12-31"
+],
+"vlaky/r-925/": [
+"e0d947dc1e6a",
+"2026-12-31"
+],
+"vlaky/r-926/": [
+"8e1c13e0f92a",
+"2026-12-31"
+],
+"vlaky/r-927/": [
+"9b72dd757d2f",
+"2026-12-31"
+],
+"vlaky/r-930/": [
+"e1754f6b69d9",
+"2026-12-31"
+],
+"vlaky/r-931/": [
+"93dc3928fed8",
+"2026-12-31"
+],
+"vlaky/r-932/": [
+"9309ec155569",
+"2026-12-31"
+],
+"vlaky/r-933/": [
+"fe888fa70abf",
+"2026-12-31"
+],
+"vlaky/r-934/": [
+"907211b9489d",
+"2026-12-31"
+],
+"vlaky/r-935/": [
+"028ad71c48f5",
+"2026-12-31"
+],
+"vlaky/r-936/": [
+"b671600c2259",
+"2026-12-31"
+],
+"vlaky/r-937/": [
+"00cc18e83d2b",
+"2026-12-31"
+],
+"vlaky/r-938/": [
+"5a648ee65ca6",
+"2026-12-31"
+],
+"vlaky/r-939/": [
+"ae724083f228",
+"2026-12-31"
+],
+"vlaky/r-940/": [
+"dd5bbd8c3196",
+"2026-12-31"
+],
+"vlaky/r-941/": [
+"d13b1d142aa9",
+"2026-12-31"
+],
+"vlaky/r-942/": [
+"082a7f3543c4",
+"2026-12-31"
+],
+"vlaky/r-943/": [
+"5f118cb3cba4",
+"2026-12-31"
+],
+"vlaky/r-944/": [
+"acdeef54a349",
+"2026-12-31"
+],
+"vlaky/r-945/": [
+"3f7195f5ae07",
+"2026-12-31"
+],
+"vlaky/r-946/": [
+"b2b72de0ee27",
+"2026-12-31"
+],
+"vlaky/r-947/": [
+"73dc592c4125",
+"2026-12-31"
+],
+"vlaky/r-960/": [
+"1ca95c1e4bfe",
+"2026-12-31"
+],
+"vlaky/r-961/": [
+"168b289f005f",
+"2026-12-31"
+],
+"vlaky/r-962/": [
+"905f974aebea",
+"2026-12-31"
+],
+"vlaky/r-963/": [
+"17f1b1bd4d65",
+"2026-12-31"
+],
+"vlaky/r-964/": [
+"2cfb15554014",
+"2026-12-31"
+],
+"vlaky/r-965/": [
+"6861b508f9f0",
+"2026-12-31"
+],
+"vlaky/rj-1003/": [
+"10b188691123",
+"2026-12-31"
+],
+"vlaky/rj-1008/": [
+"9faef669c196",
+"2026-12-31"
+],
+"vlaky/rj-1011/": [
+"56d36cf9b73e",
+"2026-12-31"
+],
+"vlaky/rj-1012/": [
+"44f08e9756e5",
+"2026-12-31"
+],
+"vlaky/rj-1020/": [
+"de887548e3e1",
+"2026-12-31"
+],
+"vlaky/rj-1021/": [
+"b847eb5583b7",
+"2026-12-31"
+],
+"vlaky/rj-1041/": [
+"18e2f3f1405e",
+"2026-12-31"
+],
+"vlaky/rj-1043/": [
+"9b6eac89a644",
+"2026-12-31"
+],
+"vlaky/rj-1044/": [
+"26e67f238bd6",
+"2026-12-31"
+],
+"vlaky/rj-1045/": [
+"6833326b00bd",
+"2026-12-31"
+],
+"vlaky/rj-1046/": [
+"5ed51d787a36",
+"2026-12-31"
+],
+"vlaky/rj-1047/": [
+"b61c507ab8fd",
+"2026-12-31"
+],
+"vlaky/rj-1048/": [
+"0ec3cc3738da",
+"2026-12-31"
+],
+"vlaky/rj-1052/": [
+"2a1ac7bcbeb8",
+"2026-12-31"
+],
+"vlaky/rj-1222/": [
+"bf6efd7ba4c2",
+"2026-12-31"
+],
+"vlaky/rj-1223/": [
+"6398be3fcc0a",
+"2026-12-31"
+],
+"vlaky/rj-174/": [
+"f9bb44015ed2",
+"2026-12-31"
+],
+"vlaky/rj-175/": [
+"1d7e5864f5cc",
+"2026-12-31"
+],
+"vlaky/rj-270/": [
+"5d23dfb2f44e",
+"2026-12-31"
+],
+"vlaky/rj-271/": [
+"67e90b32a061",
+"2026-12-31"
+],
+"vlaky/rj-272/": [
+"ed6b56093446",
+"2026-12-31"
+],
+"vlaky/rj-273/": [
+"55fbc717cf4b",
+"2026-12-31"
+],
+"vlaky/rj-274/": [
+"6f46d0b5ca78",
+"2026-12-31"
+],
+"vlaky/rj-275/": [
+"9f0fe0b18f6e",
+"2026-12-31"
+],
+"vlaky/rj-276/": [
+"6c248718418e",
+"2026-12-31"
+],
+"vlaky/rj-277/": [
+"3b0881e859c6",
+"2026-12-31"
+],
+"vlaky/rjx-13162/": [
+"67342ff8fc4a",
+"2026-12-31"
+],
+"vlaky/rjx-160/": [
+"cd784748be97",
+"2026-12-31"
+],
+"vlaky/rjx-167/": [
+"f4951bb64987",
+"2026-12-31"
+],
+"vlaky/rjx-168/": [
+"306bf2e7b36c",
+"2026-12-31"
+],
+"vlaky/rjx-765/": [
+"980e2c152f6f",
+"2026-12-31"
+],
+"vlaky/sc-240/": [
+"0f63d291b103",
+"2026-12-31"
+],
+"vlaky/sc-241/": [
+"086d6815d558",
 "2026-12-31"
 ],
 "zilina-rajec": [

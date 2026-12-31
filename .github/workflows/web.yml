@@ -42,8 +42,8 @@ jobs:
           python3 -m venv /tmp/v
           /tmp/v/bin/pip -q install pdfplumber
           /tmp/v/bin/python plan.py
-      - name: Zloz stranky o vylukach
-        run: python3 stranky.py
+      - name: Zloz stranky o vylukach, stanice a vlaky
+        run: python3 stranky.py && python3 tabule.py
       - name: Uloz zmenu
         continue-on-error: true
         run: |

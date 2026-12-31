@@ -41,15 +41,16 @@ class Sluzba:
         return {'name': ST.get(i, [0, i])[1], 'stopId': 'sk-zsr_' + i, 'arrival': iso(z + D.timedelta(minutes=a[q]) + m), 'scheduledArrival': iso(z + D.timedelta(minutes=a[q])),
                 'departure': iso(z + D.timedelta(minutes=d[q]) + m), 'scheduledDeparture': iso(z + D.timedelta(minutes=d[q])), 'cancelled': False}
     def stoptimes(s, q):
-        i = P['st'].index(q['stopId'].replace('sk-zsr_', '')); od = D.datetime.fromisoformat(q['time'].replace('Z', '+00:00')); v = []
+        i = P['st'].index(q['stopId'].replace('sk-zsr_', '')); od = D.datetime.fromisoformat(q['time'].replace('Z', '+00:00')); v = []; pr = q.get('arriveBy') == 'true'; k0 = 'arrival' if pr else 'departure'
+        if pr and q.get('direction') != 'LATER': return {'stopTimes': []}
         for k in range(-1, 3):
             den = od.astimezone(TZ).date() + D.timedelta(days=k)
             for j in s.vlaky(den):
                 vz = P['vz'][j[0]]
-                if i not in vz[:-1]: continue
+                if i not in (vz[1:] if pr else vz[:-1]): continue
                 n = j[4]; m = s.meska.get(n, 0); p = s.zast(j, den, vz.index(i), m)
-                if p['departure'] >= iso(od): v.append({'place': {**p, 'cancelled': n in s.zrusene}, 'mode': 'REGIONAL_RAIL', 'realTime': n in s.meska or n in s.zrusene, 'tripId': s.tid(j, den), 'displayName': n, 'cancelled': n in s.zrusene, 'tripCancelled': n in s.zrusene})
-        v.sort(key=lambda x: x['place']['departure']); return {'stopTimes': v[:int(q['n'])]}
+                if p[k0] >= iso(od): v.append({'place': {**p, 'cancelled': n in s.zrusene}, 'mode': 'REGIONAL_RAIL', 'realTime': n in s.meska or n in s.zrusene, 'tripId': s.tid(j, den), 'displayName': n, 'cancelled': n in s.zrusene, 'tripCancelled': n in s.zrusene, 'tripFrom': {'stopId': 'sk-zsr_' + P['st'][vz[0]]}, 'tripTo': {'stopId': 'sk-zsr_' + P['st'][vz[-1]]}})
+        v.sort(key=lambda x: x['place'][k0]); return {'stopTimes': v[:int(q['n'])]}
     def trip(s, q):
         d, _, t = q['tripId'].split('_', 2); den = D.date(int(d[:4]), int(d[4:6]), int(d[6:])); t = t.replace('sk-zsr_', '')
         for j in s.vlaky(den):

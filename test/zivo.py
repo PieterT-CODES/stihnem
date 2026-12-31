@@ -16,4 +16,15 @@ with sync_playwright() as p:
         try: g.wait_for_function("!document.querySelector('#sposob').textContent.includes('asi')", timeout=30000)
         except Exception: pass
         print(f'{kde} -> {kam}: spojenia {a:.2f} s, meskania {m:.1f} s, cesta {time.time() - t:.1f} s'); print('  ', g.inner_text('#vysledky').replace('\n\n', '\n').replace('\n', ' | ')[:900])
+    # stranky stanic, vlakov a meskani
+    def otvor(cesta):
+        c = b.new_context(viewport={'width': 390, 'height': 844}, service_workers='block', locale='sk-SK', timezone_id='Europe/Bratislava', user_agent='Mozilla/5.0 (Linux; Android 14) Chrome/140 Mobile Stihnem-test (+https://github.com/PieterT-CODES/stihnem)')
+        g = c.new_page(); g.on('pageerror', lambda e: print('JS', e)); g.on('response', lambda r: 'transitous' in r.url and r.status != 200 and print('   ', r.status, r.url.split('/v5/')[1][:150])); t = time.time(); g.goto('http://localhost:8125/' + cesta)
+        g.wait_for_function("(document.querySelector('#aktual')||{}).textContent?.match(/^(Aktual|Me|Bez|Prive|Živé)/)", timeout=30000); print(f'== {cesta} {time.time() - t:.1f} s'); return g
+    vlaky = []
+    for u in ('stanice/bratislava-hlavna-stanica/', 'stanice/trnava/', 'stanice/zilina/', 'stanice/kosice/#prichody', 'stanice/zvolen-osobna-stanica/', 'stanice/kuty/', 'stanice/nitra/'):
+        g = otvor(u); d = 'prichody' if '#' in u else 'odchody'; print('  ', g.inner_text('#aktual'), '|', ' | '.join(x.replace('\n', ' ') for x in g.locator(f'#{d}>li:visible').all_inner_texts())); vlaky += [a.get_attribute('href').split('/')[-2] for a in g.locator(f'#{d}>li:visible a').all()[:2]]
+    for v in dict.fromkeys(vlaky):
+        g = otvor(f'vlaky/{v}/'); print('  ', g.inner_text('#stav').replace('\n', ' '), '|', ' / '.join(x.replace('\n', ' ') for x in g.locator('ol.trasa:visible li:visible').all_inner_texts()[:7]))
+    g = otvor('meskania/'); print('  ', g.inner_text('#meskaju').replace('\n', ' '))
     b.close()

@@ -22,7 +22,8 @@ Zľava: zadáš cieľ, vidíš cestu na stanicu aj najbližšie vlaky, mapu si m
 - Zobrazí priame vlaky aj prestupy, čas čakania a meškanie, ak je známe. Keď vlak mešká a nestihne prípoj, nájde iný.
 - Pri výluke povie, že namiesto vlaku ide náhradný autobus, a kde stojí.
 - Označí spojenia, pri ktorých by si sa vracal späť.
-- Na webe má [stránky o výlukách](https://pietert-codes.github.io/stihnem/vyluky/) podľa trate: čo platí dnes, čo sa chystá a kde stojí autobus.
+- Na webe má [odchody a príchody](https://pietert-codes.github.io/stihnem/stanice/) každej slovenskej stanice, [polohu a meškanie](https://pietert-codes.github.io/stihnem/vlaky/) každého vlaku a [práve meškajúce vlaky](https://pietert-codes.github.io/stihnem/meskania/).
+- Na webe má aj [stránky o výlukách](https://pietert-codes.github.io/stihnem/vyluky/) podľa trate: čo platí dnes, čo sa chystá a kde stojí autobus.
 - Funguje na mobile aj počítači, v prehliadači aj nainštalovaná.
 
 Hľadá iba vlaky na Slovensku a ich pokračovanie do zahraničia, bez autobusov a MHD. Internet treba na meškania, mapu a presný čas cesty na stanicu.
@@ -61,14 +62,15 @@ Web aj Android appka vznikajú z tých istých súborov v priečinku `web`.
 | Obnoviť plán výluk (treba `pdfplumber`) | `python3 plan.py` |
 | Obnoviť bežnú premávku tratí | `python3 doprava.py cesta/zsr.zip` |
 | Zložiť stránky o výlukách | `python3 stranky.py` |
+| Zložiť stránky staníc, vlakov a meškaní | `python3 tabule.py` |
 | Vygenerovať písmo mapy | `python3 pismo_mapy.py` |
-| Spustiť skúšky | `python3 stranka.py out/assets`, potom `test/telefon.py`, `test/test.py`, `test/nahradne.py`, `test/web.py`, `test/stranky.py` |
+| Spustiť skúšky | `python3 stranka.py out/assets`, potom `test/telefon.py`, `test/test.py`, `test/nahradne.py`, `test/web.py`, `test/stranky.py`, `test/tabule.py` |
 | Porovnať spojenia so službou Transitous | `node test/porovnaj.mjs 60 7` |
 | Nové obrázky do README | `python3 test/ukazka.py` |
 
 Spojenia počíta `web/spojenia.js` z údajov `web/poriadok.js`. Odkaz `?kam=5613206&od=5613676` otvorí appku rovno s výsledkami, čísla sú kódy staníc z `web/stanice.js`.
 
-Priečinok `docs` zverejňuje GitHub Pages cez `.github/workflows/web.yml`. Na zostavenie Android appky treba vlastný podpisový kľúč `kluc.jks` a jeho heslo v súbore `heslo.txt`. Do repozitára nepatria. Zastávky náhradných autobusov, ktoré nie sú pri stanici, majú polohu v `zastavky.json`. Výluky, ktoré v zozname ZSSK nie sú, sa píšu ručne do `vyluky_ine.json`. Trate, ktoré majú vlastnú stránku, sú v `stranky/trate.json`, adresa webu v `domena.txt`. Stránky sa skladajú pri každom zverejnení, do repozitára sa neukladajú.
+Priečinok `docs` zverejňuje GitHub Pages cez `.github/workflows/web.yml`. Na zostavenie Android appky treba vlastný podpisový kľúč `kluc.jks` a jeho heslo v súbore `heslo.txt`. Do repozitára nepatria. Zastávky náhradných autobusov, ktoré nie sú pri stanici, majú polohu v `zastavky.json`. Výluky, ktoré v zozname ZSSK nie sú, sa píšu ručne do `vyluky_ine.json`. Trate, ktoré majú vlastnú stránku, sú v `stranky/trate.json`, adresa webu v `domena.txt`. Stránky o výlukách, staniciach a vlakoch sa skladajú pri každom zverejnení, do repozitára sa neukladajú. Živé údaje na ne dopĺňa `stranky/web/zive.js`.
 
 ## Chyby a nápady
 

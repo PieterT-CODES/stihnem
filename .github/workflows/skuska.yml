@@ -3,7 +3,7 @@ name: Skuska
 on:
   push:
     branches: [vyluky]
-    paths: [web/**, test/zive.mjs, test/zivo.py, .github/workflows/skuska.yml]
+    paths: [web/**, stranky/web/**, tabule.py, test/zive.mjs, test/zivo.py, .github/workflows/skuska.yml]
   workflow_dispatch:
 permissions:
   contents: read

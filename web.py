@@ -12,8 +12,8 @@ r('<title>Stihnem</title>','''<title>Stihnem: najbližší vlak, ktorý ešte ch
 <meta name="theme-color" content="#D3D5D1"><link rel="manifest" href="manifest.webmanifest"><link rel="icon" href="ikona-192.png"><link rel="apple-touch-icon" href="ikona-180.png"><meta name="apple-mobile-web-app-title" content="Stihnem">
 <meta property="og:title" content="Stihnem"><meta property="og:description" content="Najbližší vlak, ktorý ešte chytíš."><meta property="og:url" content="WEB"><meta property="og:image" content="WEBikona-512.png">
 <link rel="canonical" href="WEB"><script type="application/ld+json">{"@context":"https://schema.org","@type":"WebSite","name":"Stihnem","url":"WEB","inLanguage":"sk"}</script>'''.replace('WEB',open('domena.txt').read().strip()))
-r('<button class="odkaz" id="stiahnut" hidden>Stiahnuť appku</button>','<div class="spodok"><a class="odkaz" href="vyluky/">Výluky vlakov</a><button class="odkaz" id="stiahnut" hidden>Stiahnuť appku</button></div>')
-r('#stiahnut{margin:auto auto 0}','.spodok{display:flex;justify-content:center;gap:24px;margin-top:auto}.spodok a{display:inline-flex;align-items:center}')
+r('<button class="odkaz" id="stiahnut" hidden>Stiahnuť appku</button>','<div class="spodok"><a class="odkaz" href="stanice/">Odchody</a><a class="odkaz" href="meskania/">Meškania</a><a class="odkaz" href="vyluky/">Výluky</a><button class="odkaz" id="stiahnut" hidden>Stiahnuť appku</button></div>')
+r('#stiahnut{margin:auto auto 0}','.spodok{display:flex;flex-wrap:wrap;justify-content:center;gap:0 14px;margin-top:auto}.spodok a{display:inline-flex;align-items:center}')
 r('<script src="stanice.js"></script>','<script src="adresa.js"></script>\n<script src="stanice.js"></script>')
 r('<script src="maplibre-gl.js"></script>','<script src="maplibre-gl.js"></script>\n<script src="most-web.js"></script>')
 r('<script src="appka.js"></script>','<script src="appka.js"></script>\n<script src="qrcode.js"></script>\n<script src="web.js"></script>')
@@ -30,4 +30,4 @@ v='stihnem-'+hashlib.sha256(b''.join(open(f'{D}/{f}','rb').read() for f in z if 
 open(D+'/sw.js','w').write(open('web/sw.js').read().replace('/*VERZIA*/',v).replace('/*SUBORY*/',','.join(json.dumps(x) for x in z)))
 print('docs',v,len(z),'suborov')
 k=open('indexnow.txt').read().strip();open(f'{D}/{k}.txt','w').write(k) # verejny kluc pre IndexNow, subor dokazuje, ze web je nas
-subprocess.run([sys.executable,'stranky.py'],check=True) # az po zozname suborov, stranky sa do offline appky neukladaju
+for x in('stranky.py','tabule.py'):subprocess.run([sys.executable,x],check=True) # az po zozname suborov, stranky sa do offline appky neukladaju

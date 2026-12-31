@@ -65,10 +65,10 @@ function vyber(k,c,od){const b=por?.get(c);if(b==null)return null;
     if(r&&r.e.a<=h*60)return{id:r.id,min:r.min,spojenie:cestaZ(s,r.e)}}
   return null}
 
-/* vlaky, ktore zo stanice odchadzaju medzi dvoma casmi */
-function odchody(z,od,po){const a=por?.get(z),v=[];if(a==null)return v;const i0=Math.floor((od+posun(od)-zac)/DEN)-1;
+/* vlaky, ktore zo stanice odchadzaju (alebo do nej prichadzaju) medzi dvoma casmi; smer je ciel alebo vychodisko, vedla susedna zastavka */
+function odchody(z,od,po,prichody){const a=por?.get(z),v=[];if(a==null)return v;const i0=Math.floor((od+posun(od)-zac)/DEN)-1;
   for(let i=Math.max(0,i0);i<=i0+1+Math.ceil((po-od)/DEN)&&i<P.dni;i++){const b=den(i),d=new Date(zac+i*DEN).toISOString().slice(0,10).replace(/-/g,"");
-    for(const x of P.ja){if(!(kal[x[2]][i>>3]>>(i&7)&1))continue;const st=P.vz[x[0]],q=st.indexOf(a);if(q<0||q==st.length-1)continue;const t=b+(x[3]+beh[x[1]].d[q])*6e4;if(t>=od&&t<=po)v.push({t,vlak:x[4],smer:P.st[st[st.length-1]],tripId:idVlaku(d,x)})}}
+    for(const x of P.ja){if(!(kal[x[2]][i>>3]>>(i&7)&1))continue;const st=P.vz[x[0]],q=st.indexOf(a),kon=st.length-1;if(q<0||q==(prichody?0:kon))continue;const t=b+(x[3]+beh[x[1]][prichody?"a":"d"][q])*6e4;if(t>=od&&t<=po)v.push({t,vlak:x[4],smer:P.st[st[prichody?0:kon]],vedla:P.st[st[q+(prichody?-1:1)]],tripId:idVlaku(d,x)})}}
   return v.sort((x,y)=>x.t-y.t)}
 
 /* Skutocne casy vlakov: m = Map(tripId -> {zive, zrusene, posun v ms} alebo {zive, zrusene, zast: Map(stopId -> zastavka zo sluzby)}).
