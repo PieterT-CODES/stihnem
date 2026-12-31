@@ -6,9 +6,11 @@ Napíšeš, kam ideš. Appka zistí, kde si, nájde najbližšiu stanicu, spoč�
 
 **[Otvoriť appku](https://pietert-codes.github.io/stihnem/)**
 
-![Štyri obrazovky appky: zadanie cieľa, návrhy staníc, priame vlaky z Trnavy do Košíc a vlaky s prestupom do Banskej Bystrice](https://raw.githubusercontent.com/PieterT-CODES/stihnem/main/obrazky/ukazka.png)
+![Štyri obrazovky appky: zadanie cieľa, vlaky z Trnavy do Košíc s mapou cesty na stanicu, zväčšená mapa a vlaky s prestupom do Banskej Bystrice](obrazky/ukazka.png)
 
-Zľava: zadáš cieľ, vyberieš stanicu, vidíš priame vlaky a pri prestupe aj čas čakania. Tmavý je prvý vlak, ktorý ešte stihneš.
+Zľava: zadáš cieľ, vidíš cestu na stanicu aj najbližšie vlaky, mapu si môžeš zväčšiť a pri prestupe poznáš čas čakania. Tmavý je prvý vlak, ktorý ešte stihneš.
+
+![Appka na počítači: vľavo mapa cesty na stanicu, vpravo najbližšie vlaky](obrazky/pocitac.png)
 
 ## Čo vie
 
@@ -49,6 +51,7 @@ Web aj Android appka vznikajú z tých istých súborov v priečinku `web`.
 | Obnoviť zoznam staníc | `python3 stanice.py cesta/zsr.zip` |
 | Vygenerovať písmo mapy | `python3 pismo_mapy.py` |
 | Spustiť skúšky | `python3 test/test.py` |
+| Nové obrázky do README | `python3 test/ukazka.py` |
 
 Priečinok `docs` zverejňuje GitHub Pages cez `.github/workflows/web.yml`. Na zostavenie Android appky treba vlastný podpisový kľúč `kluc.jks` a jeho heslo v súbore `heslo.txt`. Do repozitára nepatria.
 

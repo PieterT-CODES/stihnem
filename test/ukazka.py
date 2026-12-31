@@ -9,7 +9,7 @@ os.makedirs('obrazky',exist_ok=True);AN='Mozilla/5.0 (Linux; Android 14; Pixel 8
 with sync_playwright() as p:
     b=p.chromium.launch(channel='chrome',args=['--no-sandbox','--use-gl=angle','--use-angle=swiftshader','--enable-unsafe-swiftshader','--ignore-gpu-blocklist'])
     def nova(w,h,ua=None):
-        c=b.new_context(viewport={'width':w,'height':h},device_scale_factor=2,service_workers='block',timezone_id='Europe/Bratislava',locale='sk-SK',geolocation={'latitude':48.3775,'longitude':17.5872},permissions=['geolocation'],**({'user_agent':ua} if ua else {}))
+        c=b.new_context(viewport={'width':w,'height':h},device_scale_factor=2,service_workers='block',timezone_id='Europe/Bratislava',locale='sk-SK',geolocation={'latitude':48.3802,'longitude':17.5946},permissions=['geolocation'],**({'user_agent':ua} if ua else {}))
         g=c.new_page();g.on('console',lambda m:m.type=='error' and print('konzola',m.text[:200]));g.on('pageerror',lambda e:print('JS',e));g.on('requestfailed',lambda r:print('zlyhalo',r.url[:120]));g.goto('http://localhost:8124/');g.wait_for_timeout(900);return g
     def hl(g,t):
         g.fill('#kam',t);g.press('#kam','Enter');g.wait_for_selector('.spoj',timeout=30000);g.wait_for_selector('#cesta:not([hidden])',timeout=30000);g.wait_for_timeout(9000);g.mouse.move(1,1);print(t,'|',g.inner_text('#vysledky')[:400].replace('\n',' '),'| mapa',g.is_visible('#ramik'))
