@@ -1,0 +1,14 @@
+/* ---- uvod webu; appka je na tej istej stranke pod #appka ---- */
+html.appka #web,html:not(.appka) :is(#domov,#vysledky){display:none!important}.sama .uvodna{display:none!important}
+#web{width:100%;max-width:640px;margin:0 auto;padding:max(16px,env(safe-area-inset-top)) clamp(20px,6%,40px) max(36px,env(safe-area-inset-bottom))}
+#web main{display:flex;flex-direction:column;gap:48px;margin:34px 0 52px}#web section{display:flex;flex-direction:column;gap:15px;min-width:0;scroll-margin-top:20px}
+.w-prvy>div{display:flex;flex-direction:column;gap:18px}.w-prvy h1{font-size:36px;line-height:1.08}.w-prvy p{font-size:18px;text-align:center;text-wrap:pretty}.w-prvy .tlmene{font-size:16px;margin-top:-4px}.w-prvy .tlacidlo{gap:12px;min-height:66px;font-size:21px}
+.tlacidlo>svg,.w-karty svg{flex:none;width:28px;height:28px;fill:none;stroke:currentColor;stroke-width:2.2;stroke-linecap:round;stroke-linejoin:round}
+.w-karty{display:grid;gap:12px}.w-karty .karta{flex-direction:row;align-items:center;gap:18px;padding:16px 24px}.w-karty strong{display:block;font:600 21px/1.25 var(--nadpis)}.w-karty span{font-size:16px;line-height:1.4}
+#web .stitky a{display:inline-flex;align-items:center;text-decoration:none}#web .navod{margin:0;padding:0}#web .navod li{min-height:84px}
+.w-ako{align-items:center;gap:30px!important}.w-telefon{display:flex;flex-direction:column;gap:15px;margin-top:26px;scroll-margin-top:20px}.w-ako>div{width:100%;display:flex;flex-direction:column;gap:18px}.w-ako img{display:block;width:min(270px,78%);height:auto;border:7px solid var(--ink);border-radius:30px}
+#web footer{display:flex;flex-direction:column;gap:10px;font-size:16px;color:var(--mut)}#web footer a{color:inherit}
+@media(min-width:560px){.w-karty{grid-template-columns:1fr 1fr}.w-karty .karta{align-items:flex-start}}
+@media(min-width:960px){#web{max-width:1054px}#web main{gap:72px;margin:64px 0 72px}#web h2{font-size:28px}
+.w-prvy h1{font-size:58px}.w-prvy>div{max-width:720px;margin:0 auto;gap:22px}.w-prvy p{font-size:21px}.w-prvy .tlmene{font-size:17px}.w-prvy .tlacidlo{width:380px;margin:4px auto 0}
+.w-ako{flex-direction:row!important;justify-content:space-between;gap:64px!important}.w-ako>div{flex:1;max-width:520px}.w-ako img{width:290px}.w-telefon .tlacidlo{width:280px}#web footer{max-width:640px}}

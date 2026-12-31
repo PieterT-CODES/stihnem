@@ -25,7 +25,7 @@ with sync_playwright() as p:
     b = p.chromium.launch(executable_path='/usr/bin/google-chrome', args=['--no-sandbox', '--use-gl=angle', '--use-angle=swiftshader', '--enable-unsafe-swiftshader', '--ignore-gpu-blocklist'])
     def nova(sl, poloha=TT, url=W, kedy=KEDY, sirka=390, subory=None, vyska=844, pred='', ticho=False, **k):
         c = b.new_context(viewport={'width': sirka, 'height': vyska}, device_scale_factor=2, service_workers='block', locale='sk-SK', timezone_id='America/New_York', geolocation={'latitude': poloha[0], 'longitude': poloha[1]} if poloha else None, permissions=['geolocation'] if poloha else [], **k)
-        c.clock.install(time=kedy); web(c, sl, subory); pred and c.add_init_script(pred); g = c.new_page(); g.on('pageerror', lambda e: ticho or ok(False, 'JS ' + str(e))); g.goto(url); g.wait_for_timeout(700); return g
+        c.clock.install(time=kedy); web(c, sl, subory); pred and c.add_init_script(pred); g = c.new_page(); g.on('pageerror', lambda e: ticho or ok(False, 'JS ' + str(e))); g.goto(url + ('' if '?' in url or '#' in url else '#appka')); g.wait_for_timeout(700); return g
     def hl(g, kam, cakaj=1300):
         g.fill('#kam', kam); g.press('#kam', 'Enter'); g.wait_for_timeout(cakaj)
     pret = lambda g: g.evaluate('document.documentElement.scrollWidth<=innerWidth')

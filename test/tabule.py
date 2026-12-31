@@ -33,7 +33,7 @@ for den in ('2026-12-31', '2027-01-17', '2027-03-28', '2027-07-05', '2027-10-31'
                         ('mapa stranok', ('content="noindex"' in h) == (f'{Z.WEB}{a}<' in mapa))):
             if zle: chybne[co] += 1; chybne[co] < 4 and print('   ', co, a, zle if isinstance(zle, bool) else zle[0], '|', po if co == 'popis' else ti)
         if random.random() < .06:
-            for u in re.findall(r'href="((?!https?:|#)[^"?]*)', h):
+            for u in re.findall(r'href="((?!https?:|#)[^"?#]*)', h):
                 c = os.path.normpath(os.path.join(os.path.dirname(f), u)); c = os.path.join(c, 'index.html') if u.endswith('/') else c
                 if not os.path.exists(c) and not os.path.exists('docs/' + os.path.relpath(c, von)): chybne['odkaz'] += 1; print('    zly odkaz', a, u)
     ok(not chybne and len(str_) > 900, f'{den}: {len(str_)} stránok, chyby {dict(chybne)}'); ok(max(tituly.values()) == 1, f'{den}: titulky sú jedinečné {[k for k, v in tituly.items() if v > 1][:3]}')

@@ -4,6 +4,9 @@ const $=i=>document.getElementById(i),v=$("vysledky"),okno=$("okno");
 new MutationObserver(()=>{if(!v.hidden){if(!history.state?.v)history.pushState({v:1},"")}else if(history.state?.v)history.back()}).observe(v,{attributes:true,attributeFilter:["hidden"]});
 addEventListener("popstate",()=>{if(v.hidden)return;window.spat();if(!v.hidden)history.pushState({v:1},"")});
 if(history.state?.v)history.replaceState(null,"");
+/* uvod webu a appka su na jednej stranke, prepina ich #appka */
+addEventListener("popstate",()=>{const bola=document.documentElement.classList.contains("appka");prepni();if(!bola&&document.documentElement.classList.contains("appka")){scrollTo(0,0);window.zaostri?.()}});
+document.addEventListener("click",e=>{if(!e.target.closest('a[href="#appka"]')||e.ctrlKey||e.metaKey||e.shiftKey)return;e.preventDefault();history.pushState(null,"","#appka");prepni();scrollTo(0,0);window.zaostri?.()});
 const nainstalovana=()=>matchMedia("(display-mode: standalone)").matches||navigator.standalone===true;
 const ios=/iPhone|iPad|iPod/.test(navigator.userAgent)||navigator.platform=="MacIntel"&&navigator.maxTouchPoints>1,android=/Android/.test(navigator.userAgent);
 let vyzva=null;addEventListener("beforeinstallprompt",e=>{e.preventDefault();vyzva=e});

@@ -1,8 +1,7 @@
 
 /* ---- stranky o vylukach ---- */
 .web{display:grid;gap:44px;width:100%;max-width:640px;margin:0 auto;padding:max(16px,env(safe-area-inset-top)) clamp(20px,6%,40px) max(36px,env(safe-area-inset-bottom))}
-.web>header{display:flex;align-items:center;justify-content:space-between;gap:15px;margin-bottom:-18px}.web>header a{display:inline-flex;align-items:center;min-height:44px}
-.znacka{gap:10px;font:600 20px var(--nadpis);text-decoration:none}.znacka img{border-radius:8px}
+.web>header{margin-bottom:-18px}
 main{display:flex;flex-direction:column;gap:44px;min-width:0}
 section,.trate{display:flex;flex-direction:column;gap:12px;min-width:0}section>h2,.trate>h2{margin-bottom:3px}section>h3{margin-top:9px}
 .web ul,.web ol{margin:0;padding:0;list-style:none}.web ul:not(.zoznam){display:flex;flex-direction:column;gap:10px}

@@ -251,7 +251,7 @@ def stranka_stanice(i, dnes, odch, prich, prac, sobota, okolie, meta, trate):
     st = KOD[i]
     graf = [{'@type': 'TrainStation', 'name': n, 'url': f'{WEB}stanice/{STANICE[i]}/', 'geo': {'@type': 'GeoCoordinates', 'latitude': st[2], 'longitude': st[3]}, 'address': {'@type': 'PostalAddress', 'addressCountry': 'SK'}}]
     hlava = SPOJ + ('' if ciele else '\n<meta name="robots" content="noindex">')  # bezne sem nic nejde
-    return Z.obal(f'stanice/{STANICE[i]}/', titul, popis[:160], '\n'.join(c), '../../', meta, [('Stihnem', ''), ('Odchody vlakov', 'stanice/'), (n, f'stanice/{STANICE[i]}/')], ('stanice/', 'Všetky stanice'), PATA, 'stanice/zive.js', graf, hlava)
+    return Z.obal(f'stanice/{STANICE[i]}/', titul, popis[:160], '\n'.join(c), '../../', meta, [('Stihnem', ''), ('Odchody vlakov', 'stanice/'), (n, f'stanice/{STANICE[i]}/')], PATA, 'stanice/zive.js', graf, hlava)
 
 
 def najblizsie(i, kolko=8):
@@ -309,7 +309,7 @@ def stranka_vlaku(n, v, dnes, dni, rovnake, meta):
     zv = lambda s: {'@type': 'TrainStation', 'name': MENO[s]}
     graf = [{'@type': 'TrainTrip', 'trainNumber': n, **({'trainName': j.meno} if j.meno else {}), 'departureStation': zv(z), 'arrivalStation': zv(k), 'departureTime': miestny(o).isoformat(), 'arrivalTime': miestny(o + j.a[-1]).isoformat(), 'provider': {'@type': 'Organization', 'name': j.dop}}]
     hlava = SPOJ + ('' if j.druh.upper() in DIALKOVE else '\n<meta name="robots" content="noindex">')
-    return Z.obal(f'vlaky/{j.adresa}/', titul, popis[:160], '\n'.join(c), '../../', meta, [('Stihnem', ''), ('Kde je vlak', 'vlaky/'), (cely, f'vlaky/{j.adresa}/')], ('vlaky/', 'Všetky vlaky'), PATA, 'stanice/zive.js', graf, hlava)
+    return Z.obal(f'vlaky/{j.adresa}/', titul, popis[:160], '\n'.join(c), '../../', meta, [('Stihnem', ''), ('Kde je vlak', 'vlaky/'), (cely, f'vlaky/{j.adresa}/')], PATA, 'stanice/zive.js', graf, hlava)
 
 
 # ---------- prehlady ----------

@@ -1,6 +1,7 @@
 # Stranky o vylukach do docs/vyluky z dat v stranky/ a web/. Spusta sa po web.py a kazdy den na GitHube.
 # Pouzitie: python3 stranky.py [2027-01-17]   (datum iba na skusky)
 import datetime as D, hashlib, heapq, html, json, os, re, shutil, sys, time
+from menu import menu
 from math import asin, cos, radians, sin, sqrt
 from vyluky import Stanice, nacitaj_stanice, slova
 
@@ -448,7 +449,7 @@ PATA = '''<p>Neoficiálna stránka appky Stihnem, nepatrí ZSSK ani ŽSR. Mimori
 <p>Zdroje: <a href="https://www.zssk.sk/vyluky/">výluky ZSSK</a>, overené {zssk}, <a href="https://zsr.sk/sluzby-verejnosti/pre-cestujucich/plan-vyluk">plán výluk ŽSR</a>, overený {zsr}{navyse}, cestovný poriadok ŽSR cez <a href="https://transitous.org/sources/">Transitous</a>.</p>'''
 
 
-def obal(adresa, titul, popis, obsah, hore, meta, omrvinky, vsetky=('vyluky/', 'Všetky výluky'), pata=None, skript='vyluky/stranka.js', graf=(), hlava=''):
+def obal(adresa, titul, popis, obsah, hore, meta, omrvinky, pata=None, skript='vyluky/stranka.js', graf=(), hlava=''):
     """adresa: 'vyluky/kuty-skalica/' ; hore: cesta ku korenu"""
     url, titul, popis = WEB + adresa, titul.replace(NB, ' '), popis.replace(NB, ' ')
     ld = {'@context': 'https://schema.org', '@graph': [
@@ -467,7 +468,7 @@ def obal(adresa, titul, popis, obsah, hore, meta, omrvinky, vsetky=('vyluky/', '
 <script type="application/ld+json">{json.dumps(ld, ensure_ascii=False, separators=(',', ':'))}</script>
 </head><body>
 <div class="web{" prehlad" if len(omrvinky) < 3 else ""}">
-<header><a class="znacka" href="{hore}"><img src="{hore}ikona-192.png" width="34" height="34" alt="">Stihnem</a>{'' if len(omrvinky) < 3 else f'<a href="{hore}{vsetky[0]}">{vsetky[1]}</a>'}</header>
+{menu(hore, adresa)}
 {obsah}
 <footer>
 {pata or PATA.format(zssk=meta['zssk'], zsr=meta['zsr'], navyse=meta.get('navyse', ''))}
@@ -662,7 +663,7 @@ def zloz(dnes, von=VON, cerstve=False):
     STARE = ov.date() if (d_(dnes) - ov.date()).days >= 2 else None
     # styl a skripty
     css = '\n'.join(l for l in open('styl/zrno.css', encoding='utf-8').read().split('\n') if not l.startswith('@import'))
-    css = open('styl/zrno-cisla.css', encoding='utf-8').read() + ''.join(f'@font-face{{font-family:"{t}";font-weight:{w};font-display:swap;src:url({f}.woff2) format("woff2")}}\n' for t, w, f in (('Hanken Grotesk', 500, 'HankenGrotesk_500Medium'), ('Hanken Grotesk', 600, 'HankenGrotesk_600SemiBold'), ('Zilla Slab', 600, 'ZillaSlab_600SemiBold'))) + css + open('stranky/web/stranka.css', encoding='utf-8').read()
+    css = open('styl/zrno-cisla.css', encoding='utf-8').read() + ''.join(f'@font-face{{font-family:"{t}";font-weight:{w};font-display:swap;src:url({f}.woff2) format("woff2")}}\n' for t, w, f in (('Hanken Grotesk', 500, 'HankenGrotesk_500Medium'), ('Hanken Grotesk', 600, 'HankenGrotesk_600SemiBold'), ('Zilla Slab', 600, 'ZillaSlab_600SemiBold'))) + css + open('stranky/web/menu.css', encoding='utf-8').read() + open('stranky/web/stranka.css', encoding='utf-8').read()
     skript = open('stranky/web/stranka.js', encoding='utf-8').read()
     zrno = open('styl/zrno.js', encoding='utf-8').read()
     meta['verzia'] = hashlib.sha256((css + skript + zrno).encode()).hexdigest()[:8]

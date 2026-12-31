@@ -2,7 +2,7 @@
 <html lang="sk"><head><meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <meta name="color-scheme" content="only light"><title>Stihnem: najbližší vlak, ktorý ešte chytíš</title>
-<meta name="description" content="Napíš, kam ideš. Appka zistí, kde si, vyberie stanicu, z ktorej budeš v cieli najskôr, a ukáže prvý vlak, ktorý stihneš. Funguje aj bez internetu.">
+<meta name="description" content="Napíš, kam ideš. Stihnem ukáže prvý vlak, ktorý ešte stihneš. Aj odchody zo staníc, meškania naživo, poloha vlaku a výluky na Slovensku.">
 <meta name="theme-color" content="#D3D5D1"><link rel="manifest" href="manifest.webmanifest"><link rel="icon" href="ikona-192.png"><link rel="apple-touch-icon" href="ikona-180.png"><meta name="apple-mobile-web-app-title" content="Stihnem">
 <meta property="og:title" content="Stihnem"><meta property="og:description" content="Najbližší vlak, ktorý ešte chytíš."><meta property="og:url" content="https://stihnem.sk/"><meta property="og:image" content="https://stihnem.sk/ikona-512.png">
 <link rel="canonical" href="https://stihnem.sk/"><script type="application/ld+json">{"@context":"https://schema.org","@type":"WebSite","name":"Stihnem","url":"https://stihnem.sk/","inLanguage":"sk"}</script>
@@ -114,8 +114,76 @@ dialog.zdola{text-align:left;max-height:88dvh;overflow:auto}dialog h2{text-align
 .kostra.vys{min-height:84px}
 @media(min-width:900px){#vysledky:not([hidden]){display:grid;grid-template-columns:minmax(0,1.15fr) minmax(0,1fr);grid-template-rows:auto auto auto auto 1fr;column-gap:34px;max-width:1080px;align-items:start;padding-inline:32px}#vysledky>.hlavicka,#vysledky>.stav,#vysledky>.popis{grid-column:1/-1}.hlavicka{margin-inline:0}#vysledky>.cesta{grid-column:1;grid-row:4/6;position:sticky;top:24px}#vysledky>.cesta.cela{position:fixed;top:0}#vysledky>#spoje{grid-column:2;grid-row:4}#vysledky>#paticka{grid-column:2;grid-row:5;margin-top:0}#vysledky>.cesta[hidden]~#spoje,#vysledky>.cesta[hidden]~#paticka{grid-column:1/-1;width:100%;max-width:460px;justify-self:center}.cesta:not(.cela) .ramik{height:min(56vh,480px)}dialog.zdola{margin:auto;border-radius:12px;padding-bottom:22px}#domov{padding-top:9vh}}
 .kroky{margin:0;padding-left:24px;display:flex;flex-direction:column;gap:8px}.qr{width:200px;height:200px;margin:0 auto;border-radius:7px;background:#F1F2EE;fill:var(--ink)}.adresa{overflow-wrap:anywhere;font-weight:600}
-.spodok{display:flex;flex-wrap:wrap;justify-content:center;gap:0 14px;margin-top:auto}.spodok a{display:inline-flex;align-items:center}
-</style></head><body>
+.spodok{display:flex;flex-wrap:wrap;justify-content:center;gap:0 14px;margin-top:auto}.spodok a{display:inline-flex;align-items:center}/* ---- hlavicka s ponukou, uvod aj stranky ---- */
+.hlava{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:12px 15px}.hlava a,.ponuka{display:inline-flex;align-items:center;min-height:44px}
+.znacka{gap:10px;font:600 20px var(--nadpis);text-decoration:none}.znacka img{border-radius:8px}
+.ponuka{gap:9px;padding:0 0 0 12px;font-weight:600}.ponuka svg{width:24px;height:24px;fill:none;stroke:currentColor;stroke-width:2.5;stroke-linecap:round}
+.hlava nav{display:flex;flex-direction:column;flex-basis:100%;padding:8px 20px 20px;border-radius:7px;background:var(--karta)}.hlava nav>a:not(.tlacidlo){min-height:50px;font-size:18px;text-decoration:none}.hlava nav>a[aria-current]{font-weight:600;text-decoration:underline;text-decoration-thickness:2px}.hlava nav>.tlacidlo{width:100%;min-height:54px;margin-top:8px;font-size:18px}
+.ponuka[aria-expanded=false]+nav{display:none}
+@media(min-width:960px){.ponuka{display:none}.hlava .ponuka+nav{display:flex;flex:none;flex-direction:row;align-items:center;gap:26px;padding:0;background:none}.hlava nav>a:not(.tlacidlo){min-height:44px;font-size:17px}.hlava nav>a:not(.tlacidlo):hover{text-decoration:underline}.hlava nav>.tlacidlo{width:auto;min-height:46px;margin:0;font-size:16px;background:var(--karta);color:var(--ink);--zf:color-mix(in srgb,var(--ink) 33%,transparent);--zl:var(--z-jemne-l);--zp:var(--z-jemne-p)}}
+/* ---- uvod webu; appka je na tej istej stranke pod #appka ---- */
+html.appka #web,html:not(.appka) :is(#domov,#vysledky){display:none!important}.sama .uvodna{display:none!important}
+#web{width:100%;max-width:640px;margin:0 auto;padding:max(16px,env(safe-area-inset-top)) clamp(20px,6%,40px) max(36px,env(safe-area-inset-bottom))}
+#web main{display:flex;flex-direction:column;gap:48px;margin:34px 0 52px}#web section{display:flex;flex-direction:column;gap:15px;min-width:0;scroll-margin-top:20px}
+.w-prvy>div{display:flex;flex-direction:column;gap:18px}.w-prvy h1{font-size:36px;line-height:1.08}.w-prvy p{font-size:18px;text-align:center;text-wrap:pretty}.w-prvy .tlmene{font-size:16px;margin-top:-4px}.w-prvy .tlacidlo{gap:12px;min-height:66px;font-size:21px}
+.tlacidlo>svg,.w-karty svg{flex:none;width:28px;height:28px;fill:none;stroke:currentColor;stroke-width:2.2;stroke-linecap:round;stroke-linejoin:round}
+.w-karty{display:grid;gap:12px}.w-karty .karta{flex-direction:row;align-items:center;gap:18px;padding:16px 24px}.w-karty strong{display:block;font:600 21px/1.25 var(--nadpis)}.w-karty span{font-size:16px;line-height:1.4}
+#web .stitky a{display:inline-flex;align-items:center;text-decoration:none}#web .navod{margin:0;padding:0}#web .navod li{min-height:84px}
+.w-ako{align-items:center;gap:30px!important}.w-telefon{display:flex;flex-direction:column;gap:15px;margin-top:26px;scroll-margin-top:20px}.w-ako>div{width:100%;display:flex;flex-direction:column;gap:18px}.w-ako img{display:block;width:min(270px,78%);height:auto;border:7px solid var(--ink);border-radius:30px}
+#web footer{display:flex;flex-direction:column;gap:10px;font-size:16px;color:var(--mut)}#web footer a{color:inherit}
+@media(min-width:560px){.w-karty{grid-template-columns:1fr 1fr}.w-karty .karta{align-items:flex-start}}
+@media(min-width:960px){#web{max-width:1054px}#web main{gap:72px;margin:64px 0 72px}#web h2{font-size:28px}
+.w-prvy h1{font-size:58px}.w-prvy>div{max-width:720px;margin:0 auto;gap:22px}.w-prvy p{font-size:21px}.w-prvy .tlmene{font-size:17px}.w-prvy .tlacidlo{width:380px;margin:4px auto 0}
+.w-ako{flex-direction:row!important;justify-content:space-between;gap:64px!important}.w-ako>div{flex:1;max-width:520px}.w-ako img{width:290px}.w-telefon .tlacidlo{width:280px}#web footer{max-width:640px}}
+
+</style><script>{const q=new URLSearchParams(location.search),H=document.documentElement,s=matchMedia("(display-mode: standalone)").matches||navigator.standalone===true;H.classList.toggle("sama",s);if(q.has("kam")||q.has("od"))history.replaceState(history.state,"",location.pathname+location.search+"#appka");window.prepni=()=>H.classList.toggle("appka",s||location.hash=="#appka");prepni()}</script></head><body>
+<div id="web">
+<header class="hlava"><a class="znacka" href="./"><img src="ikona-192.png" width="34" height="34" alt="">Stihnem</a><button class="ponuka" aria-expanded="false" aria-controls="menu" onclick="this.setAttribute('aria-expanded',this.getAttribute('aria-expanded')!='true')"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16"/></svg>Menu</button><nav id="menu" aria-label="Hlavné menu" onclick="this.previousElementSibling.setAttribute('aria-expanded',false)"><a href="stanice/">Odchody</a><a href="meskania/">Meškania</a><a href="vlaky/">Kde je vlak</a><a href="vyluky/">Výluky</a><a href="#telefon">Stiahnuť appku</a><a class="tlacidlo male" href="#appka">Otvoriť appku</a></nav></header>
+<main>
+<section class="w-prvy">
+  <div>
+    <h1>Ktorý vlak ešte stihneš?</h1>
+    <p>Napíš, kam ideš. Stihnem zistí, kde si, vyberie stanicu a ukáže prvý vlak, na&nbsp;ktorý sa ešte dostaneš.</p>
+    <a class="tlacidlo" href="#appka"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="6" y="3.5" width="12" height="13" rx="3"/><path d="M6 11h12M9 20l1.5-3.5M15 20l-1.5-3.5"/></svg>Otvoriť appku</a>
+    <p class="tlmene">Zadarmo, bez registrácie a bez reklám. Nemusíš nič inštalovať.</p>
+  </div>
+</section>
+<section>
+  <h2>Čo chceš zistiť?</h2>
+  <div class="w-karty">
+    <a class="karta" href="stanice/"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="8.5"/><path d="M12 7v5l3.5 2"/></svg><span><strong>Odchody a&nbsp;príchody</strong>Tabuľa každej slovenskej stanice s meškaniami naživo.</span></a>
+    <a class="karta" href="meskania/"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 4l9 16H3zM12 10v4.5M12 17.2v.1"/></svg><span><strong>Meškania</strong>Ktoré vlaky práve meškajú a&nbsp;o&nbsp;koľko minút.</span></a>
+    <a class="karta" href="vlaky/"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 21s-7-6.2-7-11.2a7 7 0 0 1 14 0C19 14.8 12 21 12 21z"/><circle cx="12" cy="9.8" r="2.3"/></svg><span><strong>Kde je vlak</strong>Zadaj číslo vlaku a uvidíš, kde je a kedy príde.</span></a>
+    <a class="karta" href="vyluky/"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="4" y="5" width="16" height="12" rx="2.5"/><path d="M4 12h16M12 5v7M8 17v2.5M16 17v2.5"/></svg><span><strong>Výluky</strong>Kde ide náhradný autobus a&nbsp;odkiaľ odchádza.</span></a>
+  </div>
+</section>
+<section>
+  <h2>Odchody z veľkých staníc</h2>
+  <div class="stitky"><a class="stitok" href="stanice/bratislava-hlavna-stanica/">Bratislava</a><a class="stitok" href="stanice/trnava/">Trnava</a><a class="stitok" href="stanice/trencin/">Trenčín</a><a class="stitok" href="stanice/zilina/">Žilina</a><a class="stitok" href="stanice/poprad-tatry/">Poprad</a><a class="stitok" href="stanice/kosice/">Košice</a><a class="stitok" href="stanice/presov/">Prešov</a><a class="stitok" href="stanice/banska-bystrica/">Banská Bystrica</a><a class="stitok" href="stanice/zvolen-osobna-stanica/">Zvolen</a><a class="stitok" href="stanice/nitra/">Nitra</a></div>
+</section>
+<section class="w-ako">
+  <div>
+    <h2>Ako appka funguje</h2>
+    <ol class="navod">
+      <li class="peso"><i class="bod"></i><span>Napíšeš, kam ideš<small>odkiaľ, to zistí podľa tvojej polohy</small></span></li>
+      <li class="vlakom"><i class="stvorec"><svg viewBox="0 0 24 24"><rect x="6" y="3.5" width="12" height="13" rx="3"/><path d="M6 11h12M9 20l1.5-3.5M15 20l-1.5-3.5"/></svg></i><span>Vyberie stanicu v okolí<small>a povie, koľko ti k nej potrvá cesta pešo, bicyklom aj autom</small></span></li>
+      <li><i class="stvorec"><svg viewBox="0 0 24 24"><path d="M7 21V4h11l-3 4 3 4H7"/></svg></i><span>Zvýrazní vlak, ktorý stihneš<small>aj s prestupmi, meškaním a časom príchodu</small></span></li>
+    </ol>
+    <div id="telefon" class="w-telefon">
+    <h2>Stihnem v telefóne</h2>
+    <p>Pridaj si Stihnem na plochu. Otvoríš ho jedným ťuknutím a spojenia nájde aj bez internetu.</p>
+    <button class="tlacidlo druhe" id="stiahnut">Stiahnuť appku</button>
+  </div>
+  </div>
+  <img src="ukazka.webp" width="587" height="1266" loading="lazy" alt="Ukážka appky: cesta na stanicu v Trnave na mape a najbližšie vlaky do Košíc">
+</section>
+</main>
+<footer>
+  <p>Stihnem je neoficiálna appka, nepatrí ZSSK, ŽSR ani inému dopravcovi. Časy sú informatívne, dôležitú cestu si over u dopravcu.</p>
+  <p>Cestovný poriadok ŽSR a meškania cez <a href="https://transitous.org/sources/">Transitous</a>. <a href="sukromie.html">Súkromie</a>, <a href="https://github.com/PieterT-CODES/stihnem">zdrojový kód</a>.</p>
+</footer>
+</div>
+
 <main class="obrazovka" id="domov">
   <h1>Kam ideš?</h1>
   <p class="popis" id="zo" hidden><span id="zoStanice"></span><button class="odkaz" id="moja">Použiť moju polohu</button></p>
@@ -126,7 +194,7 @@ dialog.zdola{text-align:left;max-height:88dvh;overflow:auto}dialog h2{text-align
     <li class="vlakom"><i class="stvorec"><svg viewBox="0 0 24 24"><rect x="6" y="3.5" width="12" height="13" rx="3"/><path d="M6 11h12M9 20l1.5-3.5M15 20l-1.5-3.5"/></svg></i><span>Vyberie stanicu v okolí<small>a povie, koľko ti k nej potrvá cesta</small></span></li>
     <li><i class="stvorec"><svg viewBox="0 0 24 24"><path d="M7 21V4h11l-3 4 3 4H7"/></svg></i><span>Ukáže najbližšie vlaky<small>a kedy budeš v cieli</small></span></li>
   </ol>
-  <div class="spodok"><a class="odkaz" href="stanice/">Odchody</a><a class="odkaz" href="meskania/">Meškania</a><a class="odkaz" href="vyluky/">Výluky</a><button class="odkaz" id="stiahnut" hidden>Stiahnuť appku</button></div>
+  <div class="spodok"><a class="odkaz uvodna" href="./">Úvod</a><a class="odkaz" href="stanice/">Odchody</a><a class="odkaz" href="meskania/">Meškania</a><a class="odkaz" href="vyluky/">Výluky</a></div>
 </main>
 <main class="obrazovka" id="vysledky" hidden>
   <div class="hlavicka"><button class="ik" id="spat" aria-label="Späť"><svg viewBox="0 0 24 24"><path d="M14 5l-7 7 7 7"/></svg></button><h1><button id="trasa" aria-label="Zmeniť východziu stanicu"></button></h1><button class="ik" id="obnov" aria-label="Obnoviť"><svg viewBox="0 0 24 24"><path d="M19 12a7 7 0 1 1-2-5l2 2M19 4v5h-5"/></svg></button></div>

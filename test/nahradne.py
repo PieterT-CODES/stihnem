@@ -36,7 +36,7 @@ def spust(g, spoje, poloha, kam, vyluky=VYL, url=W, sirka=390):
     c = g.new_context(viewport={'width': sirka, 'height': 844}, device_scale_factor=2, service_workers='block', locale='sk-SK', timezone_id='America/New_York',
                       geolocation={'latitude': poloha[0], 'longitude': poloha[1]}, permissions=['geolocation'])
     c.route('**/*', cesta); p = c.new_page(); p.on('pageerror', lambda e: ok(False, 'JS ' + str(e)))
-    p.goto(url); p.wait_for_timeout(500)
+    p.goto(url + ('' if '?' in url or '#' in url else '#appka')); p.wait_for_timeout(500)
     if kam:
         p.fill('#kam', kam); p.press('#kam', 'Enter')
     p.wait_for_timeout(1500); p.dopyty = dopyty
