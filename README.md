@@ -19,6 +19,7 @@ Zľava: zadáš cieľ, vidíš cestu na stanicu aj najbližšie vlaky, mapu si m
 - Zobrazí priame vlaky aj prestupy, čas čakania a meškanie, ak je známe.
 - Pri výluke povie, že namiesto vlaku ide náhradný autobus, a kde stojí.
 - Označí spojenia, pri ktorých by si sa vracal späť.
+- Na webe má [stránky o výlukách](https://pietert-codes.github.io/stihnem/vyluky/) podľa trate: čo platí dnes, čo sa chystá a kde stojí autobus.
 - Funguje na mobile aj počítači, v prehliadači aj nainštalovaná.
 
 Hľadá iba vlaky na Slovensku, bez autobusov a MHD. Na vyhľadanie spojenia treba internet.
@@ -34,6 +35,7 @@ Hľadá iba vlaky na Slovensku, bez autobusov a MHD. Na vyhľadanie spojenia tre
 - **Spojenia, meškania a cesta na stanicu:** [Transitous](https://transitous.org), [zdroje dát](https://transitous.org/sources/)
 - **Zoznam staníc:** otvorený grafikon ŽSR, na webe sa obnovuje raz denne
 - **Náhradné autobusy:** zoznam [výluk ZSSK](https://www.zssk.sk/vyluky/), na webe sa obnovuje raz denne
+- **Chystané výluky:** týždenný, mesačný a ročný [plán výluk ŽSR](https://zsr.sk/sluzby-verejnosti/pre-cestujucich/plan-vyluk)
 - **Mapa:** [OpenFreeMap](https://openfreemap.org), © [OpenMapTiles](https://www.openmaptiles.org/), © [OpenStreetMap](https://www.openstreetmap.org/copyright)
 
 Časy sú informatívne. Pri dôležitej ceste si ich over na stanici alebo u dopravcu.
@@ -52,11 +54,14 @@ Web aj Android appka vznikajú z tých istých súborov v priečinku `web`.
 | Zostaviť Android appku | `./zostav.sh` |
 | Obnoviť zoznam staníc | `python3 stanice.py cesta/zsr.zip` |
 | Obnoviť zoznam výluk | `python3 vyluky.py` |
+| Obnoviť plán výluk (treba `pdfplumber`) | `python3 plan.py` |
+| Obnoviť bežnú premávku tratí | `python3 doprava.py cesta/zsr.zip` |
+| Zložiť stránky o výlukách | `python3 stranky.py` |
 | Vygenerovať písmo mapy | `python3 pismo_mapy.py` |
-| Spustiť skúšky | `python3 test/test.py`, `python3 test/nahradne.py` |
+| Spustiť skúšky | `python3 test/test.py`, `python3 test/nahradne.py`, `python3 test/stranky.py` |
 | Nové obrázky do README | `python3 test/ukazka.py` |
 
-Priečinok `docs` zverejňuje GitHub Pages cez `.github/workflows/web.yml`. Na zostavenie Android appky treba vlastný podpisový kľúč `kluc.jks` a jeho heslo v súbore `heslo.txt`. Do repozitára nepatria. Zastávky náhradných autobusov, ktoré nie sú pri stanici, majú polohu v `zastavky.json`. Výluky, ktoré v zozname ZSSK nie sú, sa píšu ručne do `vyluky_ine.json`.
+Priečinok `docs` zverejňuje GitHub Pages cez `.github/workflows/web.yml`. Na zostavenie Android appky treba vlastný podpisový kľúč `kluc.jks` a jeho heslo v súbore `heslo.txt`. Do repozitára nepatria. Zastávky náhradných autobusov, ktoré nie sú pri stanici, majú polohu v `zastavky.json`. Výluky, ktoré v zozname ZSSK nie sú, sa píšu ručne do `vyluky_ine.json`. Trate, ktoré majú vlastnú stránku, sú v `stranky/trate.json`, adresa webu v `domena.txt`. Stránky sa skladajú pri každom zverejnení, do repozitára sa neukladajú.
 
 ## Chyby a nápady
 

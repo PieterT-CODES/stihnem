@@ -1,0 +1,60 @@
+[
+ {"slug": "trnava-bratislava", "nazov": "Trnava – Bratislava",
+  "trasa": [["Trnava", "Bratislava hl.st."]],
+  "ciele": [["do Bratislavy", "Bratislava hl.st."], ["do Trnavy", "Trnava"]],
+  "smery": [{"z": ["Trnava"], "do": ["Bratislava hl.st."]}, {"z": ["Bratislava hl.st."], "do": ["Trnava"]}]},
+
+ {"slug": "bratislava-dunajska-streda-komarno", "nazov": "Bratislava – Dunajská Streda – Komárno",
+  "trasa": [["Bratislava hl.st.", "Bratislava-N.Mesto", "Dunajská Streda", "Komárno"]],
+  "ciele": [["do Dunajskej Stredy", "Dunajská Streda"], ["do Bratislavy", "Bratislava hl.st."], ["do Komárna", "Komárno"]],
+  "smery": [{"z": ["Bratislava hl.st."], "do": ["Dunajská Streda"]}, {"z": ["Dunajská Streda"], "do": ["Bratislava hl.st."]}, {"z": ["Dunajská Streda"], "do": ["Komárno"]}, {"z": ["Komárno"], "do": ["Dunajská Streda"]}]},
+
+ {"slug": "bratislava-banska-bystrica", "nazov": "Bratislava – Banská Bystrica",
+  "trasa": [["Bratislava hl.st.", "Galanta", "Šaľa", "Šurany", "Levice", "Zvolen osob.st.", "Banská Bystrica"]],
+  "ciele": [["do Banskej Bystrice", "Banská Bystrica"], ["do Bratislavy", "Bratislava hl.st."]],
+  "smery": [{"z": ["Bratislava hl.st."], "do": ["Banská Bystrica"]}, {"z": ["Banská Bystrica"], "do": ["Bratislava hl.st."]}]},
+
+ {"slug": "bratislava-prievidza", "nazov": "Bratislava – Prievidza",
+  "trasa": [["Bratislava hl.st.", "Trnava", "Leopoldov", "Alekšince", "Topoľčany", "Prievidza"]], "navyse": ["Zbehy"],
+  "ciele": [["do Prievidze", "Prievidza"], ["do Bratislavy", "Bratislava hl.st."]],
+  "smery": [{"z": ["Leopoldov"], "do": ["Prievidza"]}, {"z": ["Prievidza"], "do": ["Leopoldov"]}],
+  "vediet": [{"t": "Priamy vlak medzi Bratislavou a Prievidzou v tomto cestovnom poriadku nejazdí. Prestupuje sa v Leopoldove.", "do": "2027-12-11"}]},
+
+ {"slug": "bratislava-vieden", "nazov": "Bratislava – Viedeň",
+  "trasa": [["Bratislava hl.st.", "Marchegg", "Wien Hbf"], ["Bratislava-Petržalka", "Kittsee", "Wien Hbf"]],
+  "ciele": [["do Viedne", "Wien Hbf"], ["do Bratislavy", "Bratislava hl.st."]],
+  "smery": [{"z": ["Bratislava hl.st."], "do": ["Wien Hbf"], "cez": "cez Marchegg"}, {"z": ["Wien Hbf"], "do": ["Bratislava hl.st."], "cez": "cez Marchegg"}, {"z": ["Bratislava-Petržalka"], "do": ["Wien Hbf"], "cez": "cez Kittsee"}, {"z": ["Wien Hbf"], "do": ["Bratislava-Petržalka"], "cez": "cez Kittsee"}],
+  "vediet": ["Do Viedne vedú dve trate: z hlavnej stanice cez Marchegg a z Petržalky cez Kittsee. Keď na jednej nejdú vlaky, skús druhú. V roku 2026 ju pri výlukách odporúčala aj ZSSK.", "Pred cestou druhou trasou si over, či na nej tvoj lístok platí."],
+  "medzery": "Práce na rakúskej strane v pláne ŽSR nie sú."},
+
+ {"slug": "presov-kosice", "nazov": "Prešov – Košice",
+  "trasa": [["Prešov", "Kysak", "Košice"]],
+  "ciele": [["do Košíc", "Košice"], ["do Prešova", "Prešov"]],
+  "smery": [{"z": ["Prešov"], "do": ["Košice"]}, {"z": ["Košice"], "do": ["Prešov"]}]},
+
+ {"slug": "zilina-rajec", "nazov": "Žilina – Rajec",
+  "trasa": [["Žilina", "Rajec"]],
+  "ciele": [["do Rajca", "Rajec"], ["do Žiliny", "Žilina"]],
+  "smery": [{"z": ["Žilina"], "do": ["Rajec"]}, {"z": ["Rajec"], "do": ["Žilina"]}]},
+
+ {"slug": "puchov-vsetin", "nazov": "Púchov – Vsetín",
+  "trasa": [["Púchov", "Vsetín"], ["Púchov", "Strelenka"]],
+  "ciele": [["do Vsetína", "Vsetín"], ["do Púchova", "Púchov"]],
+  "smery": [{"z": ["Púchov"], "do": ["Vsetín"]}, {"z": ["Vsetín"], "do": ["Púchov"]}],
+  "vediet": [
+    {"t": "Autobus nahrádza Valašský expres. Medzi Púchovom a Žilinou tieto vlaky počas výluky nejdú vôbec, použi iný spoj.", "do": "2027-04-08"},
+    "Osobné vlaky medzi Púchovom a Strelenkou pri hranici jazdia aj počas výluky.",
+    {"t": "Na trase Vsetín – Horní Lideč – Púchov jazdia aj autobusy Zlínskeho kraja, linky 100 a 101. Do 12. júna 2027 nahrádzajú regionálne vlaky.", "do": "2027-06-12"},
+    {"t": "Po 8. apríli má byť v prevádzke iba jedna koľaj, plná prevádzka sa čaká od augusta 2027. Koniec výluky sa už dvakrát posunul.", "do": "2027-08-01"}],
+  "medzery": "Práce na českej strane v pláne ŽSR nie sú, sledujeme ich na stránke Českých dráh."},
+
+ {"slug": "trnava-kuty", "nazov": "Trnava – Kúty",
+  "trasa": [["Trnava", "Kúty"]],
+  "ciele": [["do Trnavy", "Trnava"], ["do Kútov", "Kúty"]],
+  "smery": [{"z": ["Trnava"], "do": ["Kúty"]}, {"z": ["Kúty"], "do": ["Trnava"]}]},
+
+ {"slug": "kuty-skalica", "nazov": "Kúty – Skalica",
+  "trasa": [["Kúty", "Skalica na Slovensku"]],
+  "ciele": [["do Skalice", "Skalica na Slovensku"], ["do Kútov", "Kúty"]],
+  "smery": [{"z": ["Kúty"], "do": ["Skalica na Slovensku"]}, {"z": ["Skalica na Slovensku"], "do": ["Kúty"]}]}
+]

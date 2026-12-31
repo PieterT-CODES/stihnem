@@ -1,24 +1,24 @@
-# Zverejni web z priecinka docs a raz denne obnovi zoznam stanic, platnost grafikonu a zoznam vyluk.
+# Raz denne obnovi grafikon, vyluky a stranky o vylukach, potom zverejni priecinok docs.
+# Vetva vyluky robi to iste, ale nic nezverejni.
 name: Web
 on:
   push:
-    branches: [main]
+    branches: [main, vyluky]
   schedule:
     - cron: "23 3 * * *"
   workflow_dispatch:
 permissions:
   contents: write
-  pages: write
-  id-token: write
 concurrency:
-  group: web
+  group: web-${{ github.ref_name }}
   cancel-in-progress: false
 jobs:
-  web:
+  zloz:
     runs-on: ubuntu-latest
-    environment:
-      name: github-pages
-      url: ${{ steps.pages.outputs.page_url }}
+    timeout-minutes: 12
+    permissions:
+      contents: write
+      pages: write
     steps:
       - uses: actions/checkout@v7
       - name: Obnov grafikon
@@ -28,28 +28,54 @@ jobs:
           curl -fsSL --retry 3 --max-time 120 -A "Stihnem-web/2.5 (+https://github.com/$GITHUB_REPOSITORY)" -o /tmp/zsr.zip https://api.transitous.org/gtfs/sk_zsr.gtfs.zip
           python3 stanice.py /tmp/zsr.zip stiahnuty
           cp web/stanice.js docs/stanice.js
+          python3 doprava.py /tmp/zsr.zip
       - name: Obnov vyluky
         continue-on-error: true
         run: |
           python3 vyluky.py
           cp web/vyluky.js docs/vyluky.js
+      - name: Obnov plan vyluk
+        continue-on-error: true
+        run: |
+          python3 -m venv /tmp/v
+          /tmp/v/bin/pip -q install pdfplumber
+          /tmp/v/bin/python plan.py
+      - name: Zloz stranky o vylukach
+        run: python3 stranky.py
       - name: Uloz zmenu
         continue-on-error: true
         run: |
           # cas overenia sa meni denne, uklada sa iba zmena dat; raz za mesiac aj tak, inak GitHub dennu obnovu po 60 dnoch vypne
-          bez() { sed -E 's/"overene": ?[0-9]*//'; }
-          zmena=0; for f in stanice vyluky; do [ "$(git show HEAD:docs/$f.js | bez | sha256sum)" = "$(bez < docs/$f.js | sha256sum)" ] || zmena=1; done
+          bez() { sed -E 's/"overene": ?("[^"]*"|[0-9]*)//'; }
+          zmena=0; for f in docs/stanice.js docs/vyluky.js stranky/plan.json stranky/doprava.json; do [ "$(git show HEAD:$f 2>/dev/null | bez | sha256sum)" = "$(bez < $f | sha256sum)" ] || zmena=1; done
           vek=$(( ($(date +%s) - $(git log -1 --format=%ct)) / 86400 ))
           if [ $zmena = 1 ] || { [ $vek -ge 30 ] && ! git diff --quiet; }; then
             git config user.name "github-actions[bot]"
             git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-            git add web/stanice.js docs/stanice.js web/vyluky.js docs/vyluky.js
+            git add web/stanice.js docs/stanice.js web/vyluky.js docs/vyluky.js stranky
             git commit -m "Obnova grafikonu a vyluk"
             git push
           fi
       - uses: actions/configure-pages@v6
+        if: github.ref_name == 'main'
       - uses: actions/upload-pages-artifact@v5
+        if: github.ref_name == 'main'
         with:
           path: docs
+  zverejni:
+    if: github.ref_name == 'main'
+    needs: zloz
+    runs-on: ubuntu-latest
+    permissions:
+      pages: write
+      id-token: write
+    environment:
+      name: github-pages
+      url: ${{ steps.pages.outputs.page_url }}
+    steps:
       - id: pages
         uses: actions/deploy-pages@v5
+      - uses: actions/checkout@v7
+      - name: Ohlas zmenene stranky vyhladavacom (IndexNow - Bing, Seznam a dalsie)
+        continue-on-error: true
+        run: python3 ohlas.py

@@ -1,0 +1,31 @@
+
+/* ---- stranky o vylukach ---- */
+.web{display:grid;gap:44px;width:100%;max-width:640px;margin:0 auto;padding:max(16px,env(safe-area-inset-top)) clamp(20px,6%,40px) max(36px,env(safe-area-inset-bottom))}
+.web>header{display:flex;align-items:center;justify-content:space-between;gap:15px;margin-bottom:-18px}.web>header a{display:inline-flex;align-items:center;min-height:44px}
+.znacka{gap:10px;font:600 20px var(--nadpis);text-decoration:none}.znacka img{border-radius:8px}
+main{display:flex;flex-direction:column;gap:44px;min-width:0}
+section,.trate{display:flex;flex-direction:column;gap:12px;min-width:0}section>h2,.trate>h2{margin-bottom:3px}section>h3{margin-top:9px}
+.web ul,.web ol{margin:0;padding:0;list-style:none}.web ul:not(.zoznam){display:flex;flex-direction:column;gap:10px}
+.uvod{gap:15px}.uvod>h1{margin-bottom:6px}h1>span{display:block}
+.stav{gap:8px;padding:20px 24px}.stav.volno{--zf:var(--farba);--zl:var(--z-hotove-l);--zp:var(--z-hotove-p)}
+.hlavne{display:flex;align-items:center;gap:12px;font:600 23px/1.2 var(--nadpis)}
+.ik{flex:none;width:24px;height:24px;fill:none;stroke:currentColor;stroke-width:2.5;stroke-linecap:round;stroke-linejoin:round}.hlavne .ik{width:30px;height:30px}
+.stare{color:var(--zle)}
+.akcie{display:grid;gap:12px}
+.praca{gap:4px}.kedy{display:flex;flex-wrap:wrap;align-items:baseline;justify-content:space-between;gap:2px 12px}.kedy strong{font:600 19px/1.25 var(--nadpis)}.kedy span{font-variant-numeric:tabular-nums}
+.nad{display:flex;align-items:center;gap:8px;font-weight:600}
+.riadok>span:only-child{display:block}.trate .riadok small{font-size:16px;color:var(--mut)}
+.riadok.dva{padding-block:12px}.riadok.dva>span{display:grid;grid-template-columns:auto 1fr;column-gap:12px;align-items:center;font-weight:500}.riadok.dva small{grid-column:-2/-1;font-size:16px;color:var(--mut)}.riadok.dva>span>:not(.ik){grid-column:-2/-1}.riadok.dva strong{font-weight:600}
+.tabulka{overflow-x:visible}.tabulka th,.tabulka td{padding-inline:14px;vertical-align:top}.tabulka td small{display:block;font-size:15px;color:var(--mut)}.tabulka td .nad{margin-top:2px;font-size:16px}.tabulka td .nad .ik{width:20px;height:20px}
+.rok td:first-child{width:36%}.odchody td:first-child{width:30%;color:var(--mut)}.odchody td:last-child{line-height:1.7}
+.premavka th,.premavka td{padding-inline:8px}.premavka :is(th,td):first-child{padding-left:14px}.premavka :is(th,td):last-child{padding-right:14px}.premavka td.cislo small{white-space:nowrap}
+summary{cursor:pointer;list-style:none}summary::-webkit-details-marker{display:none}summary>span::first-letter{text-transform:uppercase}summary small{display:flex;align-items:center;gap:8px;font-size:16px;color:var(--mut)}summary .ik{width:20px;height:20px;transform:rotate(90deg);transition:transform .2s}details[open]>summary .ik{transform:rotate(-90deg)}details .tabulka{margin-top:6px}
+footer{display:flex;flex-direction:column;gap:10px;font-size:16px;color:var(--mut)}footer a{color:inherit}
+@media(max-width:359px){.premavka th,.premavka td{padding-inline:4px}.premavka :is(th,td):first-child{padding-left:9px}.premavka :is(th,td):last-child{padding-right:9px}.premavka th,.premavka td{font-size:15px}}
+@media(min-width:560px){.akcie{grid-auto-flow:column;grid-auto-columns:1fr}}
+@media(min-width:960px){
+.web{grid-template-columns:minmax(0,640px) 270px;gap:54px 64px;max-width:1054px;align-items:start}.web>:is(header,footer){grid-column:1/-1}.web>header{margin-bottom:-24px}footer{max-width:640px}
+h1{font-size:40px;text-align:left}h2{font-size:26px}.hlavne{font-size:28px}.stav{padding:26px 30px}.stav p:not(.hlavne){font-size:18px}
+.trate{grid-column:2;position:sticky;top:24px}.trate .riadok{flex-direction:column;align-items:flex-start;justify-content:center;gap:0;padding-block:9px}.trate>h2{font-size:21px}
+.prehlad main{display:contents}.prehlad main>section{grid-column:1}.prehlad .trate{grid-row:2/span 7}
+}
