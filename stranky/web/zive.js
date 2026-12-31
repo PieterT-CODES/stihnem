@@ -58,7 +58,7 @@ if($("vlak")){
   if(z?.zrus)return napis("Vlak je zrušený",`${kedy(j)=="dnes"?"Dnes":"Tentoraz"} nejde.${potom}`);
   const doCiela=` Do stanice ${meno(li[n])} má prísť o ${cas(s[n].a)}.`;
   if(t<s[0].d){const o=min(s[0].d-t),dn=kedy(j),zo=`Zo stanice ${meno(li[0])}`;if(z?.zive&&mes(0)>0)return napis(nadpis(mes(0)),`${zo} vyrazí o ${cas(s[0].d)}, nie o ${cas(s[0].pl)}.${doCiela}`);
-   return napis(`${dn=="dnes"?"Vyráža":"Najbližšie ide "+dn} o ${cas(s[0].pl)}`,`${zo}${o<=600?`, o ${trva(Math.max(0,o))}`:""}.${z?.zive?" Ide načas.":""}${doCiela}`)}
+   return napis(`${dn=="dnes"?"Vyráža":"Najbližšie ide "+dn} o ${cas(s[0].pl)}`,`${zo}${o<1?", práve teraz":o<=600?`, o ${trva(o)}`:""}.${z?.zive?" Ide načas.":""}${doCiela}`)}
   if(t>=s[n].a)return napis("Už je v cieli",`Do stanice ${meno(li[n])} ${z?.zive?`prišiel o ${cas(s[n].a)}${mes(n)>0?`, meškal ${trva(mes(n))}`:", načas"}`:`mal prísť o ${cas(s[n].pl)}`}.${potom}`);
   let i=0;while(i<n&&s[i+1].a<=t)i++;const stoji=t<s[i].d&&i>0;li[i].after($("tu").content.firstElementChild.cloneNode(true));if(stoji)li[i].classList.remove("bol");
   if(i>3&&!vsetky){li.slice(0,i).forEach(x=>x.hidden=true);const x=D.createElement("li"),b=D.createElement("button");x.className="skryte";b.textContent=`Ukázať ${i} ${i<5?"predošlé zastávky":"predošlých zastávok"}`;b.onclick=()=>{vsetky=true;kresli(j)};x.append(b);li[0].before(x)}
@@ -67,7 +67,9 @@ if($("vlak")){
  pravidelne(async()=>{const j=vyber();if(!j)return;if(j.z-Date.now()>108e5){zive=null;kresli(j);return void($("aktual").textContent="Meškanie sa ukáže pred odchodom.")}
   $("aktual").textContent||="Zisťujem meškanie…";
   try{const o=+j.l.dataset.o,r=await sluzba("trip",{tripId:`${j.d.replace(/-/g,"")}_${String(Math.floor(o/60)).padStart(2,0)}:${String(o%60).padStart(2,0)}_sk-zsr_${j.l.dataset.id}`,detailedLegs:false}),l=r.legs[0],c=x=>x?Date.parse(x):0,zast=[l.from,...(l.intermediateStops||[]),l.to].map(x=>({a:c(x.arrival),d:c(x.departure)})),p=l.to;
-   zive={j:j.z,zive:!!l.realTime,zrus:!!(l.cancelled||l.tripCancelled),zast:zast.length==[...j.l.children].filter(x=>x.dataset.a).length?zast:null,mes:Math.max(0,min(c(p.arrival)-c(p.scheduledArrival)))};$("aktual").textContent=`Aktualizované o ${cas(Date.now())}`}
+   // sluzba niekedy posle nezmysel, napriklad ze vlak bude vo vsetkych zastavkach naraz; to je ako ziadny udaj
+   const plan=c(p.scheduledArrival)-c(l.from.scheduledDeparture),dobre=c(p.arrival)-c(l.from.departure)>plan/2;
+   zive={j:j.z,zive:!!l.realTime&&dobre,zrus:!!(l.cancelled||l.tripCancelled),zast:dobre&&zast.length==[...j.l.children].filter(x=>x.dataset.a).length?zast:null,mes:dobre?Math.max(0,min(c(p.arrival)-c(p.scheduledArrival))):0};$("aktual").textContent=`Aktualizované o ${cas(Date.now())}`}
   catch(x){$("aktual").textContent=x==404?"Živé údaje o tomto vlaku služba nemá.":nejde(x)}
   kresli(j)});
  setInterval(()=>{const j=vyber();if(j&&!D.hidden)kresli(j)},2e4)}

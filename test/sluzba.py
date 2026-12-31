@@ -31,7 +31,7 @@ def lomena(body): # polyline s presnostou 6 miest
     return o
 class Sluzba:
     def __init__(s, meska=None, zrusene=(), spoje=()):
-        s.meska = meska or {}; s.zrusene = set(zrusene); s.spoje = list(spoje); s.kod = 200; s.trasa = True; s.dopyty = []
+        s.nezmysel = set(); s.meska = meska or {}; s.zrusene = set(zrusene); s.spoje = list(spoje); s.kod = 200; s.trasa = True; s.dopyty = []
     def vlaky(s, den):
         for j in P['ja']:
             if ide(j, den): yield j
@@ -56,6 +56,8 @@ class Sluzba:
         for j in s.vlaky(den):
             if str(j[5]) == t and s.tid(j, den) == q['tripId']:
                 m = s.meska.get(j[4], 0); z = [s.zast(j, den, k, m) for k in range(len(P['vz'][j[0]]))]
+                if j[4] in s.nezmysel:
+                    for x in z: x['arrival'] = x['departure'] = max(z[-1]['arrival'], x['departure'])
                 return {'legs': [{'mode': 'REGIONAL_RAIL', 'from': z[0], 'to': z[-1], 'intermediateStops': z[1:-1], 'realTime': j[4] in s.meska or j[4] in s.zrusene, 'cancelled': j[4] in s.zrusene, 'displayName': j[4], 'tripId': q['tripId']}]}
     def cesta(s, q):
         a, b = [tuple(map(float, q[k].split(',')))[:2] for k in ('fromPlace', 'toPlace')]; m = math.hypot((a[0] - b[0]) * 111200, (a[1] - b[1]) * 111200 * math.cos(math.radians(a[0]))) * 1.25; o = []

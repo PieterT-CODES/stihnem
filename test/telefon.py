@@ -52,6 +52,8 @@ with sync_playwright() as p:
     s = Sluzba({prvy: 60}); g = nova(s); hl(g, 'banska bystrica'); t = g.inner_text('#spoje').replace(NB, ' '); print('  ', t.replace('\n', ' ')[:300]); r = [q.replace(NB, ' ') for q in g.locator('.spoj').all_inner_texts()]
     ok(not any(prvy in q and druhy in q for q in r), f'{prvy} o 60 min neskôr už nemá prípoj {druhy}'); ok(s.pocet('trip') <= 6, 'dopytov na vlaky ' + str(s.pocet('trip')))
 
+    s = Sluzba({prvy: 60}); s.nezmysel = {prvy}; g = nova(s); hl(g, 'banska bystrica'); ok(any(prvy in q and druhy in q for q in [q.replace(NB, ' ') for q in g.locator('.spoj').all_inner_texts()]), 'nezmyselné údaje zo služby sa vynechajú')
+
     print('--- bez internetu'); s = Sluzba(); s.kod = -1; g = nova(s); hl(g, 'zilina'); ok(g.inner_text('#stav') in ('Bez internetu, časy sú podľa cestovného poriadku', 'Meškania teraz neviem zistiť, časy sú podľa cestovného poriadku') and len(casy(g)) == 5, 'výsledky aj bez siete: ' + g.inner_text('#stav')); ok('odhad' in g.inner_text('#cestaPopis') and 'asi' in g.inner_text('#sposob'), 'cesta je odhad'); ok(pret(g), 'šírka'); g.screenshot(path='test/t4.png')
     s.kod = 200; g.evaluate("dispatchEvent(new Event('online'))"); g.wait_for_timeout(1200); ok('práve teraz' in g.inner_text('#stav'), 'po pripojení sa meškania doplnia')
     s = Sluzba(); s.kod = 500; g = nova(s); hl(g, 'zilina'); ok('Meškania teraz neviem zistiť' in g.inner_text('#stav') and len(casy(g)) == 5, 'služba neodpovedá')

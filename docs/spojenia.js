@@ -76,6 +76,7 @@ function odchody(z,od,po,prichody){const a=por?.get(z),v=[];if(a==null)return v;
 function zive(m){ziv=new Map;posledny=null;if(P)for(const[id,r]of m||[]){const d=id.slice(0,8),c=cisla.get(id.slice(id.indexOf("sk-zsr_")+7)),i=(Date.UTC(+d.slice(0,4),d.slice(4,6)-1,+d.slice(6))-zac)/DEN;
     if(c==null||!(i>=0&&i<P.dni)||!r.zive&&!r.zrusene)continue;const j=P.ja[c],st=P.vz[j[0]],b=beh[j[1]],z=Math.round(den(i)/6e4)+j[3],a=[],o=[];let mes=Math.round((r.posun||0)/6e4);
     for(let q=0;q<st.length;q++){const y=r.zast?.get("sk-zsr_"+P.st[st[q]]),kedy=(x,pl)=>x?mes=Math.round(Date.parse(x)/6e4)-z-pl:mes;a[q]=b.a[q]+kedy(y?.arrival,b.a[q]);if(q)a[q]=Math.max(a[q],o[q-1]);o[q]=Math.max(b.d[q]+kedy(y?.departure,b.d[q]),b.d[q],a[q])}
+    const n=st.length-1;if(!r.zrusene&&a[n]-o[0]<(b.a[n]-b.d[0])/2)continue; // nezmysel zo sluzby: vlak vo vsetkych zastavkach naraz
     ziv.set(i*1e5+c,{a,d:o,zive:!!r.zive,zrusene:!!r.zrusene})}}
 
 window.Spojenia={nacitaj,hladaj,vyber,odchody,zive,pripravene:()=>!!P,pozna:id=>!!por?.has(id),platiDo:()=>P?zac+P.dni*DEN:0};

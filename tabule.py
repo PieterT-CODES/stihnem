@@ -13,6 +13,7 @@ OD = D.datetime.strptime(P['od'], '%Y%m%d').date()
 KAL = [base64.b64decode(k + '=' * (-len(k) % 4)) for k in P['kal']]
 DIALKOVE = {'R', 'Ex', 'EC', 'EN', 'IC', 'RJ', 'RJX', 'SC', 'LE', 'NJ'}  # tieto ludia hladaju podla cisla, ostatne maju stranku iba na preklik
 VLAK = '<svg class="ik" viewBox="0 0 24 24" aria-hidden="true"><rect x="6" y="3.5" width="12" height="13" rx="3"/><path d="M6 11h12M9 20l1.5-3.5M15 20l-1.5-3.5"/></svg>'
+SPOJ = '\n<link rel="preconnect" href="https://api.transitous.org" crossorigin>'
 PATA = f'''<p>Neoficiálna stránka appky Stihnem, nepatrí ZSSK, ŽSR ani inému dopravcovi. Časy sú informatívne, dôležitú cestu si over u dopravcu.</p>
 <p>Zdroje: cestovný poriadok ŽSR a meškania cez <a href="https://transitous.org/sources/">Transitous</a>, náhradné autobusy podľa <a href="https://www.zssk.sk/vyluky/">zoznamu výluk ZSSK</a>.</p>'''
 
@@ -142,6 +143,12 @@ def priame(den):
     return o
 
 
+def prvy_posledny(casy):
+    """Den cestujuceho sa zacina o tretej rano, vlak o 0:20 je este posledny vcerajsi"""
+    v = sorted(casy, key=lambda m: (miestny(m).hour * 60 + miestny(m).minute - 180) % 1440)
+    return hm(v[0]), hm(v[-1])
+
+
 # okresne mesta a velke mesta za hranicami, v prehladoch idu pred uzlami, kde sa len prestupuje
 MESTA = set('''Bánovce n.Bebravou|Banská Bystrica|Banská Štiavnica|Bardejov|Bratislava hl.st.|Bratislava-Petržalka|Brezno|Bytča|Čadca|Detva|Dolný Kubín|Dunajská Streda|Galanta|Gelnica|Hlohovec|Humenné|Ilava|Kežmarok
 Komárno|Košice|Kysucké Nové Mesto|Levice|Liptovský Mikuláš|Lučenec|Malacky|Martin|Medzilaborce|Michalovce|Myjava|Nitra|Nové Mesto n.Váhom|Nové Zámky|Partizánske|Pezinok|Piešťany|Poltár|Poprad-Tatry
@@ -225,14 +232,16 @@ def stranka_stanice(i, dnes, odch, prich, prac, sobota, okolie, meta, trate):
         for k in ciele:
             v = sorted(d[k])
             nazov = f'<a href="../{STANICE[k]}/">{E(KR[k])}</a>' if k in STANICE else E(KR[k])
-            r.append(f'<tr><td>{nazov}<small>{f"od {hm(v[0][0])} do {hm(v[-1][0])}" if len(v) > 1 else "o " + hm(v[0][0])}</small></td><td class="cislo">{trva(min(x[1] for x in v))}</td><td class="cislo">{len(v)}</td></tr>')
+            a, b = prvy_posledny(x[0] for x in v)
+            r.append(f'<tr><td>{nazov}<small>{f"od {a} do {b}" if len(v) > 1 else "o " + a}</small></td><td class="cislo">{trva(min(x[1] for x in v))}</td><td class="cislo">{len(v)}</td></tr>')
         c.append('<section id="priame"><h2>Kam sa dostaneš bez prestupu</h2>\n<div class="tabulka priame"><table><thead><tr><th scope="col">Stanica</th><th scope="col" class="cislo">Trvá</th><th scope="col" class="cislo">Vlakov</th></tr></thead><tbody>\n' + '\n'.join(r) + '\n</tbody></table></div>\n<p class="tlmene">Priame vlaky v bežn' + ('ý pracovný deň' if prac.get(i) else 'ú sobotu') + '.</p></section>')
     c.append('</main>')
     c.append('<nav class="trate" aria-label="Stanice v okolí"><h2>Stanice v okolí</h2>\n<ul class="zoznam">\n' + '\n'.join(f'<li><a class="riadok" href="../{STANICE[k]}/"><span>{E(KR[k])}</span><small>{str(round(x)) if x >= 1 else "do 1"} km</small></a></li>' for x, k in okolie) + '\n</ul></nav>')
     pocet = len(meta['typ'].get(i, []))
     if pocet:
-        v = meta['typ'][i]
-        veta = f'V pracovný deň odtiaľto ide {mnozne(pocet, "vlak", "vlaky", "vlakov")}, prvý o {hm(v[0][0])}, posledný o {hm(v[-1][0])}.' if pocet > 1 else f'V pracovný deň odtiaľto ide jeden vlak o {hm(v[0][0])}.'
+        a, b = prvy_posledny(x[0] for x in meta['typ'][i])
+        slovo = 'odchádza' if pocet > 4 or pocet == 1 else 'odchádzajú'
+        veta = f'V pracovný deň odtiaľto {slovo} {mnozne(pocet, "vlak", "vlaky", "vlakov")}, prvý o {a}, posledný o {b}.' if pocet > 1 else f'V pracovný deň odtiaľto odchádza jeden vlak o {a}.'
     else:
         veta = 'Vlaky sem jazdia iba vo vybrané dni.'
     titul = f'Odchody vlakov {n}: meškania a príchody naživo'
@@ -241,7 +250,7 @@ def stranka_stanice(i, dnes, odch, prich, prac, sobota, okolie, meta, trate):
         popis = f'Najbližšie vlaky zo stanice {kr} s meškaním naživo a príchody. {veta}'
     st = KOD[i]
     graf = [{'@type': 'TrainStation', 'name': n, 'url': f'{WEB}stanice/{STANICE[i]}/', 'geo': {'@type': 'GeoCoordinates', 'latitude': st[2], 'longitude': st[3]}, 'address': {'@type': 'PostalAddress', 'addressCountry': 'SK'}}]
-    hlava = '' if ciele else '\n<meta name="robots" content="noindex">'  # bezne sem nic nejde
+    hlava = SPOJ + ('' if ciele else '\n<meta name="robots" content="noindex">')  # bezne sem nic nejde
     return Z.obal(f'stanice/{STANICE[i]}/', titul, popis[:160], '\n'.join(c), '../../', meta, [('Stihnem', ''), ('Odchody vlakov', 'stanice/'), (n, f'stanice/{STANICE[i]}/')], ('stanice/', 'Všetky stanice'), PATA, 'stanice/zive.js', graf, hlava)
 
 
@@ -299,7 +308,7 @@ def stranka_vlaku(n, v, dnes, dni, rovnake, meta):
     popis = f'Kde je práve vlak {n}, koľko mešká a kedy príde do ďalších zastávok. Ide zo stanice {KR[z]} ({hm(o)}) do stanice {KR[k]} ({hm(o + j.a[-1])}).'
     zv = lambda s: {'@type': 'TrainStation', 'name': MENO[s]}
     graf = [{'@type': 'TrainTrip', 'trainNumber': n, **({'trainName': j.meno} if j.meno else {}), 'departureStation': zv(z), 'arrivalStation': zv(k), 'departureTime': miestny(o).isoformat(), 'arrivalTime': miestny(o + j.a[-1]).isoformat(), 'provider': {'@type': 'Organization', 'name': j.dop}}]
-    hlava = '' if j.druh.upper() in DIALKOVE else '\n<meta name="robots" content="noindex">'
+    hlava = SPOJ + ('' if j.druh.upper() in DIALKOVE else '\n<meta name="robots" content="noindex">')
     return Z.obal(f'vlaky/{j.adresa}/', titul, popis[:160], '\n'.join(c), '../../', meta, [('Stihnem', ''), ('Kde je vlak', 'vlaky/'), (cely, f'vlaky/{j.adresa}/')], ('vlaky/', 'Všetky vlaky'), PATA, 'stanice/zive.js', graf, hlava)
 
 
