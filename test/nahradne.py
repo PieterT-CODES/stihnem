@@ -41,7 +41,7 @@ def spust(g, spoje, poloha, kam, vyluky=VYL, url=W, sirka=390):
 with sync_playwright() as pw:
     b = pw.chromium.launch(executable_path='/usr/bin/google-chrome', args=['--no-sandbox', '--use-gl=angle', '--use-angle=swiftshader', '--enable-unsafe-swiftshader', '--ignore-gpu-blocklist'])
     sirka = lambda p: p.evaluate('document.documentElement.scrollWidth<=innerWidth')
-    KUTY, HOLIC, TRNAVA, DS = (48.6660, 17.0420), (48.8080, 17.1610), (48.3775, 17.5872), (47.9930, 17.6100)
+    KUTY, HOLIC, TRNAVA, DS, PUCHOV = (48.6660, 17.0420), (48.8080, 17.1610), (48.3775, 17.5872), (47.9930, 17.6100), (49.1208, 18.3292)
 
     p = spust(b, [[usek('Os 2422', SKALICA, 40, 84)], [usek('Os 2426', SKALICA, 160, 204)]], KUTY, 'skalica')
     t = p.inner_text('.vybrana'); print(t)
@@ -49,6 +49,11 @@ with sync_playwright() as pw:
     p.screenshot(path='test/n1.png'); p.click('.vybrana'); t = p.inner_text('#okno'); print(t)
     ok('Náhradný autobus' in t and 'za vlak Os 2422' in t and 'zastávka Holíč, MsÚ' in t and 'zastávka Kopčany, kaplnka' in t and 'Lístok si kúp vopred' in t and 'Bicykle' in t, 'detail autobusu'); p.screenshot(path='test/n2.png')
     p.click('[data-zavri]'); p.click('#info'); ok('zoznamu výluk ZSSK' in p.inner_text('#okno'), 'zdroj v okne o appke')
+
+    if '"k":"Vsetín"' in VYL:
+        p = spust(b, [[usek('EC 122', ['Púchov', 'Horní Lideč', 'Vsetín'], 40, 94)], [usek('Ex 627', ['Púchov', 'Žilina'], 50, 74)]], PUCHOV, 'vsetin'); t = p.inner_text('.vybrana'); print(t)
+        ok('Náhradný autobus spred stanice' in t and 'priamy vlak' not in t, 'Púchov – Vsetín je autobus'); ok('priamy vlak' in p.inner_text('.spoj >> nth=1'), 'vlak na inú trať ostáva vlakom')
+        p.click('.vybrana'); ok('zastávka Vsetín, na Deltě' in p.inner_text('#okno'), 'zastávka vo Vsetíne'); p.click('[data-zavri]'); p.click('#info'); ok('Púchov – Vsetín je podľa Českých dráh.' in p.inner_text('#okno'), 'druhý zdroj v okne o appke')
 
     p = spust(b, [[usek('Os 2425', SKALICA[::-1][2:], 40, 70)]], HOLIC, 'kuty')
     ok('zo zastávky Holíč, MsÚ' in p.inner_text('.vybrana'), 'Holíč: autobus od úradu'); ok('Cesta vedie na zastávku Holíč, MsÚ' in p.inner_text('#cestaPopis'), 'vysvetlenie pri mape')

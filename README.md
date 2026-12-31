@@ -56,7 +56,7 @@ Web aj Android appka vznikajú z tých istých súborov v priečinku `web`.
 | Spustiť skúšky | `python3 test/test.py`, `python3 test/nahradne.py` |
 | Nové obrázky do README | `python3 test/ukazka.py` |
 
-Priečinok `docs` zverejňuje GitHub Pages cez `.github/workflows/web.yml`. Na zostavenie Android appky treba vlastný podpisový kľúč `kluc.jks` a jeho heslo v súbore `heslo.txt`. Do repozitára nepatria. Zastávky náhradných autobusov, ktoré nie sú pri stanici, majú polohu v `zastavky.json`.
+Priečinok `docs` zverejňuje GitHub Pages cez `.github/workflows/web.yml`. Na zostavenie Android appky treba vlastný podpisový kľúč `kluc.jks` a jeho heslo v súbore `heslo.txt`. Do repozitára nepatria. Zastávky náhradných autobusov, ktoré nie sú pri stanici, majú polohu v `zastavky.json`. Výluky, ktoré v zozname ZSSK nie sú, sa píšu ručne do `vyluky_ine.json`.
 
 ## Chyby a nápady
 

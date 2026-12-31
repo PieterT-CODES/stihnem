@@ -1,0 +1,6 @@
+[
+ {"z":"Púchov","k":"Vsetín","zi":"5617725","ki":"5435442","dni":[["2026-12-13","2027-04-08"]],"od":"00:05","do":"23:55","nad":true,"typ":"Náhradný autobus",
+  "vlaky":["EC 120","EC 121","EC 122","EC 123","EC 124","EC 125","EC 126","EC 127","EC 128","EC 129","EC 220","EC 221","EC 222","EC 223"],
+  "zast":{"5617725":{"p":1},"5433652":{"z":"Horní Lideč, u žel.st."},"5435442":{"z":"Vsetín, na Deltě"}},
+  "podla":"Českých dráh","zdroj":"https://www.cd.cz/jizdni-rad/omezeni-provozu/vyluka/25859/","skontrolovane":"2026-12-31"}
+]

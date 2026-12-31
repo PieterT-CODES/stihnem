@@ -1,4 +1,4 @@
-# Vyluky zo stranky ZSSK do web/vyluky.js. Grafikon ZSR vedie nahradne autobusy ako vlaky,
+# Vyluky zo stranky ZSSK (a rucny vyluky_ine.json) do web/vyluky.js. Grafikon ZSR vedie nahradne autobusy ako vlaky,
 # az tento zoznam povie, ktory vlak nahradza autobus a odkial odchadza.
 # Pouzitie: python3 vyluky.py [ulozena_stranka.html]
 import html, json, re, sys, time, unicodedata, urllib.parse, urllib.request
@@ -123,8 +123,12 @@ def spracuj(stranka, stanice):
             if re.search(r'nie je možné zabezpečiť prepravu bicyklov', t):
                 v['bicykel'] = 0
         zoznam.append(v)
-    zoznam.sort(key=lambda v: (not v['nad'], v['dni'][0][0], v['z']))
     return zoznam
+
+
+def ine(dnes, subor='vyluky_ine.json'):
+    """Vyluky, ktore zoznam ZSSK nema (vlaky inych dopravcov). Pisu sa rucne, po skonceni vypadnu samy."""
+    return [{k: x for k, x in v.items() if k not in ('zdroj', 'skontrolovane')} for v in json.load(open(subor, encoding='utf-8')) if v['dni'][-1][1] >= dnes]
 
 
 # ---- poloha zastavok, ktore nie su pri stanici ----
@@ -167,7 +171,8 @@ if __name__ == '__main__':
     subor = sys.argv[1] if len(sys.argv) > 1 else None
     stranka = open(subor, encoding='utf-8').read() if subor else stiahni(ZDROJ).decode('utf-8')
     S = Stanice(nacitaj_stanice())
-    zoznam = spracuj(stranka, S)
+    zoznam = spracuj(stranka, S) + ine(time.strftime('%Y-%m-%d'))
+    zoznam.sort(key=lambda v: (not v['nad'], v['dni'][0][0], v['z']))
     dopln_polohy(zoznam, S, None if subor else transitous)
     vysledok = {'overene': int(time.time() * 1000), 'zoznam': zoznam}
     with open(VYSTUP, 'w', encoding='utf-8') as o:
