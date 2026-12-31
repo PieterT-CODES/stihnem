@@ -29,6 +29,14 @@ jobs:
           python3 stanice.py /tmp/zsr.zip stiahnuty
           cp web/stanice.js docs/stanice.js
           python3 doprava.py /tmp/zsr.zip
+          python3 poriadok.py /tmp/zsr.zip
+          cp web/poriadok.js docs/poriadok.js
+          python3 - <<'P'
+          import zipfile
+          z=zipfile.ZipFile('/tmp/zsr.zip')
+          for n in z.namelist():
+              d=z.read(n).decode('utf-8-sig').splitlines();print('SUBOR',n,len(d));print('   ','\n    '.join(d[:4]))
+          P
       - name: Obnov vyluky
         continue-on-error: true
         run: |
@@ -46,13 +54,13 @@ jobs:
         continue-on-error: true
         run: |
           # cas overenia sa meni denne, uklada sa iba zmena dat; raz za mesiac aj tak, inak GitHub dennu obnovu po 60 dnoch vypne
-          bez() { sed -E 's/"overene": ?("[^"]*"|[0-9]*)//'; }
-          zmena=0; for f in docs/stanice.js docs/vyluky.js stranky/plan.json stranky/doprava.json; do [ "$(git show HEAD:$f 2>/dev/null | bez | sha256sum)" = "$(bez < $f | sha256sum)" ] || zmena=1; done
+          bez() { sed -E 's/"(overene|kedy)": ?("[^"]*"|[0-9]*)//'; }
+          zmena=0; for f in docs/stanice.js docs/poriadok.js docs/vyluky.js stranky/plan.json stranky/doprava.json; do [ "$(git show HEAD:$f 2>/dev/null | bez | sha256sum)" = "$(bez < $f | sha256sum)" ] || zmena=1; done
           vek=$(( ($(date +%s) - $(git log -1 --format=%ct)) / 86400 ))
           if [ $zmena = 1 ] || { [ $vek -ge 30 ] && ! git diff --quiet; }; then
             git config user.name "github-actions[bot]"
             git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-            git add web/stanice.js docs/stanice.js web/vyluky.js docs/vyluky.js stranky
+            git add web/stanice.js docs/stanice.js web/poriadok.js docs/poriadok.js web/vyluky.js docs/vyluky.js stranky
             git commit -m "Obnova grafikonu a vyluk"
             git push
           fi
