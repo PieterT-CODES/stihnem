@@ -8,7 +8,7 @@ def r(a,b):
     global h
     assert h.count(a)==1,a;h=h.replace(a,b)
 r('<title>Stihnem</title>','''<title>Stihnem: najbližší vlak, ktorý ešte chytíš</title>
-<meta name="description" content="Napíš, kam ideš. Appka zistí, kde si, nájde najbližšiu stanicu, cestu k nej a prvý vlak, ktorý stihneš. Neoficiálna appka.">
+<meta name="description" content="Napíš, kam ideš. Appka zistí, kde si, vyberie stanicu, z ktorej budeš v cieli najskôr, a ukáže prvý vlak, ktorý stihneš. Funguje aj bez internetu.">
 <meta name="theme-color" content="#D3D5D1"><link rel="manifest" href="manifest.webmanifest"><link rel="icon" href="ikona-192.png"><link rel="apple-touch-icon" href="ikona-180.png"><meta name="apple-mobile-web-app-title" content="Stihnem">
 <meta property="og:title" content="Stihnem"><meta property="og:description" content="Najbližší vlak, ktorý ešte chytíš."><meta property="og:url" content="WEB"><meta property="og:image" content="WEBikona-512.png">
 <link rel="canonical" href="WEB"><script type="application/ld+json">{"@context":"https://schema.org","@type":"WebSite","name":"Stihnem","url":"WEB","inLanguage":"sk"}</script>'''.replace('WEB',open('domena.txt').read().strip()))
