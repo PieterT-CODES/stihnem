@@ -1,0 +1,17 @@
+# Docasne: zisti, v akom tvare su zdroje vyluk. Pred spojenim do main sa zmaze.
+name: Zdroje (skuska)
+on:
+  push:
+    branches: [vyluky]
+    paths: [zdroje_skuska.py]
+permissions:
+  contents: read
+jobs:
+  zdroje:
+    runs-on: ubuntu-latest
+    timeout-minutes: 8
+    steps:
+      - uses: actions/checkout@v7
+      - run: |
+          python3 -m venv /tmp/v && /tmp/v/bin/pip -q install pdfplumber
+          /tmp/v/bin/python zdroje_skuska.py
