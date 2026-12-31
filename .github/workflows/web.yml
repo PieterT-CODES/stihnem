@@ -31,7 +31,7 @@ jobs:
           python3 doprava.py /tmp/zsr.zip
           python3 poriadok.py /tmp/zsr.zip
           cp web/poriadok.js docs/poriadok.js
-          [ "${{ github.ref_name }}" = main ] || node test/porovnaj.mjs 48 || true
+          [ "${{ github.ref_name }}" = main ] || node test/porovnaj.mjs 90 23 || true
       - name: Obnov vyluky
         continue-on-error: true
         run: |

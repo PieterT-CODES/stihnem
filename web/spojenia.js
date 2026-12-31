@@ -1,7 +1,7 @@
 /* Spojenia sa pocitaju priamo v telefone z cestovneho poriadku (poriadok.js), aj bez internetu.
    Vysledok ma tvar odpovede sluzby Transitous, preto ho zvysok appky spracuje rovnako. */
 {
-const PRESTUP=4,MAX=3,DEN=864e5,NIKDY=1e9; // najmenej minut na prestup, najviac prestupov
+const PRESTUP=3,MAX=5,DEN=864e5,NIKDY=1e9; // najmenej minut na prestup, najviac prestupov
 let P=null,por,zac,kal,beh,vaha,peso,posledny=null;
 const pasmo=new Intl.DateTimeFormat("sv-SE",{timeZone:"Europe/Bratislava",year:"numeric",month:"2-digit",day:"2-digit",hour:"2-digit",minute:"2-digit",second:"2-digit"});
 const miestny=t=>pasmo.format(t).replace(" ","T"),posun=t=>Date.parse(miestny(t)+"Z")-Math.floor(t/1e3)*1e3;
