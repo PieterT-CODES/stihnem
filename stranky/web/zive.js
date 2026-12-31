@@ -67,9 +67,9 @@ if($("vlak")){
  pravidelne(async()=>{const j=vyber();if(!j)return;if(j.z-Date.now()>108e5){zive=null;kresli(j);return void($("aktual").textContent="Meškanie sa ukáže pred odchodom.")}
   $("aktual").textContent||="Zisťujem meškanie…";
   try{const o=+j.l.dataset.o,r=await sluzba("trip",{tripId:`${j.d.replace(/-/g,"")}_${String(Math.floor(o/60)).padStart(2,0)}:${String(o%60).padStart(2,0)}_sk-zsr_${j.l.dataset.id}`,detailedLegs:false}),l=r.legs[0],c=x=>x?Date.parse(x):0,zast=[l.from,...(l.intermediateStops||[]),l.to].map(x=>({a:c(x.arrival),d:c(x.departure)})),p=l.to;
-   // sluzba niekedy posle nezmysel, napriklad ze vlak bude vo vsetkych zastavkach naraz; to je ako ziadny udaj
-   const plan=c(p.scheduledArrival)-c(l.from.scheduledDeparture),dobre=c(p.arrival)-c(l.from.departure)>plan/2;
-   zive={j:j.z,zive:!!l.realTime&&dobre,zrus:!!(l.cancelled||l.tripCancelled),zast:dobre&&zast.length==[...j.l.children].filter(x=>x.dataset.a).length?zast:null,mes:dobre?Math.max(0,min(c(p.arrival)-c(p.scheduledArrival))):0};$("aktual").textContent=`Aktualizované o ${cas(Date.now())}`}
+   // sluzba niekedy pozna meskanie iba v prvej stanici a dalsie zastavky da naraz v tej istej minute; vlak tam nemoze byt skor, nez trva cesta
+   const li=[...j.l.children].filter(x=>x.dataset.a).map(x=>[+x.dataset.a,+x.dataset.d]);if(zast.length==li.length)for(let i=1;i<li.length;i++){const z=zast[i],q=Math.max(zast[i-1].d,j.z+li[i-1][1]*MIN),r=(li[i][0]-li[i-1][1])*MIN;if(z.a-q<.6*r)z.a=q+r;if(z.d)z.d=Math.max(z.d,z.a)}
+   zive={j:j.z,zive:!!l.realTime,zrus:!!(l.cancelled||l.tripCancelled),zast:zast.length==li.length?zast:null,mes:Math.max(0,min(zast.at(-1).a-c(p.scheduledArrival)))};$("aktual").textContent=`Aktualizované o ${cas(Date.now())}`}
   catch(x){$("aktual").textContent=x==404?"Živé údaje o tomto vlaku služba nemá.":nejde(x)}
   kresli(j)});
  setInterval(()=>{const j=vyber();if(j&&!D.hidden)kresli(j)},2e4)}
