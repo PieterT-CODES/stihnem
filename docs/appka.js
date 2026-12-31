@@ -118,7 +118,7 @@ const sposob=()=>{if(!trasa)return null;if(vybrany&&trasa[vybrany])return vybran
 const chodza=()=>{const s=sposob();return s?Math.max(1,Math.ceil(trasa[s].s/60)):0};
 async function hladajCestu(){if(hlada&&trasa)return;const kto=++cc,s=z,od=ja&&{...ja};if(!od||km(od,s)>150){trasa=null;kresliCestu();return}
   const stara=trasa?.s==s?trasa:null;let t;hlada=true;
-  try{const d=await stiahni("/api/v5/plan?"+new URLSearchParams({fromPlace:od.lat.toFixed(5)+","+od.lon.toFixed(5),toPlace:s.lat+","+s.lon,transitModes:"",directModes:"WALK,BIKE,CAR",maxDirectTime:"7200",detailedTransfers:"false",detailedLegs:"true"}));t={};
+  try{const d=await stiahni("/api/v5/plan?"+new URLSearchParams({fromPlace:od.lat.toFixed(5)+","+od.lon.toFixed(5),toPlace:s.lat+","+s.lon,transitModes:"",directModes:"WALK,BIKE,CAR_DROPOFF",maxDirectTime:"7200",detailedTransfers:"false",detailedLegs:"true"}));t={};
     for(const x of d.direct||[]){const q=x.legs.filter(l=>l.legGeometry?.points);if(!q.length)continue;const k=["CAR","BIKE"].find(k=>q.some(l=>l.mode==k))||"WALK",c={s:x.duration,m:q.reduce((a,l)=>a+(l.distance||0),0),b:q.flatMap(l=>Mapa.rozbal(l.legGeometry.points))};if(!t[k]||c.s<t[k].s)t[k]=c}
     if(!SP.some(p=>t[p[0]]))throw 0}
   catch{if(kto!=cc)return;hlada=false;if(stara&&!stara.odhad){stara.kedy=Date.now();return}t=odhad()}

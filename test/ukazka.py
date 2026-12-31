@@ -24,3 +24,4 @@ I=[zaobli(Image.open(f).convert('RGB'),48) for f in O];w,h=I[0].size;m=40;q=Imag
 for n,i in enumerate(I):q.paste(i,(n*(w+m),0),i)
 q.resize((q.width*3//4,h*3//4),Image.LANCZOS).save('obrazky/ukazka.png',optimize=True)
 i=Image.open('obrazky/pocitac.png').convert('RGB');zaobli(i,28).resize((1600,950),Image.LANCZOS).save('obrazky/pocitac.png',optimize=True)
+# posledna zmena: cas autom
