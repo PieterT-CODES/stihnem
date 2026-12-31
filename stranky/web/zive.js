@@ -46,7 +46,7 @@ if($("vlak")){
  const meno=li=>(li.querySelector("a")||li.querySelector("span").firstChild).textContent;
  const kedy=j=>{const r=Math.round((Date.parse(j.d)-Date.parse(den(Date.now())))/DEN),w=["v nedeľu","v pondelok","v utorok","v stredu","vo štvrtok","v piatok","v sobotu"][new Date(j.d).getUTCDay()];return r==0?"dnes":r==1?"zajtra":`${w} ${datum(Date.parse(j.d)+432e5)}`};
  const napis=(a,b)=>{$("stav").querySelector("strong").textContent=a;$("kde").textContent=b};
- let zive=null,vsetky=false;
+ let zive=null,vsetky=false,cakam=true;
  /* jazda, o ktoru ide: ta, co je na ceste alebo docestovala pred menej nez 3 hodinami, inak najblizsia dalsia */
  function vyber(){const t=Date.now();return jazdy.filter(j=>j.z<=t&&j.k+(zive?.j==j.z?zive.mes:0)*MIN+108e5>t).at(-1)||jazdy.find(j=>j.z>t)}
  function kresli(j){const t=Date.now(),li=[...j.l.children].filter(x=>x.dataset.a),dalsia=jazdy.find(x=>x.z>Math.max(t,j.z)),z=zive&&zive.j==j.z?zive:null,n=li.length-1;zoz.forEach(l=>l.hidden=l!=j.l);
@@ -55,6 +55,7 @@ if($("vlak")){
    const p=x.querySelector("small.pr");if(p)p.textContent=`príchod ${cas(z?.zive?Math.max(a,j.z+x.dataset.a*MIN):j.z+x.dataset.a*MIN)}`});
   D.querySelectorAll("li.tu,li.skryte").forEach(x=>x.remove());li.forEach(x=>x.hidden=false);
   const potom=dalsia?` Najbližšie ide ${kedy(dalsia)} o ${cas(dalsia.z)}.`:"",mes=i=>Math.max(0,min((i<n?s[i].d:s[i].a)-s[i].pl)),nadpis=m=>m>0?`Mešká ${trva(m)}`:"Ide načas",ciel=`Do cieľa príde o ${cas(s[n].a)}.`;
+  if(cakam&&t>=s[0].d)return napis("Zisťujem, kde je vlak","O chvíľu ukážem jeho polohu a meškanie."); // kym sluzba neodpovie, netvrdi, ze uz dosiel
   if(z?.zrus)return napis("Vlak je zrušený",`${kedy(j)=="dnes"?"Dnes":"Tentoraz"} nejde.${potom}`);
   const doCiela=` Do stanice ${meno(li[n])} má prísť o ${cas(s[n].a)}.`;
   if(t<s[0].d){const o=min(s[0].d-t),dn=kedy(j),zo=`Zo stanice ${meno(li[0])}`;if(z?.zive&&mes(0)>0)return napis(nadpis(mes(0)),`${zo} vyrazí o ${cas(s[0].d)}, nie o ${cas(s[0].pl)}.${doCiela}`);
@@ -64,14 +65,14 @@ if($("vlak")){
   if(i>3&&!vsetky){li.slice(0,i).forEach(x=>x.hidden=true);const x=D.createElement("li"),b=D.createElement("button");x.className="skryte";b.textContent=`Ukázať ${i} ${i<5?"predošlé zastávky":"predošlých zastávok"}`;b.onclick=()=>{vsetky=true;kresli(j)};x.append(b);li[0].before(x)}
   napis(z?.zive?nadpis(mes(stoji?i:i+1)):"Meškanie nehlásené",`${z?.zive?"Práve":"Podľa cestovného poriadku"} ${stoji?`stojí v stanici ${meno(li[i])}, odchádza o ${cas(s[i].d)}`:`ide medzi stanicami ${meno(li[i])} a ${meno(li[i+1])}, kam príde o ${cas(s[i+1].a)}`}.${i+1<n||stoji?" "+ciel:""}`)}
  let akt=vyber();if(akt)kresli(akt);
- pravidelne(async()=>{const j=vyber();if(!j)return;if(j.z-Date.now()>108e5){zive=null;kresli(j);return void($("aktual").textContent="Meškanie sa ukáže pred odchodom.")}
+ pravidelne(async()=>{const j=vyber();if(!j)return;if(j.z-Date.now()>108e5){zive=null;cakam=false;kresli(j);return void($("aktual").textContent="Meškanie sa ukáže pred odchodom.")}
   $("aktual").textContent||="Zisťujem meškanie…";
   try{const o=+j.l.dataset.o,r=await sluzba("trip",{tripId:`${j.d.replace(/-/g,"")}_${String(Math.floor(o/60)).padStart(2,0)}:${String(o%60).padStart(2,0)}_sk-zsr_${j.l.dataset.id}`,detailedLegs:false}),l=r.legs[0],c=x=>x?Date.parse(x):0,zast=[l.from,...(l.intermediateStops||[]),l.to].map(x=>({a:c(x.arrival),d:c(x.departure)})),p=l.to;
    // sluzba niekedy pozna meskanie iba v prvej stanici a dalsie zastavky da naraz v tej istej minute; vlak tam nemoze byt skor, nez trva cesta
    const li=[...j.l.children].filter(x=>x.dataset.a).map(x=>[+x.dataset.a,+x.dataset.d]);if(zast.length==li.length)for(let i=1;i<li.length;i++){const z=zast[i],q=Math.max(zast[i-1].d,j.z+li[i-1][1]*MIN),r=(li[i][0]-li[i-1][1])*MIN;if(z.a-q<.6*r)z.a=q+r;if(z.d)z.d=Math.max(z.d,z.a)}
    zive={j:j.z,zive:!!l.realTime,zrus:!!(l.cancelled||l.tripCancelled),zast:zast.length==li.length?zast:null,mes:Math.max(0,min(zast.at(-1).a-c(p.scheduledArrival)))};$("aktual").textContent=`Aktualizované o ${cas(Date.now())}`}
   catch(x){$("aktual").textContent=x==404?"Živé údaje o tomto vlaku služba nemá.":nejde(x)}
-  kresli(j)});
+  cakam=false;kresli(j)});
  setInterval(()=>{const j=vyber();if(j&&!D.hidden)kresli(j)},2e4)}
 
 /* ---- co prave mesko ---- */
