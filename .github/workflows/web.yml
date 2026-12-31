@@ -7,6 +7,11 @@ on:
   schedule:
     - cron: "23 3 * * *"
   workflow_dispatch:
+    inputs:
+      vsetko:
+        description: Ohlasit vyhladavacom vsetky stranky (po zmene domeny)
+        type: boolean
+        default: false
 permissions:
   contents: write
 concurrency:
@@ -80,4 +85,4 @@ jobs:
       - uses: actions/checkout@v7
       - name: Ohlas zmenene stranky vyhladavacom (IndexNow - Bing, Seznam a dalsie)
         continue-on-error: true
-        run: python3 ohlas.py
+        run: python3 ohlas.py ${{ inputs.vsetko && '--vsetko' || '' }}

@@ -4,7 +4,7 @@
 
 Napíšeš, kam ideš. Appka zistí, kde si, nájde stanicu, z ktorej budeš v cieli najskôr, spočíta cestu k nej a zvýrazní prvý vlak, ktorý stihneš.
 
-**[Otvoriť appku](https://pietert-codes.github.io/stihnem/)**
+**[Otvoriť appku](https://stihnem.sk/)**
 
 ![Štyri obrazovky appky: zadanie cieľa, vlaky z Trnavy do Košíc s mapou cesty na stanicu, zväčšená mapa a vlaky s prestupom do Banskej Bystrice](obrazky/ukazka.png)
 
@@ -22,8 +22,8 @@ Zľava: zadáš cieľ, vidíš cestu na stanicu aj najbližšie vlaky, mapu si m
 - Zobrazí priame vlaky aj prestupy, čas čakania a meškanie, ak je známe. Keď vlak mešká a nestihne prípoj, nájde iný.
 - Pri výluke povie, že namiesto vlaku ide náhradný autobus, a kde stojí.
 - Označí spojenia, pri ktorých by si sa vracal späť.
-- Na webe má [odchody a príchody](https://pietert-codes.github.io/stihnem/stanice/) každej slovenskej stanice, [polohu a meškanie](https://pietert-codes.github.io/stihnem/vlaky/) každého vlaku a [práve meškajúce vlaky](https://pietert-codes.github.io/stihnem/meskania/).
-- Na webe má aj [stránky o výlukách](https://pietert-codes.github.io/stihnem/vyluky/) podľa trate: čo platí dnes, čo sa chystá a kde stojí autobus.
+- Na webe má [odchody a príchody](https://stihnem.sk/stanice/) každej slovenskej stanice, [polohu a meškanie](https://stihnem.sk/vlaky/) každého vlaku a [práve meškajúce vlaky](https://stihnem.sk/meskania/).
+- Na webe má aj [stránky o výlukách](https://stihnem.sk/vyluky/) podľa trate: čo platí dnes, čo sa chystá a kde stojí autobus.
 - Funguje na mobile aj počítači, v prehliadači aj nainštalovaná.
 
 Hľadá iba vlaky na Slovensku a ich pokračovanie do zahraničia, bez autobusov a MHD. Internet treba na meškania, mapu a presný čas cesty na stanicu.
@@ -46,7 +46,7 @@ Hľadá iba vlaky na Slovensku a ich pokračovanie do zahraničia, bez autobusov
 
 ## Súkromie
 
-Appka nemá účty, reklamy ani sledovanie návštevnosti. Polohu použije až po tvojom povolení a na výpočet cesty ju pošle službe Transitous. Viac je na stránke [Súkromie](https://pietert-codes.github.io/stihnem/sukromie.html).
+Appka nemá účty, reklamy ani sledovanie návštevnosti. Polohu použije až po tvojom povolení a na výpočet cesty ju pošle službe Transitous. Viac je na stránke [Súkromie](https://stihnem.sk/sukromie.html).
 
 ## Pre vývojárov
 

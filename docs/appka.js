@@ -28,7 +28,7 @@ const cakaju=new Map;let mc=0;
 window.odpoved=(id,kod,telo)=>{const f=cakaju.get(id);cakaju.delete(id);f?.(kod,telo)};
 const stiahni=cesta=>new Promise((ok,zle)=>{const id=++mc;cakaju.set(id,(kod,telo)=>{if(kod!=200)return zle(Object.assign(new Error,{kod}));try{ok(JSON.parse(telo))}catch{zle(Object.assign(new Error,{kod:-2}))}});Most.stiahni(id,cesta,pam.get("kontakt",""))});
 
-const okno=$("okno"),STRANKY=window.WEB?new URL("./",document.baseURI).href:"https://pietert-codes.github.io/stihnem/";
+const okno=$("okno"),STRANKY=window.WEB?new URL("./",document.baseURI).href:"https://stihnem.sk/";
 /* odkial */
 const okolo=()=>S.map(s=>({s,d:km(ja,s)})).sort((a,b)=>a.d-b.d);
 function najblizsia(){const o=okolo(),n=o[0];

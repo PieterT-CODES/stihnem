@@ -223,7 +223,7 @@ public class Hlavna extends Activity implements LocationListener {
     }
 
     // ---- udaje z webu: vyluky (ktore vlaky dnes nahradza autobus) a cestovny poriadok na vypocet spojeni v telefone ----
-    private static final String WEB = "https://pietert-codes.github.io/stihnem/";
+    private static final String WEB = "https://stihnem.sk/";
     private final java.util.Set<String> beriem = java.util.Collections.synchronizedSet(new java.util.HashSet<String>());
     private File udaje(String nazov) { return new File(getFilesDir(), nazov); }
 
