@@ -1,7 +1,7 @@
 # Stranky o vylukach do docs/vyluky z dat v stranky/ a web/. Spusta sa po web.py a kazdy den na GitHube.
 # Pouzitie: python3 stranky.py [2027-01-17]   (datum iba na skusky)
 import datetime as D, hashlib, heapq, html, json, os, re, shutil, sys, time
-from menu import menu
+from menu import menu, POCITADLO
 from math import asin, cos, radians, sin, sqrt
 from vyluky import Stanice, nacitaj_stanice, slova
 
@@ -474,7 +474,7 @@ def obal(adresa, titul, popis, obsah, hore, meta, omrvinky, pata=None, skript='v
 {pata or PATA.format(zssk=meta['zssk'], zsr=meta['zsr'], navyse=meta.get('navyse', ''))}
 </footer>
 </div>
-<script src="{hore}vyluky/zrno.js?{meta['verzia']}" defer></script><script src="{hore}{skript}?{meta['verzia']}" defer></script>
+<script src="{hore}vyluky/zrno.js?{meta['verzia']}" defer></script><script src="{hore}{skript}?{meta['verzia']}" defer></script>{POCITADLO}
 </body></html>
 '''
 

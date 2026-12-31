@@ -1,7 +1,7 @@
 # Zlozi web do docs/ (GitHub Pages) z tych istych suborov ako appka pre Android
 import os,re,shutil,hashlib,json,subprocess,sys
 from PIL import Image
-from menu import menu
+from menu import menu,POCITADLO
 STANICE=(('bratislava-hlavna-stanica','Bratislava'),('trnava','Trnava'),('trencin','Trenčín'),('zilina','Žilina'),('poprad-tatry','Poprad'),('kosice','Košice'),('presov','Prešov'),('banska-bystrica','Banská Bystrica'),('zvolen-osobna-stanica','Zvolen'),('nitra','Nitra'))
 D='docs';shutil.rmtree(D,ignore_errors=True)
 subprocess.run([sys.executable,'stranka.py',D],check=True)
@@ -20,9 +20,9 @@ r('#stiahnut{margin:auto auto 0}','.spodok{display:flex;flex-wrap:wrap;justify-c
 r('</style></head><body>','</style><script>{const q=new URLSearchParams(location.search),H=document.documentElement,s=matchMedia("(display-mode: standalone)").matches||navigator.standalone===true;H.classList.toggle("sama",s);if(q.has("kam")||q.has("od"))history.replaceState(history.state,"",location.pathname+location.search+"#appka");window.prepni=()=>H.classList.toggle("appka",s||location.hash=="#appka");prepni()}</script></head><body>\n'+open('web/uvod.html').read().replace('<!--MENU-->',menu()).replace('<!--STANICE-->',', '.join(f'<a href="stanice/{a}/">{n.replace(" ","&nbsp;")}</a>' for a,n in STANICE)))
 r('<script src="stanice.js"></script>','<script src="adresa.js"></script>\n<script src="stanice.js"></script>')
 r('<script src="maplibre-gl.js"></script>','<script src="maplibre-gl.js"></script>\n<script src="most-web.js"></script>')
-r('<script src="appka.js"></script>','<script src="appka.js"></script>\n<script src="qrcode.js"></script>\n<script src="web.js"></script>')
+r('<script src="appka.js"></script>','<script src="appka.js"></script>\n<script src="qrcode.js"></script>\n<script src="web.js"></script>\n'+POCITADLO)
 open(D+'/index.html','w').write(h)
-s=open('web/sukromie.html').read().replace('/*STYL*/',css.split('/*KONIEC STYLU*/')[0]);open(D+'/sukromie.html','w').write(s)
+s=open('web/sukromie.html').read().replace('/*STYL*/',css.split('/*KONIEC STYLU*/')[0]).replace('</body>',POCITADLO+'</body>');open(D+'/sukromie.html','w').write(s)
 for f in('most-web.js','web.js','qrcode.js','ukazka.webp'):shutil.copy('web/'+f,D)
 bg=Image.open('res/drawable-nodpi/ikona_pozadie.png').convert('RGBA');bg.alpha_composite(Image.open('res/drawable-nodpi/ikona_vlak.png'));bg=bg.convert('RGB').crop((40,40,392,392))
 for n in(180,192,512):bg.resize((n,n),Image.LANCZOS).save(f'{D}/ikona-{n}.png')

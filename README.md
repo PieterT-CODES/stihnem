@@ -46,7 +46,7 @@ Hľadá iba vlaky na Slovensku a ich pokračovanie do zahraničia, bez autobusov
 
 ## Súkromie
 
-Appka nemá účty, reklamy ani sledovanie návštevnosti. Polohu použije až po tvojom povolení a na výpočet cesty ju pošle službe Transitous. Viac je na stránke [Súkromie](https://stihnem.sk/sukromie.html).
+Appka nemá účty ani reklamy. Návštevy webu počíta GoatCounter bez cookies. Polohu použije až po tvojom povolení a na výpočet cesty ju pošle službe Transitous. Viac je na stránke [Súkromie](https://stihnem.sk/sukromie.html).
 
 ## Pre vývojárov
 

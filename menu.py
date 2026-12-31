@@ -9,3 +9,8 @@ def menu(hore='', kde=''):
     return (f'<header class="hlava"><a class="znacka" href="{hore or "./"}"><img src="{hore}ikona-192.png" width="34" height="34" alt="">Stihnem</a>'
             f'<button class="ponuka" aria-expanded="false" aria-controls="menu" onclick="{PREPNI}"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16"/></svg>Menu</button>'
             f'<nav id="menu" aria-label="Hlavné menu" onclick="this.previousElementSibling.setAttribute(\'aria-expanded\',false)">{odkazy}<a class="tlacidlo male" href="{hore}#appka">Otvoriť appku</a></nav></header>')
+
+
+_kod = open('navstevnost.txt', encoding='utf-8').read().strip()
+# pocitanie navstev bez cookies; prazdny navstevnost.txt ho vypne
+POCITADLO = f'<script data-goatcounter="https://{_kod}.goatcounter.com/count" async src="https://gc.zgo.at/count.js"></script>' if _kod else ''
