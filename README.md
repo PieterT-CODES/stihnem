@@ -19,7 +19,7 @@ Zľava: zadáš cieľ, vidíš cestu na stanicu aj najbližšie vlaky, mapu si m
 - Zobrazí priame vlaky aj prestupy, čas čakania a meškanie, ak je známe.
 - Pri výluke povie, že namiesto vlaku ide náhradný autobus, a kde stojí.
 - Označí spojenia, pri ktorých by si sa vracal späť.
-- Na webe má [stránky o výlukách](https://stihnem.sk/vyluky/) podľa trate: čo platí dnes, čo sa chystá a kde stojí autobus.
+- Na webe má [stránky o výlukách](https://pietert-codes.github.io/stihnem/vyluky/) podľa trate: čo platí dnes, čo sa chystá a kde stojí autobus.
 - Funguje na mobile aj počítači, v prehliadači aj nainštalovaná.
 
 Hľadá iba vlaky na Slovensku, bez autobusov a MHD. Na vyhľadanie spojenia treba internet.

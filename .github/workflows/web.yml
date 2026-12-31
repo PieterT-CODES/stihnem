@@ -75,3 +75,7 @@ jobs:
     steps:
       - id: pages
         uses: actions/deploy-pages@v5
+      - uses: actions/checkout@v7
+      - name: Ohlas zmenene stranky vyhladavacom (IndexNow - Bing, Seznam a dalsie)
+        continue-on-error: true
+        run: python3 ohlas.py
