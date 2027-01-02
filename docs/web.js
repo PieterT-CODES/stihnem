@@ -14,7 +14,7 @@ const b=$("stiahnut");b.hidden=nainstalovana();addEventListener("appinstalled",(
 const adresa=()=>location.origin+location.pathname.replace(/index\.html$/,"");
 b.onclick=()=>{const pwa=vyzva?`<button class="tlacidlo" id="pwa">Nainštalovať z prehliadača</button>`:"";let h;
  if(ios)h=`<p>Na iPhone sa appka pridáva z prehliadača Safari:</p><ol class="kroky"><li>Dole ťukni na ikonu zdieľania.</li><li>Vyber „Pridať na plochu“.</li><li>Potvrď „Pridať“.</li></ol>`;
- else if(android)h=`${pwa}<p class="tlmene stred">${vyzva?"Najjednoduchšie, bez povoľovania inštalácie.":"V ponuke prehliadača (tri bodky) vyber „Pridať na plochu“ alebo „Inštalovať“."}</p>`;
+ else if(android)h=`${pwa}<p class="tlmene stred">${vyzva?"Najjednoduchšie, bez povoľovania inštalácie.":"V ponuke prehliadača (tri bodky) vyber „Pridať na plochu“ alebo „Inštalovať“."}</p><a class="tlacidlo druhe" href="stihnem.apk" download>Stiahnuť súbor APK</a><p class="tlmene stred">Samostatná appka pre Android 8 a novší. Telefón sa opýta na povolenie inštalácie z prehliadača.</p>`;
  else{const q=qrcode(0,"M");q.addData(adresa());q.make();const n=q.getModuleCount();let d="";for(let y=0;y<n;y++)for(let x=0;x<n;x++)if(q.isDark(y,x))d+=`M${x} ${y}h1v1h-1z`;
   h=`<p class="stred">Do mobilu: namier fotoaparát na kód a otvor stránku v telefóne.</p><svg class="qr" viewBox="-2 -2 ${n+4} ${n+4}" role="img" aria-label="QR kód s adresou appky"><path d="${d}"/></svg><p class="stred adresa"></p>${pwa?`<p class="tlmene stred">Alebo ako okno na tomto počítači:</p>${pwa}`:""}`}
  okno.innerHTML=`<h2>Stiahnuť appku</h2>${h}<button class="tlacidlo druhe" data-zavri>Zavrieť</button>`;const a=okno.querySelector(".adresa");if(a)a.textContent=adresa();okno.showModal();okno.scrollTop=0;
