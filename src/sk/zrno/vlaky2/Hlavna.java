@@ -180,7 +180,7 @@ public class Hlavna extends Activity implements LocationListener {
         String k = kontakt == null ? "" : kontakt.replaceAll("[^\\x20-\\x7E]", "").trim();
         String a = getString(R.string.adresa).trim();
         if (!a.isEmpty()) k = "+" + a;
-        return "Stihnem/2.8" + (k.isEmpty() ? "" : " (" + k + ")");
+        return "Stihnem/2.9" + (k.isEmpty() ? "" : " (" + k + ")");
     }
 
     /** Raz denne sa spyta, ci je novy grafikon. Ked sa nezmenil, nic sa nestahuje. */

@@ -24,7 +24,7 @@ with sync_playwright() as p:
     hl=lambda g,t='banska bys':(g.fill('#kam',t),g.press('#kam','Enter'),g.wait_for_timeout(2500))
     AN=dict(user_agent='Mozilla/5.0 (Linux; Android 14; Pixel 8) AppleWebKit/537.36 Chrome/140 Mobile Safari/537.36',has_touch=True,is_mobile=True,device_scale_factor=2)
     g=nova(412,870,**AN);ok(g.evaluate('ADRESA')=='https://github.com/PieterT-CODES/stihnem','adresa projektu');g.goto('https://tester.github.io/stihnem/');g.wait_for_timeout(400);ok(g.is_visible('#stiahnut') and pret(g),'ponuka stiahnutia');g.screenshot(path='test/w1.png')
-    g.click('#stiahnut');ok(g.is_visible('a[href="stihnem.apk"]'),'APK v ponuke');g.screenshot(path='test/w2.png');g.click('[data-zavri]');g.click('.w-prvy .tlacidlo')
+    g.click('#stiahnut');ok(g.is_visible('a[href="stihnem.apk"]')==('stihnem.apk' in open('docs/web.js').read()),'APK v ponuke, iba ked je aktualny');g.screenshot(path='test/w2.png');g.click('[data-zavri]');g.click('.w-prvy .tlacidlo')
     hl(g);ok(g.inner_text('#trasa').startswith('Trnava') and g.locator('.spoj').count()==3,'spoje na webe '+g.inner_text('#trasa'));ok('user-agent-x' not in api[-1].headers and api[-1].headers.get('referer','').startswith('https://tester.github.io'),'referer');g.screenshot(path='test/w3.png',full_page=True)
     g.click('#info');ok(g.locator('#kontakt').count()==0 and g.locator('#okno a[href="https://github.com/PieterT-CODES/stihnem"]').count()==1 and g.locator('#okno a[href="https://transitous.org/sources/"]').count()==1,'o appke');g.screenshot(path='test/w4.png')
     g.go_back();g.wait_for_timeout(200);ok(not g.evaluate("document.getElementById('okno').open") and g.is_visible('#vysledky'),'Spat zavrie okno');g.go_back();g.wait_for_timeout(200);ok(g.is_visible('#domov'),'Spat na uvod')

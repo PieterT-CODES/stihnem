@@ -29,6 +29,14 @@ for n in(180,192,512):bg.resize((n,n),Image.LANCZOS).save(f'{D}/ikona-{n}.png')
 json.dump({'name':'Stihnem','short_name':'Stihnem','lang':'sk','description':'Najbližší vlak, ktorý ešte chytíš.','start_url':'./','scope':'./','id':'./','display':'standalone','background_color':'#D3D5D1','theme_color':'#D3D5D1','icons':[{'src':f'ikona-{n}.png','sizes':f'{n}x{n}','type':'image/png','purpose':p} for n in(192,512) for p in('any','maskable')]},open(D+'/manifest.webmanifest','w'),ensure_ascii=False,indent=1)
 open(D+'/.nojekyll','w').close()
 if os.path.exists('Stihnem.apk'):shutil.copy('Stihnem.apk',D+'/stihnem.apk')
+# subor APK web ponukne, iba ak je zostaveny z aktualnej verzie kodu (AndroidManifest.xml)
+import re,subprocess
+def verzia():
+    try:return re.search(r"versionName='([^']+)'",subprocess.run(['aapt','dump','badging','Stihnem.apk'],capture_output=True,text=True).stdout)[1]
+    except (OSError,TypeError):return ''
+APK=verzia()==re.search(r'versionName="([^"]+)"',open('AndroidManifest.xml').read())[1]
+if not APK:
+    s=open(D+'/web.js').read();n=re.sub(r'<a class="tlacidlo druhe" href="stihnem\.apk".*?</p>','',s);assert n!=s;open(D+'/web.js','w').write(n);print('POZOR: Stihnem.apk je stary, web ho neponuka')
 z=sorted(os.path.relpath(os.path.join(a,f),D) for a,_,b in os.walk(D) for f in b if f not in('.nojekyll','stihnem.apk','sw.js'))
 v='stihnem-'+hashlib.sha256(b''.join(open(f'{D}/{f}','rb').read() for f in z if f not in('stanice.js','vyluky.js','poriadok.js'))).hexdigest()[:10]
 open(D+'/sw.js','w').write(open('web/sw.js').read().replace('/*VERZIA*/',v).replace('/*SUBORY*/',','.join(json.dumps(x) for x in z)))
